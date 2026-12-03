@@ -4,6 +4,8 @@
 
 Bản đang triển khai: **v0.2 · Đêm đầu tiên**. Trang game được build từ mã nguồn và deploy tự động lên Cloudflare mỗi khi có commit vào `main`.
 
+**Chơi online:** https://eontrace.chinsu.workers.dev — build từ `main`, deploy tự động bằng GitHub Actions.
+
 | Bản | Trạng thái | Nơi ở |
 | --- | --- | --- |
 | v0.2 · Đêm đầu tiên | **Đang deploy** từ `main` | `games/v0.2/` |
@@ -58,7 +60,7 @@ Builder chỉ dùng Python 3 chuẩn, không thư viện ngoài. Nó ghi `games/
 
 ### Sau deploy
 
-URL mặc định: `https://eontrace.<subdomain-tai-khoan>.workers.dev`. Nếu URL này không mở được, nhiều khả năng tài khoản chưa bật *Dev Subdomain*: vào dashboard → **Workers & Pages → Settings → miền/dev subdomain**, bật một lần, rồi deploy lại.
+URL đang chạy: `https://eontrace.chinsu.workers.dev` (dev subdomain của tài khoản là `chinsu`). Nếu một URL `*.workers.dev` không mở được, nhiều khả năng tài khoản chưa bật *Dev Subdomain*: vào dashboard → **Workers & Pages → Settings → miền/dev subdomain**, bật một lần, rồi deploy lại.
 
 Request vào file tĩnh trên Workers **miễn phí và không giới hạn**; không có Worker script nên không phát sinh tính giờ xử lý. Custom domain thêm sau này qua *Workers → eontrace → Settings → Domains*.
 
