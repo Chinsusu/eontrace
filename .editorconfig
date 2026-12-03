@@ -1,0 +1,14 @@
+# Mặc định cho cả repo: thống nhất mã hóa và cách kết thúc dòng.
+# Thụt lề không đặt ở đây: mã mới theo CODING_STANDARD mục 3 (4 dấu cách cho
+# JS/CSS) và nhận quy tắc từ games/v0.3/.editorconfig; mã v0.1 và v0.2 viết
+# trước khi có chuẩn, dùng thụt 2 và giữ nguyên.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false

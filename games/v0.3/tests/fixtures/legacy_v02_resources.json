@@ -1,0 +1,807 @@
+[
+  {
+    "id": 0,
+    "x": 10.7,
+    "z": 18,
+    "resource": "wood",
+    "active": false
+  },
+  {
+    "id": 1,
+    "x": 15.4,
+    "z": 17.5,
+    "resource": "wood",
+    "active": false
+  },
+  {
+    "id": 2,
+    "x": 8,
+    "z": 12.2,
+    "resource": "wood",
+    "active": false
+  },
+  {
+    "id": 3,
+    "x": 2,
+    "z": 10,
+    "resource": "wood",
+    "active": false
+  },
+  {
+    "id": 4,
+    "x": -1,
+    "z": 4,
+    "resource": "wood",
+    "active": false
+  },
+  {
+    "id": 5,
+    "x": 15,
+    "z": 7,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 6,
+    "x": 17,
+    "z": -1,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 7,
+    "x": -7,
+    "z": 14,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 8,
+    "x": -11,
+    "z": -2,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 9,
+    "x": -30,
+    "z": 10,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 10,
+    "x": 29,
+    "z": -19,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 11,
+    "x": 31,
+    "z": 29,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 12,
+    "x": -8,
+    "z": 35,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 13,
+    "x": -43,
+    "z": 3,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 14,
+    "x": 33,
+    "z": 10,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 15,
+    "x": 1,
+    "z": -13,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 16,
+    "x": -38,
+    "z": -52,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 17,
+    "x": -50,
+    "z": -20,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 18,
+    "x": 38,
+    "z": -41,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 19,
+    "x": 9,
+    "z": 36,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 20,
+    "x": 6,
+    "z": 18,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 21,
+    "x": 3,
+    "z": 20,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 22,
+    "x": -2,
+    "z": 16,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 23,
+    "x": 19,
+    "z": 18,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 24,
+    "x": 18,
+    "z": 11,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 25,
+    "x": 4,
+    "z": 14,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 26,
+    "x": -3,
+    "z": 8,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 27,
+    "x": 11,
+    "z": 11,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 28,
+    "x": 14,
+    "z": 3,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 29,
+    "x": 1,
+    "z": 0,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 30,
+    "x": -5,
+    "z": 24,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 31,
+    "x": 21,
+    "z": 25,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 32,
+    "x": 8,
+    "z": 27,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 33,
+    "x": 2,
+    "z": 28,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 34,
+    "x": 15,
+    "z": -5,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 35,
+    "x": 19,
+    "z": 4,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 36,
+    "x": 5,
+    "z": -5,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 37,
+    "x": 0,
+    "z": -6,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 38,
+    "x": 9,
+    "z": 19,
+    "resource": "fiber",
+    "active": false
+  },
+  {
+    "id": 39,
+    "x": 17,
+    "z": 16,
+    "resource": "fiber",
+    "active": false
+  },
+  {
+    "id": 40,
+    "x": 2,
+    "z": 12,
+    "resource": "fiber",
+    "active": false
+  },
+  {
+    "id": 41,
+    "x": 12,
+    "z": 8,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 42,
+    "x": 1,
+    "z": 5,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 43,
+    "x": 18,
+    "z": 24,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 44,
+    "x": -3,
+    "z": 21,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 45,
+    "x": 6,
+    "z": 29,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 46,
+    "x": 16,
+    "z": 0,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 47,
+    "x": -5,
+    "z": 3,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 48,
+    "x": 23,
+    "z": 13,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 49,
+    "x": 4,
+    "z": -7,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 50,
+    "x": 54.14276726078242,
+    "z": -55.87796417530626,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 51,
+    "x": -69.05726080853492,
+    "z": -34.409457467496395,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 52,
+    "x": -48.951559470035136,
+    "z": -37.94915307406336,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 53,
+    "x": 68.7099522324279,
+    "z": -21.01351902447641,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 54,
+    "x": -53.77163760177791,
+    "z": -33.019080160185695,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 55,
+    "x": -44.81730160675943,
+    "z": 42.4295730991289,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 56,
+    "x": 39.85564842261374,
+    "z": -0.6681629586964846,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 57,
+    "x": -7.579502251930535,
+    "z": 6.2113811783492565,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 58,
+    "x": -23.196720105595887,
+    "z": 62.029553001746535,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 59,
+    "x": 44.03683025855571,
+    "z": 28.180223528295755,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 60,
+    "x": -65.38071326352656,
+    "z": 2.270325950346887,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 61,
+    "x": -34.547684179618955,
+    "z": -67.37420494947582,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 62,
+    "x": -66.24013623502105,
+    "z": 36.946891751140356,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 63,
+    "x": 40.66503195464611,
+    "z": -45.89531490299851,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 64,
+    "x": 26.89111234806478,
+    "z": -32.87584477290511,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 65,
+    "x": -45.19838641770184,
+    "z": 55.44820067379624,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 66,
+    "x": 18.923410893417895,
+    "z": 70.46380769554526,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 67,
+    "x": 2.3704690262675285,
+    "z": 38.45891151204705,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 68,
+    "x": -56.25813454948366,
+    "z": -26.654961336404085,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 69,
+    "x": 56.452464612200856,
+    "z": -12.874177613295615,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 70,
+    "x": 67.7557597802952,
+    "z": 60.259962865151465,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 71,
+    "x": -27.641016139648855,
+    "z": 18.60796304885298,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 72,
+    "x": -52.502823147922754,
+    "z": -5.195467535406351,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 73,
+    "x": 34.84441269002855,
+    "z": -65.73135698214173,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 74,
+    "x": 13.739052126184106,
+    "z": -8.451018621213734,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 75,
+    "x": 61.27639342658222,
+    "z": 17.770766641944647,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 76,
+    "x": 22.216210124082863,
+    "z": -2.6643606359139085,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 77,
+    "x": -1.5250426540151238,
+    "z": -68.98460903670639,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 78,
+    "x": -29.714206346310675,
+    "z": 66.70932141318917,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 79,
+    "x": 48.52109186910093,
+    "z": -33.38550676032901,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 80,
+    "x": 32.7913455022499,
+    "z": 26.44609380699694,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 81,
+    "x": 48.964414169080555,
+    "z": -35.224914628081024,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 82,
+    "x": 18.58245571795851,
+    "z": 22.515682289376855,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 83,
+    "x": -33.595963639207184,
+    "z": 13.01472620293498,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 84,
+    "x": 65.67183161806315,
+    "z": 23.161669958382845,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 85,
+    "x": -20.690458787605166,
+    "z": 33.846470518969,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 86,
+    "x": -69.76267263572663,
+    "z": 11.601040423847735,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 87,
+    "x": -63.597338484600186,
+    "z": 48.23862305190414,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 88,
+    "x": -46.834549765102565,
+    "z": 18.561149172484875,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 89,
+    "x": -61.53740359656513,
+    "z": 17.719460664317012,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 90,
+    "x": -73.67333553079516,
+    "z": -44.7023020433262,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 91,
+    "x": 11.859472996555269,
+    "z": -47.17443833313882,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 92,
+    "x": -66.89456847961992,
+    "z": 15.761264369823039,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 93,
+    "x": -16.11933412682265,
+    "z": 10.86726648081094,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 94,
+    "x": -4.924239222891629,
+    "z": 66.40078230947256,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 95,
+    "x": -50.75542194675654,
+    "z": 47.73367149755359,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 96,
+    "x": 37.78992698341608,
+    "z": 6.91147337295115,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 97,
+    "x": -62.156851751729846,
+    "z": 51.5241004480049,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 98,
+    "x": 16.849347428418696,
+    "z": 15.076127042993903,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 99,
+    "x": 60.04386326670647,
+    "z": -71.90781216882169,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 100,
+    "x": 13.770667854696512,
+    "z": 7.140265713445842,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 101,
+    "x": 57.7811555666849,
+    "z": -48.942840670235455,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 102,
+    "x": -34.29072110820562,
+    "z": 69.5648938883096,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 103,
+    "x": -39.41017268039286,
+    "z": 9.109359715133905,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 104,
+    "x": 73.55701984278858,
+    "z": 24.524309028871357,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 105,
+    "x": 11.960071998648345,
+    "z": -53.57374417502433,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 106,
+    "x": -55.01154672913253,
+    "z": -34.22292335983366,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 107,
+    "x": 0.25650094263255596,
+    "z": 70.14565503131598,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 108,
+    "x": 69.17224465869367,
+    "z": -9.391681806184351,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 109,
+    "x": 49.2032757550478,
+    "z": 60.12624631077051,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 110,
+    "x": -5.885034075938165,
+    "z": -49.97970768902451,
+    "resource": "fiber",
+    "active": true
+  },
+  {
+    "id": 111,
+    "x": 2.491655657067895,
+    "z": 26.995794871822,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 112,
+    "x": -41.81717324350029,
+    "z": 67.70454832352698,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 113,
+    "x": -21.08267280086875,
+    "z": 56.47150472458452,
+    "resource": "wood",
+    "active": true
+  },
+  {
+    "id": 114,
+    "x": 46.433525670319796,
+    "z": 20.391007711179554,
+    "resource": "wood",
+    "active": true
+  }
+]

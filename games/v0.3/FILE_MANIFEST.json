@@ -1,0 +1,324 @@
+{
+  "app": "EONTRACE",
+  "version": "0.3.0",
+  "date": "2026-12-04",
+  "note": "Manifest excludes itself and SHA256SUMS.txt.",
+  "files": {
+    ".editorconfig": {
+      "bytes": 222,
+      "sha256": "ae27221a1b3324cadf3379d2eac8da3dd6c72989b2a97a8844891b2e4c7a943d"
+    },
+    ".gitignore": {
+      "bytes": 143,
+      "sha256": "94cb085dbcbefe6112dc4f7f24baf2e55494df09a7b9ca105d2bea096e4a093c"
+    },
+    "AGENTS.md": {
+      "bytes": 1312,
+      "sha256": "a02c6c4ad30b1f82025f28a7f114f58ba8bd5be50c4174977495537775655640"
+    },
+    "CHANGELOG.md": {
+      "bytes": 2714,
+      "sha256": "3e8e8f37ae92a269e591e68a6b80ef36bcf06d08e9816c08b0729bb8ddaf2efd"
+    },
+    "CODING_STANDARD.md": {
+      "bytes": 12140,
+      "sha256": "6c0ec763a1dec8890f215d4b5e649d7c06ed44cabceca9f61e2ebdb1ef09dd80"
+    },
+    "EONTRACE_v0.3.html": {
+      "bytes": 216589,
+      "sha256": "02fef4df69558d3039dab322df971c494d1428017a865135a8dd0da1405e15d1"
+    },
+    "README.md": {
+      "bytes": 8094,
+      "sha256": "36f4a4f95677ba06b55611bbe31a6aac944d1ab8de77631b486e3673730d0a1e"
+    },
+    "dist/index.html": {
+      "bytes": 216589,
+      "sha256": "02fef4df69558d3039dab322df971c494d1428017a865135a8dd0da1405e15d1"
+    },
+    "docs/ARCHITECTURE.md": {
+      "bytes": 7214,
+      "sha256": "0307afdef30c73e457f2bc8e4fd27ece57e4b504b1c0a446ef3d07beca79e61b"
+    },
+    "docs/DEPLOYMENT.md": {
+      "bytes": 1977,
+      "sha256": "97b1c4809dc9617d9bf939046c2d19130274e78c2517a29f4e7ae7d255304d22"
+    },
+    "docs/MAINTENANCE.md": {
+      "bytes": 4293,
+      "sha256": "307268a319a5a8f3e6efee1cc0309080d5159705ab6322e2c69fec4b5bd60069"
+    },
+    "docs/MATERIAL_RULES.md": {
+      "bytes": 4792,
+      "sha256": "39e619807b6906a093425046118fa71e84e12ca3e4f33c091331ed1c1d4a0a7e"
+    },
+    "docs/SAVE_MIGRATION.md": {
+      "bytes": 3505,
+      "sha256": "3b16fbe84f62037963a9ce4b5b5f891d571a022d1838df41948f0156fa284388"
+    },
+    "index.html": {
+      "bytes": 15094,
+      "sha256": "3fc7b45b61d56711f8fa2edc86328777270b66f6a6eba776768743b6a8ab371d"
+    },
+    "package.json": {
+      "bytes": 505,
+      "sha256": "6cfdbe430024c6f83bd40f74acb6e019afca8385fa34578059a8d3db1319fc19"
+    },
+    "qa/01_gameplay.png": {
+      "bytes": 770460,
+      "sha256": "5c20da04507504efaef536409ef3b10ee1a4cea79061f842ef39912f36087d76"
+    },
+    "qa/02_material_inventory.png": {
+      "bytes": 466782,
+      "sha256": "6f444185b2f429462a300a46cc3903f504956f995d6c23761c383cd219b1fd93"
+    },
+    "qa/03_evening_camp.png": {
+      "bytes": 536246,
+      "sha256": "1bea113aedadc30bdce414a6ac1dca8498c0be74ccbe4bb49f3b22db6970885a"
+    },
+    "qa/04_ice.png": {
+      "bytes": 540772,
+      "sha256": "48dd471164ea25ca6f3f3e50685da5572043f184df57be90c6437a97268d3500"
+    },
+    "qa/05_construction.png": {
+      "bytes": 808970,
+      "sha256": "c2a98e8d9e661a2132bae86eb83b008d32f881aa2169719378c9b67103c2375f"
+    },
+    "qa/06_mobile_gameplay.png": {
+      "bytes": 251214,
+      "sha256": "3fc39079665827b8fa6b782df021b9211e051f868badf09b76ad9946082a5dab"
+    },
+    "qa/07_mobile_inventory.png": {
+      "bytes": 156491,
+      "sha256": "0357ef476899ee7385ac6d54b85147949a611dca277b38080727c71cd1c01437"
+    },
+    "qa/08_mobile_landscape.png": {
+      "bytes": 308226,
+      "sha256": "8716b673088af2175198344d4a09da9fab098569ef0660361533374d1ba26973"
+    },
+    "qa/09_mobile_construction.png": {
+      "bytes": 255211,
+      "sha256": "142365343327550990469ddea1d0ad45c8c9cfab178db7590909ae5462b2c9ac"
+    },
+    "qa/10_landscape_construction.png": {
+      "bytes": 306202,
+      "sha256": "b4d8227839cd524877b29c8e36abdf61ba03bc01912d8d437d54628b013a4151"
+    },
+    "qa/QA_REPORT.md": {
+      "bytes": 4498,
+      "sha256": "066c143d514c523c69f84b8cef3baf90c91af3487bf85713c4a6379f2586ff67"
+    },
+    "qa/browser-console.txt": {
+      "bytes": 2448,
+      "sha256": "1a8e0b49f20228d26a4dccc679b955ae6b92b3f7ef521148e3091caef2a1bfab"
+    },
+    "qa/browser-results.json": {
+      "bytes": 5252,
+      "sha256": "1a0557a79a5a67e8f01550d38a43a3196ab9391d2d7d8134335169b8caac8836"
+    },
+    "qa/build-report.txt": {
+      "bytes": 7774,
+      "sha256": "f2811acab492d0f2d305453da30ff010ed2aeaacf0e5d0ee1afd931d41c11b8e"
+    },
+    "qa/server-and-build-results.json": {
+      "bytes": 691,
+      "sha256": "1548b503dfc195e13132b6f658a290c6c419c9feca1cb7c0520f4873c7bbf794"
+    },
+    "qa/unit-tests.txt": {
+      "bytes": 7411,
+      "sha256": "c7c5a04735bc26c63f5983f7b40065e67fddc5c58224a0cc932ebbfed890c6c1"
+    },
+    "scripts/build.mjs": {
+      "bytes": 2422,
+      "sha256": "32a459b188768351f1140f4eabd55365851b4354ce8c14797884c33994223beb"
+    },
+    "scripts/check.mjs": {
+      "bytes": 2513,
+      "sha256": "88250cfd952891b9df26e4646f7c60add00d958437c889f4ba55724c726b6c28"
+    },
+    "scripts/modules.json": {
+      "bytes": 746,
+      "sha256": "0aeb8f1e96ff0916a1c8341b5fc43a5bb0ed3fb8ca6e076d0f8670cd98bbde64"
+    },
+    "scripts/serve.mjs": {
+      "bytes": 2797,
+      "sha256": "b3d60bc409d12808434978d8d363787f5a3240c893a2859eb80284ae781bdfb3"
+    },
+    "src/app/diagnostics.js": {
+      "bytes": 6810,
+      "sha256": "f1de9ef15a857824d04eab1e567e8048fc4a651a8b6962246226ccf5c498889a"
+    },
+    "src/audio/synth.js": {
+      "bytes": 3868,
+      "sha256": "7f6627cd05295ced6a2774a617a4653237de12ec5c2647b9de12eb8fc15dd29e"
+    },
+    "src/construction/geometry.js": {
+      "bytes": 3361,
+      "sha256": "e7cb9bcbc661a030f2536b909ab444f5ae8b95325cab25a1583190c73ca0692a"
+    },
+    "src/construction/system.js": {
+      "bytes": 5928,
+      "sha256": "2f04d4f832ef2aaf986d65b21188d806a512ec64d45161acbe7ac32810c3c9de"
+    },
+    "src/core/config.js": {
+      "bytes": 507,
+      "sha256": "4a3d8e9d3afbdc00f505fd79d9b27b55850a0e334fe2f16c76ff62848f6b06f3"
+    },
+    "src/core/math.js": {
+      "bytes": 2293,
+      "sha256": "758c3bd2fa15cf2e2ae6deac4a2865a0d31e9b1d94c17594f63b87e54c845fe7"
+    },
+    "src/core/platform.js": {
+      "bytes": 931,
+      "sha256": "80b5cb4023870fb02901c60e0ca4cd93c4a059447118356a4bc120ed73c6f745"
+    },
+    "src/core/runtime.js": {
+      "bytes": 249,
+      "sha256": "b99e5a4066a83593604e28d0103d9f3767ad021afced6c85853266545122828d"
+    },
+    "src/gameplay/interactions.js": {
+      "bytes": 8914,
+      "sha256": "de8f8b2584168b50306518358f10a70c7ba3d930dda4b2c1920079c91c4a231b"
+    },
+    "src/gameplay/movement.js": {
+      "bytes": 8082,
+      "sha256": "4d963b754975119c290cca3988fafff1de9dc88fb4bf81fe21791373f4cb1041"
+    },
+    "src/gameplay/rules.js": {
+      "bytes": 339,
+      "sha256": "25d1501b1a47072659974f7b950a2c92644926a99d1889efcfe1d7b5e59e43d1"
+    },
+    "src/gameplay/state.js": {
+      "bytes": 2319,
+      "sha256": "f647a2cc198d1f9b1aa20fd73039807d055530ef7afff08fb2a0329bb1607390"
+    },
+    "src/input/controls.js": {
+      "bytes": 12375,
+      "sha256": "0f752c66c41668f1f91e4740f01c47fbaf17e8d2456a875cb2c2ed5f2314ea23"
+    },
+    "src/input/session.js": {
+      "bytes": 2722,
+      "sha256": "f99741f9c2743bf6c9f62aecf3ebe0747c8726612927bf56117f1b41eb76e6d7"
+    },
+    "src/main.js": {
+      "bytes": 1293,
+      "sha256": "063f788f901101412781da02a45f53bbaaf2e369fe530a4c258b56a40b829de2"
+    },
+    "src/persistence/saves.js": {
+      "bytes": 9529,
+      "sha256": "f5a4476ca3e95090cdfaafc32ddc88f817d86a2bbd0c1f5c8b352bc00d03986e"
+    },
+    "src/render/effects.js": {
+      "bytes": 6846,
+      "sha256": "4638cedd3692ebc0eaa2e3f1a19bb2ab5d8009f97c810851753b6579fab045ec"
+    },
+    "src/render/frame.js": {
+      "bytes": 9264,
+      "sha256": "52ca2dcfba2e34141e4a60206730c5b1f8cb93641a4123cfbf92762dbb61edfb"
+    },
+    "src/render/geometry.js": {
+      "bytes": 3505,
+      "sha256": "f67a5c870f97d9ab5ae162b5ef1582848674c64bfe9ac4730e505db3d44f669c"
+    },
+    "src/render/pipeline.js": {
+      "bytes": 8182,
+      "sha256": "5bdd8ab817eb62f43dd6df419e1d919f5fd30ffe8fa01183b793447cd5697f2c"
+    },
+    "src/render/shaders.js": {
+      "bytes": 4982,
+      "sha256": "029cddd40e22fc1a32ee284400998281900786bf74141f69242fc56230eee51f"
+    },
+    "src/simulation/ecology.js": {
+      "bytes": 11005,
+      "sha256": "27a965706fd05b0d818d278a2fa59e8908ec2c5a43474a940aa57c61dce9fd6b"
+    },
+    "src/simulation/environment.js": {
+      "bytes": 1481,
+      "sha256": "4816d8cf292e4ef4e003481c9cd1b0a51ab605f0855c6f88497d9b49d0373f5b"
+    },
+    "src/simulation/materials.js": {
+      "bytes": 8427,
+      "sha256": "a54a99d8e665cc5a4cf18c5327e8d32a2c1b975d0a9b4010196fad0a06ba4d45"
+    },
+    "src/simulation/sleep.js": {
+      "bytes": 8065,
+      "sha256": "1e0cb59286875adec373d3f9e9f476a4b2f9f120edaf036bee8b2e9ba1c41a0c"
+    },
+    "src/simulation/survival.js": {
+      "bytes": 3630,
+      "sha256": "907869ce7c9d22fd05137117246018a32436ab84fe4f41b4aa1b3af249b5d4b9"
+    },
+    "src/styles/game.css": {
+      "bytes": 34259,
+      "sha256": "22fb6a0befaec4d5b05579a3682f828bf08fdd5fe6c51f81eafb342c1507fcf9"
+    },
+    "src/styles/materials.css": {
+      "bytes": 4974,
+      "sha256": "a2b28d6ecd95f76a75f9f784fd2d290b77801c9d496cb831569459212d08c68d"
+    },
+    "src/ui/feedback.js": {
+      "bytes": 487,
+      "sha256": "7708099314856f0aab3be66ea4c73ac3d7762fcff303ccbf981a6fcf8ff6150e"
+    },
+    "src/ui/hud.js": {
+      "bytes": 11152,
+      "sha256": "2b2646cbb5ddc61ee3ce04f53b89964a957dbb2e9624dfc2ddc078dceb0609cc"
+    },
+    "src/ui/panels.js": {
+      "bytes": 6908,
+      "sha256": "f45519c794f8e2ed1f7ddf7decb49b4d113c7bca90f91d418ce6925a9531028d"
+    },
+    "src/ui/shell.html": {
+      "bytes": 14964,
+      "sha256": "ccf2224afd9975de980d28faf050df524a7bceddd2ee7630c2858c4a36261439"
+    },
+    "src/world/resources.js": {
+      "bytes": 10179,
+      "sha256": "9d63a5159326a0610a56ebd66d5496fe1e8e21647c63210ae6817defcb1635ac"
+    },
+    "src/world/scene.js": {
+      "bytes": 7937,
+      "sha256": "26773063366d6f757968eae2e80733ca190bf1908d7489fe75a79f9d52361c71"
+    },
+    "src/world/terrain.js": {
+      "bytes": 2068,
+      "sha256": "0a09490d3e28e0e34f9a95cd2a79ea9a4fd7ed9b6d48378fdd478adf4f6bdbc2"
+    },
+    "tests/browser_cases.js": {
+      "bytes": 11851,
+      "sha256": "077de532f029af8f3229b012f03e6b99817019b254c9f495b2ff01ef375ea0d1"
+    },
+    "tests/browser_setup.js": {
+      "bytes": 765,
+      "sha256": "06fb63882a067b4959889dedc6dd3e998f142f9d8010fc211ef9582b4eaf1674"
+    },
+    "tests/ecology.test.mjs": {
+      "bytes": 4644,
+      "sha256": "df4aa60ef93dc99e0ad63038c7c144e5e7dfda4ed4d7160a561646b214fed4d1"
+    },
+    "tests/fixtures/legacy_v021_save.json": {
+      "bytes": 24244,
+      "sha256": "454c5438accde5a77810115a89d87448304a5a50db064a11d56fba6c68a11ce5"
+    },
+    "tests/fixtures/legacy_v02_resources.json": {
+      "bytes": 12662,
+      "sha256": "21d70e3ae8dd8e39615775a5a41a7eed64b7a2bda9b225459c8fa3868e3d1000"
+    },
+    "tests/fixtures/legacy_v02_save.json": {
+      "bytes": 1107,
+      "sha256": "ad73dc1c5026ee76adcd8f3b7ba339494c94df00c25a0c0016f9b94dadb31fdd"
+    },
+    "tests/materials.test.mjs": {
+      "bytes": 7524,
+      "sha256": "5f14ae8b28f5dd94a14fc9b7a9c0050e665a6481771ca6edc8f7a76a84d6603c"
+    },
+    "tests/run_browser.py": {
+      "bytes": 8236,
+      "sha256": "095b6fbe148b1dc285b93082a0d87d2d38a1f66ed99412629e512a9e9c5b4ae4"
+    },
+    "wrangler.jsonc": {
+      "bytes": 110,
+      "sha256": "213bb1c07c76dd352b5bede4c7078a9c606dcc457eb8935cbd7a7cb21f56c474"
+    }
+  }
+}

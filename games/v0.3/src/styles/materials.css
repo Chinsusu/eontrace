@@ -1,0 +1,79 @@
+/* v0.3: readable materials, construction requirements, and explicit fuel choice. */
+:root { --panel: rgba(13, 29, 37, .87); --amber: #e7bd84; }
+.panel { max-width: 1040px; background: linear-gradient(135deg, rgba(19, 38, 47, .97), rgba(11, 24, 32, .98)); border: 1px solid rgba(200, 220, 225, .2); box-shadow: 0 24px 100px #04131baa; }
+.panel h2 { letter-spacing: -.035em; }
+.bag-layout { grid-template-columns: 1fr 1fr; gap: 28px; }
+.material-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 8px; }
+.material-stat { border: 1px solid #c9dbe222; background: #b3d4df05; padding: 13px 10px; min-width: 0; }
+.material-stat strong { font: 25px Georgia, serif; color: #e7c394; display: block; }
+.material-stat span { display: block; font-size: 11px; color: #d5e3e7; margin: 6px 0; }
+.material-stat small { display: block; font-size: 10px; color: #99b5c0; line-height: 1.55; }
+.material-stat.pole { border-color: #dab67c66; }
+.material-stat svg { float: right; width: 39px; height: 22px; stroke: #c7a97a; fill: none; stroke-width: 2; }
+.material-heading { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #b8cdd5; margin: 20px 0 10px; }
+.material-list { max-height: 172px; overflow-y: auto; scrollbar-width: thin; font-size: 12px; line-height: 1.7; color: #acc4cf; }
+.material-row { display: grid; grid-template-columns: 1fr auto 32px; gap: 8px; padding: 7px 0; border-bottom: 1px solid #e1f4ff0d; align-items: baseline; }
+.material-row span:nth-child(2) { font: 11px ui-monospace, monospace; color: #b9ced5; }
+.material-row span:last-child { color: #8ba7b5; text-align: right; font-size: 10px; }
+.material-row.pole span:first-child { color: #eed0a1; }
+.recipe-check { border-left: 2px solid #dab67c66; padding: 9px 12px; margin: 9px 0; background: #b3d4df05; }
+.recipe-check strong, .recipe-check span, .recipe-check small { display: block; }
+.recipe-check strong { font-size: 12px; font-weight: 500; color: #e0e9e9; margin-bottom: 5px; }
+.recipe-check span { color: #d7b78a; font-size: 12px; }
+.recipe-check small { color: #9db7c2; font-size: 11px; line-height: 1.6; margin-top: 5px; }
+.recipe-check.ready { border-color: #91c5af; }
+.recipe-check.ready small { color: #afd2c0; }
+.fuel-choices { display: flex; gap: 6px; margin: 10px 0; }
+.fuel-choices button { flex: 1; border: 1px solid #c5d8df2b; border-radius: 3px; color: #b9cdd5; background: #c4e0e605; padding: 10px 5px; font-size: 11px; }
+.fuel-choices button.selected { border-color: #dfb67c; color: #f4d6aa; background: #d1a86a19; }
+.fuel-choices button:focus-visible { outline-offset: 2px; }
+.fuel-note { font-size: 11px; line-height: 1.7; color: #aec4cd; min-height: 36px; }
+.craft-card { border-color: #b8d2dd20; }
+.resource-card { background: #c1dbe60a; }
+.prompt { max-width: min(660px, 86vw); white-space: normal; width: max-content; }
+.prompt-sub { line-height: 1.65; }
+.prompt-text { background: #07141a4d; padding: 6px 10px; border-radius: 4px; }
+.intro-description { max-width: 380px; }
+.intro-foot { line-height: 1.8; }
+@media (max-width: 760px) {
+    .bag-layout { grid-template-columns: 1fr; gap: 18px; }
+    .panel { max-width: 100%; }
+    .material-summary { gap: 6px; }
+    .material-stat { padding: 10px 8px; }
+    .material-stat svg { width: 30px; }
+    .material-list { max-height: 150px; }
+    .material-row { grid-template-columns: 1fr auto 26px; gap: 5px; }
+    .material-row span:nth-child(2) { font-size: 10px; }
+    .prompt-sub { font-size: 10px; }
+}
+@media (max-height: 540px) and (min-width: 761px) {
+    .panel { max-height: 94vh; }
+    .panel-header h2 { font-size: 25px; }
+}
+
+/* Keep native scrolling accessible without a bright strip over the dark panel. */
+.panel, .material-list { scrollbar-color: #56717d #132630; scrollbar-width: thin; }
+.panel::-webkit-scrollbar, .material-list::-webkit-scrollbar { width: 7px; }
+.panel::-webkit-scrollbar-track, .material-list::-webkit-scrollbar-track { background: #132630; }
+.panel::-webkit-scrollbar-thumb, .material-list::-webkit-scrollbar-thumb { background: #56717d; border-radius: 4px; }
+.material-list { padding-right: 7px; }
+.material-row { grid-template-columns: minmax(65px, 1fr) auto 27px; }
+@media (max-width: 760px) {
+    .material-row { grid-template-columns: minmax(64px, 1fr) auto 22px; gap: 4px; }
+    .material-row span:nth-child(2) { font-size: 9.5px; }
+}
+
+/* Construction instructions share one flowing card instead of overlapping layers. */
+#prompt #buildInfo {
+    position: static; left: auto; top: auto; transform: none;
+    max-width: none; width: auto; margin: 10px 0 0;
+    padding: 8px 10px; box-shadow: none; border-radius: 3px;
+}
+.prompt.placing { top: calc(50% + 22px); }
+@media (max-width: 760px) and (min-height: 541px) {
+    .prompt.placing { top: calc(50% - 96px); }
+}
+@media (max-height: 540px) {
+    .prompt.placing { top: 118px; max-width: min(450px, 64vw); padding: 7px 10px; }
+    #prompt #buildInfo { padding: 5px 7px; margin-top: 7px; }
+}

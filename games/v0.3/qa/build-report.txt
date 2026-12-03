@@ -1,0 +1,280 @@
+
+> eontrace-ice-age-prototype@0.3.0 verify
+> npm run check && npm test && npm run build
+
+
+> eontrace-ice-age-prototype@0.3.0 check
+> node scripts/check.mjs
+
+PASS: 32 modules parse and link. Domain rules have no DOM, storage or ambient randomness.
+
+> eontrace-ice-age-prototype@0.3.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Initial resource counts are finite and random within configured limits
+ok 1 - Initial resource counts are finite and random within configured limits
+  ---
+  duration_ms: 12.350353
+  type: 'test'
+  ...
+# Subtest: Harvest removes a resource exactly once
+ok 2 - Harvest removes a resource exactly once
+  ---
+  duration_ms: 0.294485
+  type: 'test'
+  ...
+# Subtest: No new wood before the next 06:00
+ok 3 - No new wood before the next 06:00
+  ---
+  duration_ms: 0.373622
+  type: 'test'
+  ...
+# Subtest: Dawn produces at most one pulse
+ok 4 - Dawn produces at most one pulse
+  ---
+  duration_ms: 0.4052
+  type: 'test'
+  ...
+# Subtest: Daily supply is four to nine when space and locations permit
+ok 5 - Daily supply is four to nine when space and locations permit
+  ---
+  duration_ms: 0.218313
+  type: 'test'
+  ...
+# Subtest: Collected branches never respawn under their old ID
+ok 6 - Collected branches never respawn under their old ID
+  ---
+  duration_ms: 0.193717
+  type: 'test'
+  ...
+# Subtest: Uncollected wood keeps its location
+ok 7 - Uncollected wood keeps its location
+  ---
+  duration_ms: 0.791411
+  type: 'test'
+  ...
+# Subtest: Ten dawns never exceed ground wood cap
+ok 8 - Ten dawns never exceed ground wood cap
+  ---
+  duration_ms: 0.250972
+  type: 'test'
+  ...
+# Subtest: Winter grass never regrows across 100 dawns
+ok 9 - Winter grass never regrows across 100 dawns
+  ---
+  duration_ms: 1.563022
+  type: 'test'
+  ...
+# Subtest: Dawn sequence survives serialization and produces the same next outcomes
+ok 10 - Dawn sequence survives serialization and produces the same next outcomes
+  ---
+  duration_ms: 0.919791
+  type: 'test'
+  ...
+# Subtest: Blocked spawn locations yield zero new wood, not invalid placement
+ok 11 - Blocked spawn locations yield zero new wood, not invalid placement
+  ---
+  duration_ms: 0.248969
+  type: 'test'
+  ...
+# Subtest: Long sleeps process each dawn without duplicates
+ok 12 - Long sleeps process each dawn without duplicates
+  ---
+  duration_ms: 0.268948
+  type: 'test'
+  ...
+# Subtest: Invalid duplicate ecology node IDs are rejected
+ok 13 - Invalid duplicate ecology node IDs are rejected
+  ---
+  duration_ms: 0.614589
+  type: 'test'
+  ...
+# Subtest: Invalid season is rejected in winter-only campaign saves
+ok 14 - Invalid season is rejected in winter-only campaign saves
+  ---
+  duration_ms: 0.133187
+  type: 'test'
+  ...
+# Subtest: Spring growth is slow, never an instant refill
+ok 15 - Spring growth is slow, never an instant refill
+  ---
+  duration_ms: 0.196601
+  type: 'test'
+  ...
+# Subtest: twig: sizes stay within bounds for 300 deterministic samples
+ok 16 - twig: sizes stay within bounds for 300 deterministic samples
+  ---
+  duration_ms: 3.053207
+  type: 'test'
+  ...
+# Subtest: twig: fuel consumes exactly the selected class
+ok 17 - twig: fuel consumes exactly the selected class
+  ---
+  duration_ms: 0.34448
+  type: 'test'
+  ...
+# Subtest: branch: sizes stay within bounds for 300 deterministic samples
+ok 18 - branch: sizes stay within bounds for 300 deterministic samples
+  ---
+  duration_ms: 1.140557
+  type: 'test'
+  ...
+# Subtest: branch: fuel consumes exactly the selected class
+ok 19 - branch: fuel consumes exactly the selected class
+  ---
+  duration_ms: 0.181468
+  type: 'test'
+  ...
+# Subtest: pole: sizes stay within bounds for 300 deterministic samples
+ok 20 - pole: sizes stay within bounds for 300 deterministic samples
+  ---
+  duration_ms: 0.87155
+  type: 'test'
+  ...
+# Subtest: pole: fuel consumes exactly the selected class
+ok 21 - pole: fuel consumes exactly the selected class
+  ---
+  duration_ms: 0.116052
+  type: 'test'
+  ...
+# Subtest: Material spec is deterministic for the same seed and id
+ok 22 - Material spec is deterministic for the same seed and id
+  ---
+  duration_ms: 0.151644
+  type: 'test'
+  ...
+# Subtest: Changing seed changes dimensions
+ok 23 - Changing seed changes dimensions
+  ---
+  duration_ms: 0.111565
+  type: 'test'
+  ...
+# Subtest: Three sizes have distinct load and fuel values
+ok 24 - Three sizes have distinct load and fuel values
+  ---
+  duration_ms: 0.374324
+  type: 'test'
+  ...
+# Subtest: Frame cannot be built from 20 small twigs
+ok 25 - Frame cannot be built from 20 small twigs
+  ---
+  duration_ms: 0.451418
+  type: 'test'
+  ...
+# Subtest: Frame cannot be built from medium wood
+ok 26 - Frame cannot be built from medium wood
+  ---
+  duration_ms: 0.625575
+  type: 'test'
+  ...
+# Subtest: Frame rejects a pole below the minimum length
+ok 27 - Frame rejects a pole below the minimum length
+  ---
+  duration_ms: 0.154128
+  type: 'test'
+  ...
+# Subtest: Frame rejects a pole below the minimum diameter
+ok 28 - Frame rejects a pole below the minimum diameter
+  ---
+  duration_ms: 0.085557
+  type: 'test'
+  ...
+# Subtest: Frame accepts exact threshold dimensions
+ok 29 - Frame accepts exact threshold dimensions
+  ---
+  duration_ms: 6.619653
+  type: 'test'
+  ...
+# Subtest: Insufficient construction materials cause no partial consumption
+ok 30 - Insufficient construction materials cause no partial consumption
+  ---
+  duration_ms: 0.216711
+  type: 'test'
+  ...
+# Subtest: Missing fibre does not consume otherwise valid roof timbers
+ok 31 - Missing fibre does not consume otherwise valid roof timbers
+  ---
+  duration_ms: 0.172485
+  type: 'test'
+  ...
+# Subtest: Full shelter consumes four poles, five medium timbers and three fibre
+ok 32 - Full shelter consumes four poles, five medium timbers and three fibre
+  ---
+  duration_ms: 0.14911
+  type: 'test'
+  ...
+# Subtest: Ignition needs three twigs, never silently burns poles
+ok 33 - Ignition needs three twigs, never silently burns poles
+  ---
+  duration_ms: 0.120108
+  type: 'test'
+  ...
+# Subtest: Fuel cannot silently fall back to another class
+ok 34 - Fuel cannot silently fall back to another class
+  ---
+  duration_ms: 0.082783
+  type: 'test'
+  ...
+# Subtest: Torch uses one medium timber and one fibre
+ok 35 - Torch uses one medium timber and one fibre
+  ---
+  duration_ms: 0.134299
+  type: 'test'
+  ...
+# Subtest: Capacity respects piece size, not raw count
+ok 36 - Capacity respects piece size, not raw count
+  ---
+  duration_ms: 0.200046
+  type: 'test'
+  ...
+# Subtest: Cutting gives two shorter valid pieces and no fuel exploit
+ok 37 - Cutting gives two shorter valid pieces and no fuel exploit
+  ---
+  duration_ms: 0.295216
+  type: 'test'
+  ...
+# Subtest: Cutting cannot be repeated on small pieces
+ok 38 - Cutting cannot be repeated on small pieces
+  ---
+  duration_ms: 0.170812
+  type: 'test'
+  ...
+# Subtest: Legacy wood is preserved one-to-one as medium timber
+ok 39 - Legacy wood is preserved one-to-one as medium timber
+  ---
+  duration_ms: 0.193096
+  type: 'test'
+  ...
+# Subtest: Invalid kinds and unbounded dimensions are rejected
+ok 40 - Invalid kinds and unbounded dimensions are rejected
+  ---
+  duration_ms: 0.393762
+  type: 'test'
+  ...
+# Subtest: New campaign guarantees accessible starting types without adding nodes
+ok 41 - New campaign guarantees accessible starting types without adding nodes
+  ---
+  duration_ms: 12.272919
+  type: 'test'
+  ...
+# Subtest: Adding a new daily node never rerolls existing wood
+ok 42 - Adding a new daily node never rerolls existing wood
+  ---
+  duration_ms: 0.826613
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.184895
+
+> eontrace-ice-age-prototype@0.3.0 build
+> node scripts/build.mjs
+
+Built offline HTML: 216,589 bytes; 32 modules.

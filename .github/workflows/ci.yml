@@ -1,0 +1,67 @@
+name: Verify source builds
+
+# Không deploy. Chạy mỗi pull request và khi bấm Run workflow thủ tục.
+# Push vào main đã có deploy.yml lo toàn bộ, kể cả kiểm tra trước khi deploy.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  current:
+    name: v0.3 - check, 42 tests, deterministic build, hashes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      # check.mjs + node --test + packer: không cần cài package npm.
+      - name: Check, test and build from src
+        run: npm run verify
+
+      - name: Assemble the site directory
+        run: npm run build
+
+      - name: Verify handover hashes
+        run: npm run integrity
+
+      - name: Compare with the handover artifact
+        run: |
+          if cmp -s public/index.html release/v0.3/EONTRACE_v0.3.html; then
+            echo "Build matches release/v0.3/EONTRACE_v0.3.html byte for byte."
+          else
+            echo "::notice::Built output differs from the handover artifact."
+          fi
+
+  legacy:
+    name: v0.1 and v0.2 - Python builders still reproduce
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Build v0.1 and v0.2 from src
+        run: |
+          npm run build:v01
+          npm run build:v02
+
+      - name: Compare v0.2 with the handover artifact
+        run: |
+          if cmp -s games/v0.2/index.html release/v0.2/EONTRACE_Dem_Dau_Tien_v0.2.html; then
+            echo "v0.2 build matches release/v0.2/EONTRACE_Dem_Dau_Tien_v0.2.html byte for byte."
+          else
+            echo "::notice::v0.2 build differs from the handover artifact."
+          fi

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17303e">
+<meta name="description" content="EONTRACE: bản mẫu sinh tồn góc nhìn thứ nhất trong thung lũng băng tuyết. Đồ họa sinh bằng code, chơi ngoại tuyến.">
+<link rel="icon" href="data:,">
+<title>EONTRACE · Vật liệu & Ánh sáng · v0.3</title>
+<!-- STYLES --></head><body>
+<canvas id="world" tabindex="0" aria-label="EONTRACE: thế giới 3D băng tuyết, điều khiển bằng WASD và chuột"></canvas>
+<div id="shade"></div><div id="frost"></div>
+<div id="ui">
+ <div class="brand"><div class="sigil"></div><div><div class="brand-name">EONTRACE</div><div class="brand-sub">Thế giới ghi nhớ.</div></div></div>
+ <div class="compass"><canvas id="compassCanvas" width="600" height="76"></canvas><div class="compass-label">THUNG LŨNG TRẮNG</div></div>
+ <div class="weather"><div class="weather-text"><div class="temp" id="temperature">−15°</div><div class="weather-label"><span id="weatherType">TUYẾT NHẸ</span> · <span id="clock">15:30</span><br><span id="dayCount">NGÀY 1</span></div></div><div class="tool-buttons"><button id="soundBtn" class="icon-btn" title="Bật / tắt âm thanh (M)" aria-label="Bật / tắt âm thanh"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8q4 4 0 8"/></svg></button><button id="helpBtn" class="icon-btn" title="Tạm dừng / hướng dẫn (Esc)" aria-label="Tạm dừng và hướng dẫn">?</button></div></div>
+ <div id="reticle" class="reticle"></div>
+ <div id="prompt" class="prompt"><div><span class="key">E</span><span id="promptText" class="prompt-text"></span></div><div id="promptSub" class="prompt-sub"></div><div id="buildInfo" class="build-info" hidden><span id="buildReason"></span><small id="buildDetails"></small></div></div>
+ <div id="vitals" class="vitals"><div class="vital"><div class="vital-row"><span class="vital-name">ĐỘ ẤM</span><span id="warmNum" class="vital-num">82%</span></div><div class="bar"><span id="warmBar"></span></div></div><div class="vital"><div class="vital-row"><span class="vital-name">THỂ LỰC</span><span id="staminaNum" class="vital-num">100%</span></div><div class="bar stamina"><span id="staminaBar"></span></div></div><div class="vital"><div class="vital-row"><span class="vital-name">NGHỈ NGƠI</span><span id="restNum" class="vital-num">88%</span></div><div class="bar rest"><span id="restBar"></span></div></div><div class="inventory"><strong id="woodNum">0</strong><span>gỗ</span><span> · </span><strong id="fiberNum">0</strong><span>sợi khô</span></div><div id="packInfo" class="pack-info"></div></div>
+ <div class="bottom-right"><div class="eyebrow">CHƯƠNG 01 / KỶ BĂNG HÀ</div><div id="location" class="location">Thung lũng Trắng</div><div id="coord" class="coord">X +12 · Z +22 · 0 m đã đi</div><div class="session-note">VẬT LIỆU & ÁNH SÁNG · v0.3<br>TỰ LƯU · KÍCH THƯỚC CÓ Ý NGHĨA</div></div>
+ <div id="objective" class="objective"><div class="eyebrow" id="objLabel">ĐỐM LỬA ĐẦU TIÊN</div><p id="objText">Tìm 3 cành nhỏ quanh khu trại.</p><div class="steps"><i></i><i></i><i></i></div></div>
+ <div id="toast" class="toast" role="status" aria-live="polite"></div>
+ <div id="campMarker" class="camp-marker"><b>♧</b><span id="campDist">TRẠI · 18 m</span></div>
+ <div id="helpStrip" class="help-strip"><span class="key">WASD</span> Đi <span class="key">SHIFT</span> Chạy <span class="key">E</span> Tương tác <span class="key">I</span> Túi <span class="key">G</span> Nghỉ <span class="key">ESC</span> Tạm dừng</div>
+ <div id="statusLine" class="status-line"></div>
+
+<nav id="quickbar" class="quickbar" aria-label="Công cụ và hành trang" hidden>
+<button data-tool="hands" title="Tay không (1)"><small>1</small><span class="glyph">◇</span><span class="label">Tay không</span></button>
+<button id="torchTool" data-tool="torch" title="Cầm đuốc (2)"><small>2</small><span class="glyph">♨</span><span class="label">Đuốc</span><i id="torchMeter" class="meter"></i></button>
+<button data-tool="shelter" title="Dựng mái trú (3 hoặc B)"><small>3</small><span class="glyph">⌂</span><span class="label">Mái trú</span></button>
+<button data-tool="marker" title="Đặt cọc (4)"><small>4</small><span class="glyph">⚑</span><span class="label">Cọc đường</span></button>
+<button id="bagButton" title="Hành trang (I)"><small>I</small><span class="glyph">▣</span><span class="label">Túi đồ</span></button>
+<button id="sleepButton" title="Nghỉ dưới mái trú (G)"><small>G</small><span class="glyph">☾</span><span class="label">Nghỉ</span></button>
+</nav><div id="debug"></div>
+</div>
+<div id="touchUI" class="touch-ui"><div id="joystick" class="joystick"><div id="thumb" class="thumb"></div></div><button id="touchUse" class="touch-btn">NHẶT / E</button><button id="touchJump" class="touch-btn">NHẢY</button><button id="touchRun" class="touch-btn">CHẠY</button><button id="touchPause" class="touch-btn" aria-label="Tạm dừng">Ⅱ</button><button id="touchRotate" class="touch-btn" hidden>XOAY</button><button id="touchTorch" class="touch-btn" hidden>CHÂM / T</button></div>
+<section id="intro" class="intro"><div class="brand"><div class="sigil"></div><div><div class="brand-name">EONTRACE</div><div class="brand-sub">Thế giới ghi nhớ.</div></div></div><div class="intro-inner"><div class="chapter-tag" id="introTag">01 / KHỞI ĐẦU GIỮA BĂNG TUYẾT</div><h1 id="introTitle">Thế giới mới.<br><em>Dấu chân đầu.</em></h1><p class="intro-description" id="introDesc">Bạn tỉnh dậy trong một thung lũng lạnh giá. Không có gì ngoài đôi chân, chút kiến thức và một thế giới chưa biết tên bạn.</p><button id="startBtn" class="start"><span id="startText">BƯỚC VÀO THẾ GIỚI</span><span class="arrow">↗</span></button><div class="intro-controls" id="introControls"><b>W A S D</b><span>Di chuyển · Chuột để nhìn quanh</span><b>SHIFT / SPACE</b><span>Chạy nhanh / Nhảy</span><b>E / ESC</b><span>Nhặt cành, nhóm lửa / Tạm dừng</span></div><div id="fallbackNote" class="notice">Giữ và kéo chuột trên cảnh để nhìn quanh.</div><div class="quality">Đồ họa: <button id="qualityBtn">Tự động</button> <span> · H: ẩn giao diện · M: âm thanh</span></div><div id="saveNote" class="save-note">Tiến trình được lưu trên trình duyệt này.</div><button id="reset">Bắt đầu lại từ đầu</button><div class="intro-foot">MÔI TRƯỜNG GIẢ LẬP · ĐỒ HỌA SINH BẰNG CODE<br>01 FILE HTML · KHÔNG CẦN MẠNG · KHÔNG CẦN CÀI ĐẶT</div></div></section>
+<div class="modal-wrap" id="modalWrap" hidden>
+ <section class="panel" id="bagPanel" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+  <div class="panel-header"><div><div class="eyebrow">VẬT LIỆU / KIẾN THỨC / CHUẨN BỊ</div><h2 id="bagTitle">Mỗi vật liệu, một vai trò.</h2></div><button class="close-panel" data-close aria-label="Đóng">×</button></div>
+  <div class="bag-layout"><div><div class="resource-grid"><div class="resource-card"><strong id="bagWood">0</strong><span>Món gỗ</span></div><div class="resource-card"><strong id="bagFiber">0</strong><span>Sợi khô</span></div></div><div class="capacity" id="bagCapacity"></div><div class="note-box" id="bagTip">Khung cần cọc dài, không phải nhiều cành nhỏ. Giữ 4 cọc dài cho lều. Nhóm lửa bằng 3 cành nhỏ. Kích thước là điều kiện thật, không chỉ tên gọi.</div><div class="material-summary" aria-label="Các cỡ gỗ">
+<div class="material-stat twig"><svg viewBox="0 0 42 24" aria-hidden="true"><path d="M7 18L31 7M20 12L18 5"/></svg><strong id="count-twig">0</strong><span>Cành nhỏ</span><small>0,35–0,85 m<br>1 ô · nhóm lửa</small></div>
+<div class="material-stat branch"><svg viewBox="0 0 42 24" aria-hidden="true"><path d="M4 18L37 7M4 15L36 4M4 15V18M36 4L37 7"/></svg><strong id="count-branch">0</strong><span>Thanh vừa</span><small>1,05–1,65 m<br>2 ô · mái, đuốc</small></div>
+<div class="material-stat pole"><svg viewBox="0 0 42 24" aria-hidden="true"><path d="M3 17L35 5M5 22L38 10M35 5L38 10M3 17L5 22"/></svg><strong id="count-pole">0</strong><span>Cọc dài</span><small>2,50–3,20 m<br>4 ô · khung chịu lực</small></div>
+</div><h3 class="material-heading">Kích thước từng món</h3><div id="materialList" class="material-list"></div>
+<h3 class="material-heading">Củi thêm vào lửa · phím Q</h3><div class="fuel-choices" role="group" aria-label="Loại củi được đốt"><button id="fuel-twig" aria-pressed="true">Cành nhỏ</button><button id="fuel-branch" aria-pressed="false">Thanh vừa</button><button id="fuel-pole" aria-pressed="false">Cọc dài</button></div><p id="fuelNote" class="fuel-note"></p><details class="nature-panel" aria-label="Quy luật tự nhiên"><summary>
+ <div class="eyebrow" id="natureSeason">MÙA ĐÔNG · NGUỒN SỐNG CÓ HẠN</div>
+ <h3>Nguồn sống có hạn.</h3><small class="nature-glance">Củi: 4–9/ngày · Cỏ: không mọc thêm</small></summary>
+ <div class="nature-rule"><span>01 / CỦI RỤNG</span><strong>4–9 món gỗ / bình minh</strong><p>Gỗ mới nằm gần cây, không phải hồi lại vật vừa nhặt. Củi cũ còn nguyên; tối đa 48 món gỗ nằm trên mặt đất.</p><small id="natureNext"></small><small id="natureWood"></small></div>
+ <div class="nature-rule"><span>02 / CỎ NGỦ ĐÔNG</span><strong>Không mọc thêm</strong><p>Cỏ vàng là thân khô còn sót. Thu hoạch 1 lần để lấy 1 sợi; gốc trơ vẫn còn dưới tuyết.</p><small id="natureGrass"></small></div>
+ <p class="nature-foot" id="natureCollected"></p><p class="nature-foot">Kịch bản cố định mùa đông, chưa có chuyển mùa tự động. Quy tắc cân bằng gameplay, không phải số liệu sinh thái thực.</p>
+ </details><p class="panel-note">Sợi khô: các bụi cỏ vàng trên tuyết.<br>Trong hành trang, thế giới tạm dừng.</p><button id="journalButton" class="small-btn secondary">Đọc nhật ký dấu vết</button></div>
+  <div><div class="craft-card"><div><h3>Đuốc cầm tay</h3><p id="torchRecipe">1 thanh vừa + 1 sợi. Châm bằng lửa trại.</p></div><button id="craftTorch" class="small-btn">Chế tạo</button></div><div class="craft-card"><div><h3>Mái trú đúng kích thước</h3><p>4 cọc dài + 5 thanh vừa + 3 sợi.<br>Đặt bản thiết kế, bổ sung đúng cỡ từng bước.</p></div><button id="planShelter" class="small-btn secondary">Đặt mái trú</button></div><div id="buildRecipes"></div><div class="craft-card"><div><h3>Bẻ thanh gỗ</h3><p>1 thanh vừa → 2 cành nhỏ.<br>Không ghép cành nhỏ thành cọc. Có hao hụt nhiên liệu.</p></div><button id="splitWood" class="small-btn secondary">Bẻ gỗ</button></div><div class="craft-card"><div><h3>Cọc đánh dấu đường</h3><p>1 thanh vừa ≥ 1 m. Tồn tại khi dấu chân bị tuyết phủ.</p></div><button id="planMarker" class="small-btn secondary">Đặt cọc</button></div><div class="craft-card"><div><h3>Nghỉ qua đêm</h3><p>Vào dưới mái trú đã lợp. Nhiên liệu và thời tiết vẫn thay đổi khi ngủ.</p></div><button id="bagSleep" class="small-btn secondary">Nghỉ / G</button></div></div></div>
+  <div class="panel-footer"><span class="panel-note">Bản lưu v0.3 tách riêng; nhập được JSON v0.2 và v0.2.1. Củi cũ chuyển thành thanh vừa. Xuất bản lưu để giữ tiến trình khi đổi file hoặc trình duyệt.</span><button id="exportSave" class="small-btn secondary">Xuất bản lưu</button><button id="importSave" class="small-btn secondary">Nhập bản lưu</button><input id="fileImport" type="file" accept=".json,application/json"></div><div id="fileStatus" class="file-status" role="status"></div>
+ </section>
+ <section class="panel" id="sleepPanel" role="dialog" aria-modal="true" aria-labelledby="sleepTitle" hidden>
+  <div class="panel-header"><div><div class="eyebrow">CHỌN CÁCH CHỜ BÌNH MINH</div><h2 id="sleepTitle">Trước khi khép mắt.</h2></div><button class="close-panel" data-close aria-label="Đóng">×</button></div>
+  <p id="sleepStatus"></p><div class="note-box" id="sleepWarning"></div><div class="sleep-grid" id="sleepOptions"></div><p class="panel-note">Ước tính dùng chính luật thời tiết và giữ ấm của bản mẫu. Quá lạnh sẽ tự thức dậy. Đuốc được dập khi ngủ. Đây là mô phỏng game, không phải hướng dẫn sinh tồn thực tế.</p>
+ </section>
+ <section class="panel" id="journalPanel" role="dialog" aria-modal="true" aria-labelledby="journalTitle" hidden>
+  <div class="panel-header"><div><div class="eyebrow">THẾ GIỚI GHI NHỚ</div><h2 id="journalTitle">Những gì bạn để lại.</h2></div><button class="close-panel" data-close aria-label="Đóng">×</button></div><p class="panel-note">Các sự kiện đã thực sự xảy ra trong phiên chơi. Công trình, cọc đường và vật liệu đã nhặt được lưu lại; dấu chân có thể bị tuyết che phủ.</p><div id="journalList" class="journal-list"></div>
+ </section>
+ <section class="panel" id="reportPanel" role="dialog" aria-modal="true" aria-labelledby="reportTitle" hidden>
+  <div class="panel-header"><div><div class="eyebrow" id="reportEyebrow">THẾ GIỚI KHÔNG NGỪNG KHI BẠN NGỦ</div><h2 id="reportTitle">Một khoảng đêm đã qua.</h2></div><button class="close-panel" data-close aria-label="Đóng">×</button></div><p id="reportText"></p><div class="report-stats" id="reportStats"></div><div class="note-box" id="reportConsequence"></div><div class="panel-footer"><button id="wakeButton" class="small-btn" data-close>Mở mắt, tiếp tục.</button><span class="panel-note">Bạn vẫn có thể đi tiếp, dựng thêm mái trú hoặc trở lại hồ băng.</span></div>
+ </section>
+</div>
+<div class="sleep-overlay" id="sleepOverlay" hidden><div class="sleep-inner"><div class="eyebrow">ĐÊM ĐẦU TIÊN / EONTRACE</div><h2>Gió vẫn đi qua rừng.</h2><div class="sleep-clock" id="sleepClock">00:00</div><p id="sleepLive">Ngọn lửa đang tiêu hao nhiên liệu.</p><div class="sleep-progress"><span id="sleepProgress"></span></div><button id="cancelSleep" class="small-btn secondary">Thức dậy sớm</button></div></div>
+
+<div id="loading" class="loading"><div class="loading-inner"><div class="loading-logo">EONTRACE</div><div class="loader-line"></div><p id="loadingText">Đang dựng thung lũng và vật liệu…</p></div></div>
+<!-- SCRIPTS -->
+</body></html>

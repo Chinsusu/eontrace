@@ -1,0 +1,4 @@
+# Repo này dựa vào hash byte (SHA256SUMS.txt của gói 0.3 và các bản đối chiếu trong
+# release/), nên không chuẩn hóa dòng kết thúc khi add hay checkout. File nào lưu
+# mã nào thì nhận mã đó.
+* -text

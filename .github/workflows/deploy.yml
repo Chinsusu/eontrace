@@ -1,4 +1,4 @@
-name: Deploy EONTRACE v0.2
+name: Deploy EONTRACE to Cloudflare Workers
 
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   deploy:
-    name: Build and deploy to Cloudflare Workers
+    name: Verify, build and deploy the current version
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -40,29 +40,27 @@ jobs:
           [ "${ok}" = "1" ]
           npx --no-install wrangler --version
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      # check + 42 test Node + packer, chạy trong games/v0.3. Không cần package npm nào.
+      - name: Check, test and build from src
+        run: npm run verify
 
-      - name: Build single-file game
-        run: python3 games/v0.2/src/build.py
-
-      - name: Assemble site directory
+      # Lệnh này cũng tạo public/index.html từ games/v0.3/dist/index.html.
+      - name: Assemble the site directory
         run: |
-          mkdir -p public
-          cp games/v0.2/index.html public/index.html
+          npm run build
           ls -l public
+
+      # Bản bất biến của gói bàn giao: 80 file, hash tính theo đường dẫn trong gói.
+      - name: Verify handover hashes
+        run: npm run integrity
 
       - name: Report drift from the handover artifact
         run: |
-          if cmp -s public/index.html release/v0.2/EONTRACE_Dem_Dau_Tien_v0.2.html; then
-            echo "Build matches release/v0.2/EONTRACE_Dem_Dau_Tien_v0.2.html byte for byte."
+          if cmp -s public/index.html release/v0.3/EONTRACE_v0.3.html; then
+            echo "Build matches release/v0.3/EONTRACE_v0.3.html byte for byte."
           else
             echo "::notice::Built output differs from the handover artifact. Source changed since packaging; this is expected while developing."
           fi
-
-      - name: Syntax check the bundled JavaScript
-        run: node --check games/v0.2/qa/game.js
 
       - name: Deploy to Cloudflare
         id: deploy
@@ -71,8 +69,14 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Report the deployed URL
+      - name: Report the deployed version and URL
         run: |
-          echo "Deployed: ${{ steps.deploy.outputs.deployment-url }}"
-          echo "### Deployed EONTRACE v0.2" >> "$GITHUB_STEP_SUMMARY"
-          echo "URL: ${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
+          version=$(node -p "require('./games/v0.3/package.json').version")
+          bytes=$(wc -c < public/index.html)
+          echo "Deployed EONTRACE ${version} (${bytes} bytes): ${{ steps.deploy.outputs.deployment-url }}"
+          {
+            echo "### Deployed EONTRACE ${version}"
+            echo ""
+            echo "- URL: ${{ steps.deploy.outputs.deployment-url }}"
+            echo "- Nguồn build: \`games/v0.3/src\`, \`${bytes}\` byte"
+          } >> "$GITHUB_STEP_SUMMARY"

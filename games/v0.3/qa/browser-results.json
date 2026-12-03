@@ -1,0 +1,209 @@
+{
+  "mode": "Native WebGL 2; Chromium headful, Mesa/ANGLE software renderer, deterministic storage/RAF/input adapters",
+  "gpu": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+    "error": 0
+  },
+  "passed": 49,
+  "total": 49,
+  "errors": [],
+  "results": [
+    {
+      "name": "App initializes as v0.3.0 with native WebGL 2",
+      "pass": true
+    },
+    {
+      "name": "Shaders link and framebuffer has no GL error",
+      "pass": true
+    },
+    {
+      "name": "Legacy resource coordinates remain exact after scenery improvements",
+      "pass": true
+    },
+    {
+      "name": "New world has finite wood and grass",
+      "pass": true
+    },
+    {
+      "name": "Every wood node has valid, stable dimensions",
+      "pass": true
+    },
+    {
+      "name": "Pickup transfers one measured wood piece and removes it from the ground",
+      "pass": true
+    },
+    {
+      "name": "A large pole cannot fit into one remaining inventory slot",
+      "pass": true
+    },
+    {
+      "name": "Frame rejects 20 small sticks without consuming any",
+      "pass": true
+    },
+    {
+      "name": "Frame rejects medium wood even with enough count",
+      "pass": true
+    },
+    {
+      "name": "Frame consumes four long poles and progresses one stage",
+      "pass": true
+    },
+    {
+      "name": "Roof refuses insufficient medium wood, atomically",
+      "pass": true
+    },
+    {
+      "name": "Roof consumes exact medium wood and fibre",
+      "pass": true
+    },
+    {
+      "name": "Walls complete shelter using the third typed recipe",
+      "pass": true
+    },
+    {
+      "name": "Round-trip save retains dimensions, inventory, structures, seed and clock",
+      "pass": true
+    },
+    {
+      "name": "Corrupted dimensions are rejected without replacing current progress",
+      "pass": true
+    },
+    {
+      "name": "Duplicate inventory IDs are rejected",
+      "pass": true
+    },
+    {
+      "name": "World wood identity cannot conflict with its node",
+      "pass": true
+    },
+    {
+      "name": "Legacy v0.2 save keeps inventory, time, completed shelter and depleted resources",
+      "pass": true
+    },
+    {
+      "name": "Legacy v0.2.1 keeps ecological history and all collected IDs",
+      "pass": true
+    },
+    {
+      "name": "Legacy over-capacity inventory is preserved, not silently discarded",
+      "pass": true
+    },
+    {
+      "name": "Reloading before dawn cannot reroll tomorrow dimensions or locations",
+      "pass": true
+    },
+    {
+      "name": "Dawn is processed once, not once per load",
+      "pass": true
+    },
+    {
+      "name": "Winter grass stays exhausted over several dawns",
+      "pass": true
+    },
+    {
+      "name": "Ignition does not consume reserved long poles",
+      "pass": true
+    },
+    {
+      "name": "Three small sticks ignite the fire",
+      "pass": true
+    },
+    {
+      "name": "Selected fuel is explicit and never auto-falls back",
+      "pass": true
+    },
+    {
+      "name": "Full fire does not consume additional wood",
+      "pass": true
+    },
+    {
+      "name": "Cutting medium wood creates two valid smaller pieces",
+      "pass": true
+    },
+    {
+      "name": "Torch uses medium timber and fibre, leaving poles alone",
+      "pass": true
+    },
+    {
+      "name": "Torch lights only near a live campfire",
+      "pass": true
+    },
+    {
+      "name": "Inventory modal pauses the survival clock",
+      "pass": true
+    },
+    {
+      "name": "Forward walking changes position and creates snow footprints",
+      "pass": true
+    },
+    {
+      "name": "Ice retains movement inertia",
+      "pass": true
+    },
+    {
+      "name": "Placement is free until a valid material recipe is applied",
+      "pass": true
+    },
+    {
+      "name": "Marker requires medium wood, not a small twig",
+      "pass": true
+    },
+    {
+      "name": "Sleep advances time, consumes fuel and generates a report",
+      "pass": true
+    },
+    {
+      "name": "Low and high graphics preserve simulation state and render without GL errors",
+      "pass": true
+    },
+    {
+      "name": "Export does not expose internal inventory references",
+      "pass": true
+    },
+    {
+      "name": "All native GL calls finish without errors",
+      "pass": true
+    },
+    {
+      "name": "Desktop construction instructions have no overlapping panels",
+      "pass": true
+    },
+    {
+      "name": "Mutation hooks absent in ordinary release play",
+      "pass": true
+    },
+    {
+      "name": "Mobile gameplay fits viewport",
+      "pass": true
+    },
+    {
+      "name": "Mobile inventory opens through touch toolbar",
+      "pass": true
+    },
+    {
+      "name": "Mobile inventory fits viewport",
+      "pass": true
+    },
+    {
+      "name": "Touch fuel selection updates simulation",
+      "pass": true
+    },
+    {
+      "name": "Landscape mobile fits viewport",
+      "pass": true
+    },
+    {
+      "name": "Portrait construction instructions fit above toolbar",
+      "pass": true
+    },
+    {
+      "name": "Landscape construction instructions fit above toolbar",
+      "pass": true
+    },
+    {
+      "name": "No uncaught JavaScript errors on desktop or mobile",
+      "pass": true
+    }
+  ]
+}

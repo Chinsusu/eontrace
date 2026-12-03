@@ -2,9 +2,13 @@
 public/
 games/*/index.html
 games/v0.2/qa/game.js
+# 0.3: packer sinh ba bản HTML từ src/. Bản đối chiếu nằm trong release/v0.3/.
+games/v0.3/dist/
+games/v0.3/EONTRACE_v0.3.html
 
 # Công cụ
 node_modules/
+.wrangler/
 
 # File cục bộ
 .DS_Store
@@ -12,3 +16,4 @@ node_modules/
 
 # Gói bàn giao gốc và ZIP nền (giữ trên đĩa, không đưa vào repo)
 /EONTRACE_Tai_Lieu_va_2_Ban_HTML.zip
+/EONTRACE_v0.3_Source.zip

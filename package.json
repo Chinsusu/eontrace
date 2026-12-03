@@ -1,14 +1,21 @@
 {
   "name": "eontrace",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "EONTRACE - game sinh tồn 3D góc nhìn thứ nhất trên web. Bản đang deploy: v0.2 Dem dau tien.",
+  "description": "EONTRACE - game sinh tồn 3D góc nhìn thứ nhất trên web. Bản đang deploy: v0.3 Vat lieu & Anh sang.",
   "scripts": {
-    "build": "python3 games/v0.2/src/build.py && mkdir -p public && cp games/v0.2/index.html public/index.html",
+    "build": "cd games/v0.3 && npm run build && mkdir -p ../../public && cp dist/index.html ../../public/index.html",
     "build:v01": "python3 games/v0.1/build.py",
-    "check": "node --check games/v0.2/qa/game.js",
+    "build:v02": "python3 games/v0.2/src/build.py && node --check games/v0.2/qa/game.js",
+    "build:v03": "cd games/v0.3 && npm run build",
+    "check": "cd games/v0.3 && npm run check",
+    "test": "cd games/v0.3 && npm test",
+    "verify": "cd games/v0.3 && npm run verify",
+    "integrity": "cd games/v0.3 && if command -v sha256sum >/dev/null 2>&1; then sha256sum -c SHA256SUMS.txt; else shasum -a 256 -c SHA256SUMS.txt; fi",
     "dev": "npm run build && npx wrangler dev",
-    "deploy": "npm run build && npm run check && npx wrangler deploy"
+    "dev:v03": "cd games/v0.3 && npm run dev",
+    "preview:v03": "cd games/v0.3 && npm run preview",
+    "deploy": "npm run verify && npm run build && npx wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4"
