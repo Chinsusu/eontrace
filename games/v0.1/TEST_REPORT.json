@@ -1,0 +1,131 @@
+{
+  "test_environment": "Chromium 144, software WebGL/SwiftShader, HTML injected into about:blank because navigation is disabled by environment policy. Deterministic update calls. Storage adapter explicitly used for serialization tests. No real-device performance certification.",
+  "results": [
+    {
+      "test": "Initialize WebGL 2",
+      "passed": true,
+      "details": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    {
+      "test": "Start button",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "Pointer lock acquired",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "WASD walking",
+      "passed": true,
+      "details": 4.5563861820812885
+    },
+    {
+      "test": "Snow footprints",
+      "passed": true,
+      "details": 3
+    },
+    {
+      "test": "Sprint consumes stamina",
+      "passed": true,
+      "details": {
+        "meters": 5.997732434126242,
+        "stamina": 81.00000000000026
+      }
+    },
+    {
+      "test": "Jump leaves ground",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "Gravity lands on terrain",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "Collect 3 separate branches",
+      "passed": true,
+      "details": 3
+    },
+    {
+      "test": "Ignite fire costs 3 wood",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "Fire warms player and burns fuel",
+      "passed": true,
+      "details": {
+        "warmth": 63.00000000000029,
+        "fuel": 221.9999999999976
+      }
+    },
+    {
+      "test": "Lake is walkable ice",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "Ice retains sliding momentum",
+      "passed": true,
+      "details": 1.9238971713520778
+    },
+    {
+      "test": "Snow stops faster than ice",
+      "passed": true,
+      "details": 0.11474996158684231
+    },
+    {
+      "test": "Tree collision",
+      "passed": true,
+      "details": {
+        "distance": 0.6542375539965004,
+        "required": 0.6532375539964996
+      }
+    },
+    {
+      "test": "World boundary",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "Serialize complete save",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "Escape pauses",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "No JS exceptions",
+      "passed": true,
+      "details": []
+    },
+    {
+      "test": "No network requests",
+      "passed": true,
+      "details": []
+    },
+    {
+      "test": "Restore save data (storage adapter)",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "Mobile controls visible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test": "Touch joystick moves player",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "errors": [],
+  "network_requests": []
+}

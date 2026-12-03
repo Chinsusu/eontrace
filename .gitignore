@@ -1,0 +1,14 @@
+# Đầu ra của build — sinh ra từ nguồn trong games/, không commit
+public/
+games/*/index.html
+games/v0.2/qa/game.js
+
+# Công cụ
+node_modules/
+
+# File cục bộ
+.DS_Store
+*.local
+
+# Gói bàn giao gốc và ZIP nền (giữ trên đĩa, không đưa vào repo)
+/EONTRACE_Tai_Lieu_va_2_Ban_HTML.zip

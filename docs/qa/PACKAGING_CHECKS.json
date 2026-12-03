@@ -1,0 +1,147 @@
+{
+  "packaged_on": "2026-12-03",
+  "scope": "Packaging and document review only; historical gameplay tests are preserved, not rerun in full.",
+  "results": [
+    {
+      "check": "v0.1: build source",
+      "passed": true,
+      "details": "Built index.html: 65,788 bytes"
+    },
+    {
+      "check": "v0.1: preserved playable HTML",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "v0.1: source index matches playable HTML",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "v0.1: rebuild byte-for-byte matches original",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "v0.1: no external assets in HTML",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "check": "v0.1: JavaScript parses",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "v0.2: build source",
+      "passed": true,
+      "details": "Built 119722 bytes"
+    },
+    {
+      "check": "v0.2: preserved playable HTML",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "v0.2: source index matches playable HTML",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "v0.2: rebuild byte-for-byte matches original",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "v0.2: no external assets in HTML",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "check": "v0.2: JavaScript parses",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "GDD md: archived unmodified",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "GDD docx: archived unmodified",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "GDD pdf: archived unmodified",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "Launcher desktop",
+      "passed": true,
+      "details": {
+        "viewport": [
+          1440,
+          1050
+        ],
+        "method": "HTML rendered by set_content with in-memory copies of local preview images; direct file navigation blocked by environment; no link navigation tested",
+        "images_loaded": true,
+        "horizontal_overflow": false,
+        "two_game_links": true,
+        "page_errors": []
+      }
+    },
+    {
+      "check": "Launcher mobile",
+      "passed": true,
+      "details": {
+        "viewport": [
+          390,
+          844
+        ],
+        "method": "HTML rendered by set_content with in-memory copies of local preview images; direct file navigation blocked by environment; no link navigation tested",
+        "images_loaded": true,
+        "horizontal_overflow": false,
+        "two_game_links": true,
+        "page_errors": []
+      }
+    },
+    {
+      "check": "v0.1: every source member preserved",
+      "passed": true,
+      "details": {
+        "files": 9,
+        "source_archive_sha256": "9fbeba1027309bed45d1e1728909dfaefe16af32c268af153786f58baa6fa70f"
+      }
+    },
+    {
+      "check": "v0.2: every source member preserved",
+      "passed": true,
+      "details": {
+        "files": 12,
+        "source_archive_sha256": "a622e3f38fa10da66d7e87894d84b36e41813c4ef791b8898dffddeafc02fcce"
+      }
+    },
+    {
+      "check": "Summary PDF/Word visual inspection",
+      "passed": true,
+      "details": "Rendered all 8 pages, visually reviewed each page. No clipping or missing glyphs found."
+    },
+    {
+      "check": "All launcher local links resolve in package",
+      "passed": true,
+      "details": {
+        "count": 18
+      }
+    },
+    {
+      "check": "Exactly two playable release files",
+      "passed": true,
+      "details": [
+        "EONTRACE_Bang_Ha_v0.1.html",
+        "EONTRACE_Dem_Dau_Tien_v0.2.html"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17303e">
+<meta name="description" content="EONTRACE: bản mẫu sinh tồn góc nhìn thứ nhất trong thung lũng băng tuyết. Đồ họa sinh bằng code, chơi ngoại tuyến.">
+<link rel="icon" href="data:,">
+<title>EONTRACE · Đêm đầu tiên · v0.2</title>
+<style>
+:root{--ink:#eef5f6;--muted:#b8cbd0;--amber:#e9bd80;--panel:rgba(17,36,44,.69);--line:rgba(224,240,242,.18);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);font-synthesis:none}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8cabb8}button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #efc792;outline-offset:5px}#world{display:block;width:100%;height:100%;touch-action:none;outline:0}#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,27,36,.25),transparent 23%,transparent 57%,rgba(9,27,36,.67));z-index:1}#frost{position:fixed;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 140px 40px #cce9ed;opacity:0;transition:opacity .8s}#ui{position:fixed;inset:0;pointer-events:none;z-index:3}button,.interactive{pointer-events:auto}.brand{position:absolute;top:30px;left:34px;display:flex;gap:14px;align-items:center}.sigil{width:31px;height:38px;position:relative;border-left:1px solid #d9e8e9;transform:skew(-15deg)}.sigil:before,.sigil:after{content:"";position:absolute;width:23px;border-top:1px solid #d9e8e9;left:0;transform:rotate(-28deg);transform-origin:left}.sigil:before{top:8px}.sigil:after{top:29px;width:29px}.brand-name{font-size:18px;letter-spacing:.29em;font-weight:600}.brand-sub{font-size:9px;letter-spacing:.2em;margin-top:6px;color:#cee0e4;text-transform:uppercase}.weather{position:absolute;right:34px;top:29px;display:flex;align-items:center;gap:22px}.weather-text{text-align:right}.temp{font-size:23px;font-weight:300;letter-spacing:-.04em}.weather-label{margin-top:4px;font-size:9px;letter-spacing:.18em;color:#d0e1e4}.icon-btn{width:35px;height:35px;border:1px solid var(--line);border-radius:50%;background:rgba(14,33,42,.18);color:var(--ink);font-size:15px;display:grid;place-items:center;transition:.2s}.icon-btn:hover{background:rgba(225,240,243,.18);border-color:#d6e5e6}.tool-buttons{display:flex;gap:8px}.icon-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}.compass{position:absolute;left:50%;top:29px;transform:translateX(-50%);width:300px;text-align:center;opacity:.85;transition:opacity .3s}.compass canvas{width:300px;height:38px}.compass:after{content:"";position:absolute;left:50%;top:28px;width:3px;height:3px;background:var(--amber);transform:rotate(45deg)}.compass-label{font-size:8px;letter-spacing:.23em;margin-top:5px;color:#dce8e9}.vitals{position:absolute;bottom:35px;left:34px;width:218px;opacity:0;transform:translateY(8px);transition:.5s}.vitals.on{opacity:1;transform:none}.vital{margin-bottom:16px}.vital-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.vital-name{font-size:9px;letter-spacing:.16em;color:#e4eeee}.vital-num{font:11px ui-monospace,monospace;color:var(--amber)}.bar{height:3px;background:rgba(230,242,244,.17);overflow:hidden}.bar span{display:block;width:100%;height:100%;background:#d7c39f;transition:width .16s linear}.stamina span{background:#a9c8d2}.inventory{padding-top:4px;display:flex;align-items:center;gap:10px;font-size:11px;color:#d3e0e3}.wood-mark{font-size:22px;color:var(--amber);line-height:1;transform:rotate(-30deg)}.inventory strong{color:#fff;font-weight:500;font-size:14px}.bottom-right{position:absolute;right:34px;bottom:35px;text-align:right}.eyebrow{font-size:9px;font-weight:600;letter-spacing:.24em;color:var(--amber);text-transform:uppercase}.location{font-family:Georgia,"Times New Roman",serif;font-size:23px;margin-top:8px;font-weight:400}.coord{margin-top:10px;font:9px ui-monospace,monospace;letter-spacing:.08em;color:#c0d2d7}.session-note{font-size:9px;color:#bbd1d8;letter-spacing:.08em;margin-top:10px}.reticle{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 2px #142e39;transform:translate(-50%,-50%);display:none}.reticle.target{width:11px;height:11px;background:transparent;border:1px solid #f3d1a0;box-shadow:0 0 0 4px rgba(0,0,0,.05)}.prompt{position:absolute;top:calc(50% + 30px);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;opacity:0;transition:opacity .2s;text-shadow:0 2px 9px #122b37}.prompt.show{opacity:1}.key{display:inline-grid;place-items:center;min-width:23px;height:23px;border:1px solid rgba(230,240,242,.6);border-radius:4px;font:11px ui-monospace,monospace;margin-right:9px;background:rgba(10,31,39,.55)}.prompt-text{font-size:12px;letter-spacing:.02em}.prompt-sub{margin-top:8px;font-size:10px;color:#d0e0e4;letter-spacing:.04em}.objective{position:absolute;left:50%;bottom:39px;transform:translateX(-50%);text-align:center;width:400px;max-width:42vw;opacity:0;transition:.4s}.objective.on{opacity:1}.objective p{font-size:12px;letter-spacing:.015em;margin:8px 0 10px;color:#f0f4f4}.objective .steps{display:flex;justify-content:center;gap:6px}.objective .steps i{width:24px;height:2px;background:rgba(230,240,242,.25)}.objective .steps i.done{background:var(--amber)}.toast{position:absolute;left:50%;bottom:145px;transform:translate(-50%,12px);background:rgba(19,39,46,.86);border:1px solid rgba(209,229,233,.16);border-radius:5px;padding:14px 20px;max-width:440px;width:max-content;text-align:center;font-size:12px;line-height:1.6;opacity:0;transition:.3s;color:#e9f0ef;backdrop-filter:blur(10px)}.toast.show{opacity:1;transform:translate(-50%,0)}.camp-marker{position:absolute;display:none;transform:translate(-50%,-50%);text-align:center;color:#ffe1a7;font-size:9px;letter-spacing:.08em;text-shadow:0 2px 6px #12303d}.camp-marker b{display:block;font-size:17px;margin-bottom:5px;font-weight:300}.help-strip{position:absolute;left:50%;bottom:115px;transform:translateX(-50%);font-size:9px;letter-spacing:.05em;color:#d1e1e5;white-space:nowrap;opacity:0;transition:opacity 1s}.help-strip.visible{opacity:.9}.help-strip .key{height:18px;min-width:19px;font-size:9px;margin:0 4px 0 12px}.intro{position:fixed;inset:0;z-index:5;display:flex;align-items:center;padding:90px 9vw 105px;background:linear-gradient(90deg,rgba(10,27,35,.79),rgba(12,34,43,.36) 43%,transparent 76%);transition:opacity .65s,visibility .65s}.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{max-width:500px}.chapter-tag{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.22em;color:#dfc49c;margin-bottom:25px}.chapter-tag:before{content:"";height:1px;width:28px;background:#d5b889}.intro h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(42px,5.6vw,78px);letter-spacing:-.04em;line-height:1.08;margin:0 0 22px;color:#f0f1e9}.intro h1 em{font-style:italic;font-weight:400;color:#e4c49a}.intro-description{font-size:13px;line-height:1.9;max-width:345px;color:#c3d3d8;margin:0 0 29px}.start{border:0;border-radius:2px;background:#e8c597;color:#20313a;height:49px;padding:0 25px;letter-spacing:.13em;font-size:10px;font-weight:650;display:inline-flex;gap:27px;align-items:center;box-shadow:0 4px 24px #11283322;transition:.2s}.start:hover{background:#f4d6af;transform:translateY(-1px)}.start .arrow{font-size:19px;font-weight:300}.intro-controls{margin-top:22px;display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:10px;color:#aebfc4;line-height:1.6}.intro-controls b{font:10px ui-monospace,monospace;color:#e0e8e8;font-weight:400;letter-spacing:.04em}.intro-foot{margin-top:29px;color:#98afb6;font-size:9px;letter-spacing:.08em;line-height:1.8}.intro #reset{margin-top:16px;background:none;border:0;padding:6px 0;color:#c5d9df;font-size:10px;text-decoration:underline;display:none}.intro .save-note{color:#b8cbd0;font-size:10px;margin-top:13px;display:none}.pause-brand{position:fixed;top:31px;left:35px;z-index:6;pointer-events:none;display:none}.intro:not(.hidden)~.pause-brand{display:block}.loading{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#17303e;transition:opacity .4s}.loading.hidden{opacity:0;pointer-events:none}.loading-inner{text-align:center;max-width:440px;padding:30px}.loading-logo{font-size:24px;letter-spacing:.3em;margin-bottom:18px}.loading p{font-size:12px;line-height:1.7;color:#b6ccd6}.loader-line{width:160px;height:2px;background:#304d5d;overflow:hidden;margin:28px auto}.loader-line:after{content:"";display:block;background:#d8bd93;width:40%;height:100%;animation:loading 1.2s infinite}@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(350%)}}.touch-ui{position:fixed;inset:0;z-index:4;pointer-events:none;display:none}.touch-ui.on{display:block}.joystick{position:absolute;left:24px;bottom:140px;width:110px;height:110px;border:1px solid rgba(236,247,250,.3);border-radius:50%;background:#17344233;touch-action:none;pointer-events:auto}.joystick .thumb{position:absolute;top:35px;left:35px;width:40px;height:40px;border-radius:50%;background:rgba(230,240,240,.2);border:1px solid #dce7e955}.touch-btn{position:absolute;right:28px;bottom:148px;width:54px;height:54px;border-radius:50%;border:1px solid #dce7e966;background:#19343d66;color:#ecf3f5;font-size:10px;touch-action:none;pointer-events:auto;backdrop-filter:blur(3px)}#touchJump{right:92px;bottom:181px}#touchRun{left:150px;right:auto;bottom:174px}#touchPause{right:27px;top:80px;bottom:auto;width:35px;height:35px}.hidden-ui .vitals,.hidden-ui .bottom-right,.hidden-ui .objective,.hidden-ui .weather,.hidden-ui .brand,.hidden-ui .compass,.hidden-ui .reticle,.hidden-ui .camp-marker,.hidden-ui .help-strip{opacity:0!important;pointer-events:none}#debug{position:absolute;top:99px;right:34px;font:9px ui-monospace,monospace;color:#a8c4d0;display:none}.quality{font-size:9px;letter-spacing:.03em;color:#c6d7dc;margin-top:12px}.quality button{background:none;border:0;border-bottom:1px solid #92aab3;color:#d9e8ec;font-size:10px;padding:1px 0}.intro .notice{font-size:10px;color:#eac795;margin-top:13px;display:none}.pause-divider{height:1px;width:46px;background:#e2c39c66;margin:23px 0}@media(max-width:800px){.brand{left:20px;top:22px}.brand-name{font-size:14px}.brand-sub{font-size:7px}.weather{right:20px;top:20px;gap:12px}.temp{font-size:20px}.weather-label{font-size:7px}.compass{top:82px}.compass-label{display:none}.intro{padding:100px 7vw 55px}.intro h1{font-size:48px}.intro-description{font-size:12px}.vitals{left:20px;bottom:22px;width:150px}.vital{margin-bottom:12px}.bottom-right{right:20px;bottom:24px}.location{font-size:19px}.coord{font-size:8px}.objective{bottom:125px;max-width:80vw;width:340px}.help-strip{display:none}.toast{bottom:205px;max-width:85vw;font-size:11px}.intro-controls{font-size:9px;gap:7px 16px}.tool-buttons{gap:5px}.icon-btn{width:30px;height:30px}.session-note{font-size:8px}.chapter-tag{font-size:8px}.intro-foot{font-size:8px;margin-top:18px}.intro .quality{font-size:9px}.prompt{top:calc(50% + 24px)}.prompt-text{font-size:11px}}@media(max-height:560px){.intro{padding-top:75px;padding-bottom:35px}.intro h1{font-size:39px;margin-bottom:12px}.chapter-tag{margin-bottom:12px}.intro-description{margin-bottom:15px;line-height:1.6}.intro-controls{margin-top:13px;gap:4px 12px}.intro-foot{margin-top:12px}.intro .quality{margin-top:6px}.intro .save-note{margin-top:8px}.intro #reset{margin-top:5px}.vitals{bottom:20px}.compass{top:20px}.objective{bottom:25px}.help-strip{display:none}.joystick{bottom:105px;width:90px;height:90px}.joystick .thumb{top:25px;left:25px}.touch-btn{bottom:110px}#touchJump{bottom:151px}.bottom-right{bottom:23px}.toast{bottom:102px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}.loader-line:after{animation:none}}
+
+.intro>.brand{pointer-events:none}.vital-name{font-size:10px}.intro:not(.hidden) .brand-name{color:#e3edf0}.intro:not(.hidden) .brand-sub{color:#b7cdd3}
+@media(max-width:800px) and (min-height:561px){.objective{top:139px;bottom:auto;max-width:82vw}.toast{top:212px;bottom:auto;max-width:calc(100vw - 40px)}.intro h1{font-size:46px}.intro-description{max-width:310px}.intro-controls{font-size:10px}}
+@media(max-height:560px){.intro-controls,.intro-foot{display:none}.intro h1{font-size:36px;line-height:1.07}.intro-description{max-width:340px;font-size:11px;line-height:1.5}.start{height:42px}.intro{padding-top:80px;padding-bottom:25px}}
+.prompt{padding:11px 16px;border:1px solid rgba(217,235,239,.18);border-radius:5px;background:rgba(14,34,43,.76);backdrop-filter:blur(7px)}
+
+/* v0.2: readable, responsive survival UI; no external assets. */
+:root{--panel-solid:#142830;--danger:#e6a392;--good:#b6d3b5}
+[hidden]{display:none!important}.intro{overflow-y:auto}.intro-description{max-width:400px}.intro h1{font-size:clamp(40px,5.4vw,76px)}.intro-controls{gap:7px 16px}.intro-foot{margin-top:18px}.brand-sub{letter-spacing:.17em}
+.weather-label{letter-spacing:.09em;font-size:10px}.weather{gap:12px}.temp{font-size:24px}.vitals{bottom:28px;width:192px}.vital{margin-bottom:13px}.rest span{background:#bac5a3}.inventory{gap:6px;flex-wrap:wrap;font-size:11px}.inventory strong{font-size:13px}.pack-info{font-size:9px;color:#b6c9ce;margin-top:9px}.bottom-right{bottom:29px}.location{font-size:21px}.session-note{max-width:240px;line-height:1.6}.objective{top:101px;bottom:auto;width:420px;max-width:42vw}.objective p{line-height:1.65;font-size:12px;text-shadow:0 1px 6px #10232d}.objective .steps{display:none}.objective .eyebrow{font-size:9px}.help-strip{bottom:115px}.toast{bottom:157px;z-index:10;max-width:min(490px,90vw)}
+.quickbar{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto}.quickbar button{width:65px;height:64px;border:1px solid #d7e5e329;background:#102832c4;color:#d4e0df;border-radius:5px;position:relative;backdrop-filter:blur(8px);transition:background .15s}.quickbar button:hover{background:#3b505bc9}.quickbar button.active{border-color:#e4c08a;background:#5a5245bb;color:#ffe7c5}.quickbar small{position:absolute;left:6px;top:4px;color:#9aafb6;font:9px monospace}.quickbar .glyph{display:block;font:24px Georgia,serif;height:29px}.quickbar .label{font-size:9px}.quickbar #bagButton{border-left:2px solid #c8a97566}.quickbar .meter{position:absolute;left:4px;bottom:2px;height:2px;background:#edbc75;max-width:56px}.status-line{position:absolute;left:34px;top:94px;max-width:215px;font-size:10px;line-height:1.8;color:#ccdfe1}.status-line b{color:#e8c49a;font-weight:500}.build-info{position:absolute;left:50%;top:calc(50% + 76px);transform:translateX(-50%);text-align:center;background:#122d37de;padding:12px 18px;border:1px solid #b6ceba55;border-radius:4px;max-width:90vw;width:410px;font-size:11px;line-height:1.8}.build-info.invalid{border-color:#da937f88;color:#eab7a4}.build-info small{display:block;color:#c4d7db;font-size:10px}.hidden-ui .quickbar,.hidden-ui .status-line,.hidden-ui .build-info{opacity:0;pointer-events:none}
+.modal-wrap{position:fixed;inset:0;z-index:8;background:#06151db3;backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px}.panel{width:min(850px,100%);max-height:calc(100dvh - 48px);overflow:auto;background:linear-gradient(145deg,#1c333c,#10242e);border:1px solid #b7ced13d;box-shadow:0 24px 90px #0006;border-radius:9px;padding:28px;color:#e9efec}.panel-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid #a6c5cd26;padding-bottom:17px;margin-bottom:19px}.panel h2{font:34px Georgia,serif;font-weight:400;margin:8px 0 0;letter-spacing:-.02em}.panel h3{font-size:12px;letter-spacing:.04em;font-weight:600;margin:0 0 10px}.panel p{font-size:12px;line-height:1.8;color:#c6d5d8}.close-panel{background:transparent;color:#d7e4e7;border:1px solid #a6c5cd44;border-radius:50%;width:34px;height:34px;flex-shrink:0}.panel-note{font-size:10px;color:#9fb6be;line-height:1.8}.bag-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px}.resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.resource-card{border:1px solid #aac3c62b;border-radius:5px;padding:17px 12px;background:#0c202744}.resource-card strong{display:block;font:29px Georgia,serif;color:#f0d2ab;margin:4px 0 10px}.resource-card span{font-size:11px;color:#cfdbdc}.capacity{margin:15px 0 22px;font-size:11px;color:#a9c4cd}.craft-card{padding:14px 0;border-bottom:1px solid #b9d1d01f;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.craft-card h3{margin:0 0 4px;font-size:12px}.craft-card p{margin:0;font-size:11px;line-height:1.7}.small-btn{border:1px solid #d8bc8d80;border-radius:3px;padding:10px 14px;background:#dcc097;color:#152730;font-size:11px;font-weight:600}.small-btn.secondary{background:transparent;color:#d9e3df;border-color:#a4c2ca55}.small-btn:disabled{opacity:.38;cursor:not-allowed}.panel-footer{border-top:1px solid #a6c5cd26;margin-top:22px;padding-top:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.panel-footer .panel-note{flex:1;min-width:160px}.note-box{padding:13px 15px;background:#baa07812;border-left:2px solid #d1af75;font-size:11px;line-height:1.8;color:#d4dfe1}.sleep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0}.sleep-option{background:#19323d;border:1px solid #a8c5ce33;border-radius:5px;color:#e7eeeb;text-align:left;padding:17px;min-height:120px}.sleep-option strong{display:block;font:23px Georgia,serif;margin-bottom:10px;color:#efd0a4}.sleep-option span{font-size:11px;line-height:1.8;display:block;color:#c5d7db}.sleep-option:hover{border-color:#eac48f}.warning{color:#edb6a0!important}.journal-list{display:flex;flex-direction:column;gap:0;margin-top:15px}.journal-entry{display:grid;grid-template-columns:100px 1fr;gap:20px;border-bottom:1px solid #adc9d21c;padding:13px 0;font-size:12px;line-height:1.7}.journal-entry time{font:10px monospace;color:#d4b383;padding-top:4px}.sleep-overlay{position:fixed;inset:0;z-index:9;background:#06111a;display:flex;align-items:center;justify-content:center;text-align:center}.sleep-inner{max-width:520px;padding:25px}.sleep-inner h2{font:42px Georgia,serif;margin:15px 0;color:#eee1cb}.sleep-inner p{font-size:12px;line-height:1.8;color:#b7cbd3}.sleep-progress{height:2px;background:#24414d;margin:25px 0}.sleep-progress span{display:block;background:#dec294;height:100%;width:0}.sleep-clock{font:24px monospace;color:#e5d2b4;letter-spacing:.12em}.report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.report-stats div{padding:15px;background:#0c202755;border:1px solid #a3c1ca26;border-radius:4px}.report-stats span{font-size:10px;color:#b1c5cd;display:block;margin-bottom:8px}.report-stats strong{font:24px Georgia,serif;color:#e6c8a0}.file-status{font-size:11px;color:#d7c296;min-height:18px;line-height:1.5;margin-top:10px}#fileImport{display:none}.prompt{max-width:92vw;white-space:normal;min-width:230px}.prompt-sub{line-height:1.7}.quality-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}#wakeButton{min-width:180px}.panel .eyebrow{font-size:9px}
+@media(max-width:1000px){.quickbar button{width:55px;height:58px}.vitals{width:160px}.bottom-right{max-width:175px}.objective{max-width:46vw}.status-line{max-width:190px}.help-strip{font-size:8px}}
+@media(max-width:800px){.quickbar{bottom:20px;gap:5px}.quickbar button{width:52px;height:52px}.quickbar .glyph{font-size:20px;height:25px}.quickbar .label{font-size:8px}.vitals{bottom:94px;left:20px;width:137px}.bottom-right{bottom:99px;right:20px;max-width:155px}.location{font-size:18px}.session-note{font-size:8px}.objective{top:132px;max-width:85vw}.status-line{top:82px;left:20px;font-size:9px;max-width:135px}.compass{top:82px;width:220px;left:59%}.compass canvas{width:220px}.weather-label{font-size:8px}.toast{top:auto;bottom:269px;max-width:88vw}.joystick{bottom:222px;left:20px;width:100px;height:100px}.joystick .thumb{left:30px;top:30px}.touch-btn{bottom:226px;right:22px}#touchJump{bottom:287px;right:22px}#touchRun{bottom:225px;left:132px;width:45px;height:45px}#touchPause{top:79px;right:20px}.panel{padding:20px}.modal-wrap{padding:14px}.panel h2{font-size:29px}.bag-layout{grid-template-columns:1fr;gap:16px}.resource-card{padding:11px 15px;display:flex;align-items:center;gap:15px}.resource-card strong{font-size:24px;margin:0}.capacity{margin:10px 0}.sleep-option{padding:12px}.sleep-option strong{font-size:20px}.sleep-grid{gap:7px}.journal-entry{grid-template-columns:75px 1fr;gap:12px}.build-info{top:calc(50% + 95px);max-width:85vw;font-size:10px;padding:9px 12px}.panel-footer .panel-note{width:100%;flex:auto}.intro{padding-top:102px;padding-bottom:30px}.intro h1{font-size:45px}.intro-description{font-size:12px}.intro-controls{font-size:10px}.intro-foot{margin-top:13px}.intro-inner{width:100%}}
+@media(max-width:430px){.quickbar button{width:48px}.brand-name{font-size:13px}.weather{right:15px;gap:7px}.weather-label{max-width:137px;line-height:1.6}.brand{left:18px}.weather-text .temp{font-size:20px}.brand-sub{font-size:7px}.status-line{top:87px;max-width:125px}.compass{left:59%;width:180px}.compass canvas{width:180px}.objective p{font-size:11px}.report-stats{gap:6px}.report-stats div{padding:12px 9px}.report-stats strong{font-size:20px}.sleep-option span{font-size:10px}.intro h1{font-size:40px}.intro-controls{gap:6px 12px}.panel h2{font-size:27px}}
+@media(max-height:560px) and (min-width:600px){.intro{padding:76px 7vw 20px}.intro h1{font-size:35px;margin-bottom:10px}.intro-description{max-width:360px;margin-bottom:13px}.intro-controls,.intro-foot{display:none}.intro .chapter-tag{margin-bottom:10px}.objective{top:82px;max-width:50vw}.objective p{font-size:10px;margin:6px}.brand{top:20px;left:22px}.weather{top:17px;right:22px}.compass{top:19px;left:50%;width:250px}.compass canvas{width:250px}.status-line{top:73px;left:22px;font-size:9px;max-width:175px}.vitals{bottom:17px;left:22px;width:140px}.vital{margin-bottom:9px}.vital-row{margin-bottom:5px}.bottom-right{bottom:20px;right:22px;max-width:170px}.quickbar{bottom:18px}.quickbar button{width:54px;height:49px}.quickbar .label{font-size:8px}.quickbar .glyph{font-size:20px;height:24px}.toast{bottom:98px;top:auto;font-size:11px}.joystick{left:22px;bottom:154px;width:80px;height:80px}.joystick .thumb{top:20px;left:20px}#touchRun{bottom:167px;left:111px}.touch-btn{bottom:148px}#touchJump{bottom:210px;right:22px}#touchPause{top:68px}.build-info{top:calc(50% + 65px);max-width:380px;padding:7px 12px}.prompt{top:calc(50% + 12px);padding:8px 12px}.panel{max-height:calc(100dvh - 24px);padding:18px}.modal-wrap{padding:12px}.bag-layout{grid-template-columns:1fr 1.2fr}.resource-card{display:block}.panel-header{padding-bottom:12px;margin-bottom:12px}.panel h2{font-size:26px}.panel-footer{margin-top:14px}.craft-card{padding:10px 0}.sleep-inner h2{font-size:32px}}
+
+@media(max-width:800px) and (min-height:561px){.build-info{top:210px}.toast{top:210px;bottom:auto}.build-info:not([hidden])~.toast{top:280px}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button{-webkit-tap-highlight-color:transparent}.quickbar button{padding:6px 2px 4px}.quickbar .label{white-space:nowrap;display:block;line-height:12px}.panel{overscroll-behavior:contain}
+
+@media(max-width:800px) and (min-height:561px){.joystick{bottom:265px}.touch-btn{bottom:269px}#touchJump{bottom:330px}#touchRun{bottom:268px}.prompt{top:calc(50% - 88px)}}
+
+#touchRotate,#touchTorch{right:90px;bottom:244px;width:48px;height:48px;font-size:9px} @media(min-width:801px){#touchRotate,#touchTorch{bottom:215px}} @media(max-height:560px){#touchRotate,#touchTorch{bottom:210px;right:85px}}
+</style></head><body>
+<canvas id="world" tabindex="0" aria-label="EONTRACE: thế giới 3D băng tuyết, điều khiển bằng WASD và chuột"></canvas>
+<div id="shade"></div><div id="frost"></div>
+<div id="ui">
+ <div class="brand"><div class="sigil"></div><div><div class="brand-name">EONTRACE</div><div class="brand-sub">Thế giới ghi nhớ.</div></div></div>
+ <div class="compass"><canvas id="compassCanvas" width="600" height="76"></canvas><div class="compass-label">THUNG LŨNG TRẮNG</div></div>
+ <div class="weather"><div class="weather-text"><div class="temp" id="temperature">−15°</div><div class="weather-label"><span id="weatherType">TUYẾT NHẸ</span> · <span id="clock">15:30</span><br><span id="dayCount">NGÀY 1</span></div></div><div class="tool-buttons"><button id="soundBtn" class="icon-btn" title="Bật / tắt âm thanh (M)" aria-label="Bật / tắt âm thanh"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8q4 4 0 8"/></svg></button><button id="helpBtn" class="icon-btn" title="Tạm dừng / hướng dẫn (Esc)" aria-label="Tạm dừng và hướng dẫn">?</button></div></div>
+ <div id="reticle" class="reticle"></div>
+ <div id="prompt" class="prompt"><div><span class="key">E</span><span id="promptText" class="prompt-text"></span></div><div id="promptSub" class="prompt-sub"></div></div>
+ <div id="vitals" class="vitals"><div class="vital"><div class="vital-row"><span class="vital-name">ĐỘ ẤM</span><span id="warmNum" class="vital-num">82%</span></div><div class="bar"><span id="warmBar"></span></div></div><div class="vital"><div class="vital-row"><span class="vital-name">THỂ LỰC</span><span id="staminaNum" class="vital-num">100%</span></div><div class="bar stamina"><span id="staminaBar"></span></div></div><div class="vital"><div class="vital-row"><span class="vital-name">NGHỈ NGƠI</span><span id="restNum" class="vital-num">88%</span></div><div class="bar rest"><span id="restBar"></span></div></div><div class="inventory"><strong id="woodNum">0</strong><span>cành</span><span> · </span><strong id="fiberNum">0</strong><span>sợi khô</span></div><div id="packInfo" class="pack-info"></div></div>
+ <div class="bottom-right"><div class="eyebrow">CHƯƠNG 01 / KỶ BĂNG HÀ</div><div id="location" class="location">Thung lũng Trắng</div><div id="coord" class="coord">X +12 · Z +22 · 0 m đã đi</div><div class="session-note">ĐÊM ĐẦU TIÊN · v0.2<br>TỰ LƯU · THẾ GIỚI KHÔNG ĐẶT LẠI</div></div>
+ <div id="objective" class="objective"><div class="eyebrow" id="objLabel">ĐỐM LỬA ĐẦU TIÊN</div><p id="objText">Tìm 3 cành khô quanh khu trại.</p><div class="steps"><i></i><i></i><i></i></div></div>
+ <div id="toast" class="toast" role="status" aria-live="polite"></div>
+ <div id="campMarker" class="camp-marker"><b>♧</b><span id="campDist">TRẠI · 18 m</span></div>
+ <div id="helpStrip" class="help-strip"><span class="key">WASD</span> Đi <span class="key">SHIFT</span> Chạy <span class="key">E</span> Tương tác <span class="key">I</span> Túi <span class="key">G</span> Nghỉ <span class="key">ESC</span> Tạm dừng</div>
+ <div id="statusLine" class="status-line"></div>
+<div id="buildInfo" class="build-info" hidden><span id="buildReason"></span><small id="buildDetails"></small></div>
+<nav id="quickbar" class="quickbar" aria-label="Công cụ và hành trang" hidden>
+<button data-tool="hands" title="Tay không (1)"><small>1</small><span class="glyph">◇</span><span class="label">Tay không</span></button>
+<button id="torchTool" data-tool="torch" title="Cầm đuốc (2)"><small>2</small><span class="glyph">♨</span><span class="label">Đuốc</span><i id="torchMeter" class="meter"></i></button>
+<button data-tool="shelter" title="Dựng mái trú (3 hoặc B)"><small>3</small><span class="glyph">⌂</span><span class="label">Mái trú</span></button>
+<button data-tool="marker" title="Đặt cọc (4)"><small>4</small><span class="glyph">⚑</span><span class="label">Cọc đường</span></button>
+<button id="bagButton" title="Hành trang (I)"><small>I</small><span class="glyph">▣</span><span class="label">Túi đồ</span></button>
+<button id="sleepButton" title="Nghỉ dưới mái trú (G)"><small>G</small><span class="glyph">☾</span><span class="label">Nghỉ</span></button>
+</nav><div id="debug"></div>
+</div>
+<div id="touchUI" class="touch-ui"><div id="joystick" class="joystick"><div id="thumb" class="thumb"></div></div><button id="touchUse" class="touch-btn">NHẶT / E</button><button id="touchJump" class="touch-btn">NHẢY</button><button id="touchRun" class="touch-btn">CHẠY</button><button id="touchPause" class="touch-btn" aria-label="Tạm dừng">Ⅱ</button><button id="touchRotate" class="touch-btn" hidden>XOAY</button><button id="touchTorch" class="touch-btn" hidden>CHÂM / T</button></div>
+<section id="intro" class="intro"><div class="brand"><div class="sigil"></div><div><div class="brand-name">EONTRACE</div><div class="brand-sub">Thế giới ghi nhớ.</div></div></div><div class="intro-inner"><div class="chapter-tag" id="introTag">01 / KHỞI ĐẦU GIỮA BĂNG TUYẾT</div><h1 id="introTitle">Thế giới mới.<br><em>Dấu chân đầu.</em></h1><p class="intro-description" id="introDesc">Bạn tỉnh dậy trong một thung lũng lạnh giá. Không có gì ngoài đôi chân, chút kiến thức và một thế giới chưa biết tên bạn.</p><button id="startBtn" class="start"><span id="startText">BƯỚC VÀO THẾ GIỚI</span><span class="arrow">↗</span></button><div class="intro-controls" id="introControls"><b>W A S D</b><span>Di chuyển · Chuột để nhìn quanh</span><b>SHIFT / SPACE</b><span>Chạy nhanh / Nhảy</span><b>E / ESC</b><span>Nhặt cành, nhóm lửa / Tạm dừng</span></div><div id="fallbackNote" class="notice">Giữ và kéo chuột trên cảnh để nhìn quanh.</div><div class="quality">Đồ họa: <button id="qualityBtn">Tự động</button> <span> · H: ẩn giao diện · M: âm thanh</span></div><div id="saveNote" class="save-note">Tiến trình được lưu trên trình duyệt này.</div><button id="reset">Bắt đầu lại từ đầu</button><div class="intro-foot">MÔI TRƯỜNG GIẢ LẬP · ĐỒ HỌA SINH BẰNG CODE<br>01 FILE HTML · KHÔNG CẦN MẠNG · KHÔNG CẦN CÀI ĐẶT</div></div></section>
+<div class="modal-wrap" id="modalWrap" hidden>
+ <section class="panel" id="bagPanel" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+  <div class="panel-header"><div><div class="eyebrow">VẬT LIỆU / KIẾN THỨC / CHUẨN BỊ</div><h2 id="bagTitle">Hành trang qua đêm.</h2></div><button class="close-panel" data-close aria-label="Đóng">×</button></div>
+  <div class="bag-layout"><div><div class="resource-grid"><div class="resource-card"><strong id="bagWood">0</strong><span>Cành khô</span></div><div class="resource-card"><strong id="bagFiber">0</strong><span>Sợi khô</span></div></div><div class="capacity" id="bagCapacity"></div><div class="note-box" id="bagTip">Gom vật liệu, nhưng đừng dùng hết củi cho một mục đích. Mái trú cần 6 cành + 3 sợi; nhóm lửa cần 3 cành.</div><p class="panel-note">Sợi khô: các bụi cỏ vàng trên tuyết.<br>Trong hành trang, thế giới tạm dừng.</p><button id="journalButton" class="small-btn secondary">Đọc nhật ký dấu vết</button></div>
+  <div><div class="craft-card"><div><h3>Đuốc cầm tay</h3><p id="torchRecipe">2 cành + 1 sợi. Châm bằng lửa trại.</p></div><button id="craftTorch" class="small-btn">Chế tạo</button></div><div class="craft-card"><div><h3>Mái trú bằng cành cây</h3><p>6 cành + 3 sợi qua 3 giai đoạn.<br>Đặt bản thiết kế trước, bổ sung vật liệu sau.</p></div><button id="planShelter" class="small-btn secondary">Đặt mái trú</button></div><div class="craft-card"><div><h3>Cọc đánh dấu đường</h3><p>1 cành mỗi cọc. Tồn tại khi dấu chân bị tuyết phủ.</p></div><button id="planMarker" class="small-btn secondary">Đặt cọc</button></div><div class="craft-card"><div><h3>Nghỉ qua đêm</h3><p>Vào dưới mái trú đã lợp. Nhiên liệu và thời tiết vẫn thay đổi khi ngủ.</p></div><button id="bagSleep" class="small-btn secondary">Nghỉ / G</button></div></div></div>
+  <div class="panel-footer"><span class="panel-note">Bản lưu v0.2 độc lập với v0.1. Xuất bản lưu để giữ tiến trình khi đổi file hoặc trình duyệt.</span><button id="exportSave" class="small-btn secondary">Xuất bản lưu</button><button id="importSave" class="small-btn secondary">Nhập bản lưu</button><input id="fileImport" type="file" accept=".json,application/json"></div><div id="fileStatus" class="file-status" role="status"></div>
+ </section>
+ <section class="panel" id="sleepPanel" role="dialog" aria-modal="true" aria-labelledby="sleepTitle" hidden>
+  <div class="panel-header"><div><div class="eyebrow">CHỌN CÁCH CHỜ BÌNH MINH</div><h2 id="sleepTitle">Trước khi khép mắt.</h2></div><button class="close-panel" data-close aria-label="Đóng">×</button></div>
+  <p id="sleepStatus"></p><div class="note-box" id="sleepWarning"></div><div class="sleep-grid" id="sleepOptions"></div><p class="panel-note">Ước tính dùng chính luật thời tiết và giữ ấm của bản mẫu. Quá lạnh sẽ tự thức dậy. Đuốc được dập khi ngủ. Đây là mô phỏng game, không phải hướng dẫn sinh tồn thực tế.</p>
+ </section>
+ <section class="panel" id="journalPanel" role="dialog" aria-modal="true" aria-labelledby="journalTitle" hidden>
+  <div class="panel-header"><div><div class="eyebrow">THẾ GIỚI GHI NHỚ</div><h2 id="journalTitle">Những gì bạn để lại.</h2></div><button class="close-panel" data-close aria-label="Đóng">×</button></div><p class="panel-note">Các sự kiện đã thực sự xảy ra trong phiên chơi. Công trình, cọc đường và vật liệu đã nhặt được lưu lại; dấu chân có thể bị tuyết che phủ.</p><div id="journalList" class="journal-list"></div>
+ </section>
+ <section class="panel" id="reportPanel" role="dialog" aria-modal="true" aria-labelledby="reportTitle" hidden>
+  <div class="panel-header"><div><div class="eyebrow" id="reportEyebrow">THẾ GIỚI KHÔNG NGỪNG KHI BẠN NGỦ</div><h2 id="reportTitle">Một khoảng đêm đã qua.</h2></div><button class="close-panel" data-close aria-label="Đóng">×</button></div><p id="reportText"></p><div class="report-stats" id="reportStats"></div><div class="note-box" id="reportConsequence"></div><div class="panel-footer"><button id="wakeButton" class="small-btn" data-close>Mở mắt, tiếp tục.</button><span class="panel-note">Bạn vẫn có thể đi tiếp, dựng thêm mái trú hoặc trở lại hồ băng.</span></div>
+ </section>
+</div>
+<div class="sleep-overlay" id="sleepOverlay" hidden><div class="sleep-inner"><div class="eyebrow">ĐÊM ĐẦU TIÊN / EONTRACE</div><h2>Gió vẫn đi qua rừng.</h2><div class="sleep-clock" id="sleepClock">00:00</div><p id="sleepLive">Ngọn lửa đang tiêu hao nhiên liệu.</p><div class="sleep-progress"><span id="sleepProgress"></span></div><button id="cancelSleep" class="small-btn secondary">Thức dậy sớm</button></div></div>
+
+<div id="loading" class="loading"><div class="loading-inner"><div class="loading-logo">EONTRACE</div><div class="loader-line"></div><p id="loadingText">Đang chuẩn bị đêm đầu tiên…</p></div></div>
+<script>
+
+/* EONTRACE — White Valley, prototype 0.2
+ * A dependency-free WebGL 2 walking / survival sandbox.
+ * All geometry, shading, particles and audio are generated in this file.
+ * No image files, external libraries, downloads, account, or server are used.
+ * This is a small custom prototype renderer, not the proposed production engine.
+ */
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const CONFIG = Object.freeze({
+  seed: 40821, worldHalf: 112, boundary: 101, terrainStep: 2,
+  walkSpeed: 3.8, runSpeed: 6.4, eyeHeight: 1.68, gravity: 17, jumpSpeed: 5.5,
+  mouseSensitivity: 0.0022, initialWarmth: 82, coldRate: 0.11,
+  fireFuelPerWood: 120, maxFootprints: 180, footprintLifetime: 900,
+  lake: {x: -23, z: -25, rx: 21, rz: 27, y: 0.08},
+  camp: {x: 5, z: 3}, saveKey: 'eontrace.whitevalley.v2'
+});
+const canvas = $('world');
+const mobile = matchMedia('(pointer: coarse)').matches;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gl = canvas.getContext('webgl2', {alpha:false, antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:false});
+if (!gl) {
+ $('loadingText').textContent = 'Trình duyệt chưa bật WebGL 2. Hãy mở file bằng trình duyệt desktop có tăng tốc phần cứng, hoặc kiểm tra cài đặt đồ họa.';
+ document.querySelector('.loader-line').style.display='none'; return;
+}
+try {
+// ---------------------------------------------------------------------------
+// 1. Math, deterministic terrain, and geometry builders
+// ---------------------------------------------------------------------------
+const PI=Math.PI, TAU=PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const mix=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const len=(x,z)=>Math.hypot(x,z);
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rand=rng(CONFIG.seed);
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const vmul=(a,s)=>a.map(v=>v*s);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
+function matmul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+function perspective(fov,aspect,n,f){const a=1/Math.tan(fov/2),nf=1/(n-f);return new Float32Array([a/aspect,0,0,0,0,a,0,0,0,0,(f+n)*nf,-1,0,0,2*f*n*nf,0])}
+function lookAt(eye,target,up=[0,1,0]){const z=norm(vsub(eye,target)),x=norm(cross(up,z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}
+function ortho(l,r,b,t,n,f){return new Float32Array([2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1])}
+function project(p,m){let x=p[0],y=p[1],z=p[2];const w=m[3]*x+m[7]*y+m[11]*z+m[15];return[(m[0]*x+m[4]*y+m[8]*z+m[12])/w,(m[1]*x+m[5]*y+m[9]*z+m[13])/w,w]}
+function lakeQ(x,z){const l=CONFIG.lake;return Math.hypot((x-l.x)/l.rx,(z-l.z)/l.rz)}
+function rawHeight(x,z){
+ let h=.8+.88*Math.sin(x*.046)*Math.cos(z*.058)+.36*Math.sin(z*.103+x*.075);
+ h+=2.4*Math.exp(-((x-40)**2+(z+30)**2)/700)+3.5*Math.exp(-((x+65)**2+(z-32)**2)/1100);
+ const outer=smooth(67,111,Math.hypot(x*.89,z));h+=outer*(7+8*(.5+.5*Math.sin(x*.04+z*.019)));
+ return mix(-.58,h,smooth(.91,1.19,lakeQ(x,z)));
+}
+const N=CONFIG.worldHalf*2/CONFIG.terrainStep;
+const heights=new Float32Array((N+1)*(N+1));
+for(let iz=0;iz<=N;iz++)for(let ix=0;ix<=N;ix++)heights[iz*(N+1)+ix]=rawHeight(ix*2-112,iz*2-112);
+function groundHeight(x,z){
+ const gx=clamp((x+112)/2,0,N-.0001),gz=clamp((z+112)/2,0,N-.0001),ix=Math.floor(gx),iz=Math.floor(gz),tx=gx-ix,tz=gz-iz;
+ const a=heights[iz*(N+1)+ix],b=heights[iz*(N+1)+ix+1],c=heights[(iz+1)*(N+1)+ix],d=heights[(iz+1)*(N+1)+ix+1];
+ return tx+tz<=1 ? a+(b-a)*tx+(c-a)*tz : d+(c-d)*(1-tx)+(b-d)*(1-tz);
+}
+const onIce=(x,z)=>lakeQ(x,z)<1.012 && groundHeight(x,z)<CONFIG.lake.y+.01;
+const walkHeight=(x,z)=>onIce(x,z)?CONFIG.lake.y:groundHeight(x,z);
+class Builder {
+ constructor(){this.data=[];}
+ tri(a,b,c,col){const n=norm(cross(vsub(b,a),vsub(c,a)));for(const p of [a,b,c])this.data.push(...p,...n,...col);return this}
+ quad(a,b,c,d,col){this.tri(a,b,c,col);this.tri(a,c,d,col);return this}
+ cone(x,y,z,r,h,col,sides=7,topR=0,rot=0){
+  for(let i=0;i<sides;i++){let a=rot+i*TAU/sides,b=rot+(i+1)*TAU/sides;
+   const p=[x+Math.cos(a)*r,y,z+Math.sin(a)*r],q=[x+Math.cos(b)*r,y,z+Math.sin(b)*r],u=[x+Math.cos(a)*topR,y+h,z+Math.sin(a)*topR],v=[x+Math.cos(b)*topR,y+h,z+Math.sin(b)*topR];
+   this.quad(p,u,v,q,col);if(topR)this.tri([x,y+h,z],v,u,col);
+  }return this;
+ }
+ segment(a,b,r,col,sides=6){const axis=norm(vsub(b,a)),u=norm(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),v=cross(axis,u);
+  for(let i=0;i<sides;i++){let t=i*TAU/sides,s=(i+1)*TAU/sides;let p=vadd(a,vadd(vmul(u,r*Math.cos(t)),vmul(v,r*Math.sin(t)))),q=vadd(a,vadd(vmul(u,r*Math.cos(s)),vmul(v,r*Math.sin(s)))),k=vadd(p,vsub(b,a)),l=vadd(q,vsub(b,a));this.quad(p,q,l,k,col);this.tri(a,q,p,col);this.tri(b,k,l,col)}return this;
+ }
+ ellipsoid(x,y,z,rx,ry,rz,col,segments=8,rings=4,angle=0){
+  const p=(a,t)=>{const dx=Math.cos(a)*Math.sin(t)*rx,dz=Math.sin(a)*Math.sin(t)*rz;return[x+dx*Math.cos(angle)+dz*Math.sin(angle),y+Math.cos(t)*ry,z-dx*Math.sin(angle)+dz*Math.cos(angle)]};
+  for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){const a=i*TAU/segments,b=(i+1)*TAU/segments,t=j*PI/rings,s=(j+1)*PI/rings;this.quad(p(a,t),p(a,s),p(b,s),p(b,t),col)}return this;
+ }
+}
+function gpuMesh(builder,dynamic=false){const vao=gl.createVertexArray(),buffer=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);const data=builder instanceof Builder?new Float32Array(builder.data):builder;gl.bufferData(gl.ARRAY_BUFFER,data,dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12)}gl.bindVertexArray(null);return{vao,buffer,count:data.length/9,dynamic}}
+function updateMesh(m,b){const a=new Float32Array(b.data);gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW);m.count=a.length/9}
+const snow=[.83,.91,.94],pine=[.15,.28,.29],wood=[.28,.20,.14],stone=[.33,.42,.46];
+const terrainB=new Builder();
+for(let z=0;z<N;z++)for(let x=0;x<N;x++){
+ const p=(dx,dz)=>[(x+dx)*2-112,heights[(z+dz)*(N+1)+x+dx],(z+dz)*2-112];
+ const c=snow.map((v,i)=>v*(.985+Math.sin(x*1.19+z*.41)*.014));
+ terrainB.tri(p(0,0),p(0,1),p(1,0),c);terrainB.tri(p(1,1),p(1,0),p(0,1),c);
+}
+const terrainMesh=gpuMesh(terrainB);terrainB.data=null;
+const worldB=new Builder(),mountB=new Builder();
+const colliders=[];
+// Layered snowy pines. All tree triangles are batched into a single draw call.
+function pineTree(x,z,h){const y=groundHeight(x,z),r=h*.19,rot=rand()*TAU;
+ worldB.cone(x,y-.12,z,.16*h/6,h*.83,wood,6,.09,rot);
+ for(let j=0;j<4;j++){const k=j/4,yy=y+h*(.14+k*.66),rr=r*(1-k*.72),hh=h*(.47-k*.17);
+  worldB.cone(x,yy,z,rr,hh,pine,7,0,rot+j*.13);
+  worldB.cone(x,yy+hh*.075,z,rr*.96,hh*.94,snow.map((v,i)=>v*(.95+rand()*.04)),7,0,rot+j*.13);
+ }
+ colliders.push({x,z,r:.25+h*.018});
+}
+let treeCount=0;
+for(let i=0;i<620&&treeCount<260;i++){
+ const x=(rand()-.5)*208,z=(rand()-.5)*208;
+ if(lakeQ(x,z)<1.18||Math.hypot(x-6,z-8)<13||Math.hypot(x-12,z-22)<8||Math.hypot(x,z)>107)continue;
+ if(z>-7&&z<28&&x>-16&&x<7&&rand()<.87)continue;
+ pineTree(x,z,4.5+rand()*6.2);treeCount++;
+}
+// Deliberate foreground framing, with open sightlines toward the lake.
+[[-9,21,8.3],[24,12,9.8],[25,4,7.2],[-12,10,6.8],[18,-10,8.1]].forEach(v=>pineTree(...v));
+for(let i=0;i<49;i++){
+ const x=(rand()-.5)*187,z=(rand()-.5)*187;
+ if(lakeQ(x,z)<1.08||Math.hypot(x-6,z-10)<12)continue;
+ const r=.7+rand()*2.2,y=groundHeight(x,z),ry=r*(.6+rand()*.3);
+ worldB.ellipsoid(x,y+ry*.36,z,r,ry,r*.77,stone,7,3,rand());
+ worldB.ellipsoid(x-.08,y+ry*.79,z,r*.79,ry*.34,r*.6,snow,7,2);
+ colliders.push({x,z,r:r*.83});
+}
+// Hand-shaped, faceted far mountains surround the playable valley.
+for(let i=0;i<31;i++){
+ const a=i*TAU/31+rand()*.07,r=157+rand()*65,x=Math.cos(a)*r,z=Math.sin(a)*r;
+ const base=-7,width=45+rand()*35,h=32+rand()*38,pts=[];
+ for(let j=0;j<9;j++){const q=j*TAU/9;pts.push([x+Math.cos(q)*width*(.75+rand()*.3),base,z+Math.sin(q)*width]);}
+ const peak=[x+(rand()-.5)*17,h,z+(rand()-.5)*13];
+ for(let j=0;j<9;j++){
+  const p=pts[j],q=pts[(j+1)%9],m=vadd(vmul(vadd(p,q),.5),[0,h*(.20+rand()*.08),0]);
+  const c=[.62+rand()*.12,.74+rand()*.10,.81+rand()*.08];
+  mountB.tri(p,peak,m,c);mountB.tri(m,peak,q,snow.map(v=>v*(.88+rand()*.08)));
+ }
+}
+const mountainMesh=gpuMesh(mountB);mountB.data=null;
+// Ice is a real walkable surface, shaded with procedural fracture patterns.
+const iceB=new Builder(),L=CONFIG.lake;
+for(let i=0;i<100;i++){const a=i*TAU/100,b=(i+1)*TAU/100;iceB.tri([L.x,L.y,L.z],[L.x+Math.cos(b)*L.rx*1.015,L.y,L.z+Math.sin(b)*L.rz*1.015],[L.x+Math.cos(a)*L.rx*1.015,L.y,L.z+Math.sin(a)*L.rz*1.015],[.24,.53,.63])}
+const iceMesh=gpuMesh(iceB);
+// Camp: stone ring, charred logs, and a small hide windbreak.
+const camp=CONFIG.camp,campY=groundHeight(camp.x,camp.z);
+for(let i=0;i<10;i++){const a=i*TAU/10;worldB.ellipsoid(camp.x+Math.cos(a)*.78,campY+.11,camp.z+Math.sin(a)*.78,.24,.17,.2,[.30,.34,.34],6,3)}
+for(let i=0;i<3;i++){const a=i*PI/3;worldB.segment([camp.x-Math.cos(a)*.62,campY+.14,camp.z-Math.sin(a)*.62],[camp.x+Math.cos(a)*.62,campY+.15,camp.z+Math.sin(a)*.62],.12,[.16,.105,.065],7)}
+const worldMesh=gpuMesh(worldB);worldB.data=null;
+// Collectible branches have persistent IDs, so a collected branch stays gone.
+const branchLocations=[[10.7,18],[15.4,17.5],[8.0,12.2],[2,10],[-1,4],[15,7],[17,-1],[-7,14],[-11,-2],[-30,10],[29,-19],[31,29],[-8,35],[-43,3],[33,10],[1,-13],[-38,-52],[-50,-20],[38,-41],[9,36]];
+const branches=branchLocations.map(([x,z],id)=>{
+ const b=new Builder(),y=walkHeight(x,z)+.095,a=rand()*TAU;
+ const p=(u,v,h=0)=>[x+Math.cos(a)*u-Math.sin(a)*v,y+h,z+Math.sin(a)*u+Math.cos(a)*v];
+ b.segment(p(-.52,0),p(.55,0,.04),.042,[.34,.23,.13],5);
+ b.segment(p(-.02,0),p(.28,.35,.04),.029,[.39,.28,.17],5);
+ b.segment(p(.20,0),p(.44,-.22,.02),.026,[.32,.22,.13],5);
+ return{id,x,z,y,mesh:gpuMesh(b),taken:false};
+});
+const footprints=[],footMesh=gpuMesh(new Builder(),true),flameMesh=gpuMesh(new Builder(),true);
+// ---------------------------------------------------------------------------
+// 2. WebGL programs: physical geometry, soft shadows, sky and particles
+// ---------------------------------------------------------------------------
+function makeProgram(vs,fs){
+ const compile=(type,text)=>{const s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+ const v=compile(gl.VERTEX_SHADER,vs),f=compile(gl.FRAGMENT_SHADER,fs),p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;
+}
+const meshVS=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPosition;layout(location=1) in vec3 aNormal;layout(location=2) in vec3 aColor;
+uniform mat4 uVP,uLightVP;out vec3 vPosition,vNormal,vColor;out vec4 vShadow;
+void main(){vPosition=aPosition;vNormal=aNormal;vColor=aColor;vShadow=uLightVP*vec4(aPosition,1.0);gl_Position=uVP*vec4(aPosition,1.0);}`;
+const meshFS=`#version 300 es
+precision highp float;
+in vec3 vPosition,vNormal,vColor;in vec4 vShadow;out vec4 outColor;
+uniform vec3 uEye,uFogColor;uniform vec4 uFire,uTorch;uniform float uDay,uStorm;uniform sampler2D uShadow;uniform int uKind;uniform float uTime,uHighlight,uShadows;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec2 hash2(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
+float cracks(vec2 x){vec2 n=floor(x),f=fract(x);float d1=8.0,d2=8.0;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(float(i),float(j));vec2 r=o+hash2(n+o)-f;float d=dot(r,r);if(d<d1){d2=d1;d1=d;}else d2=min(d2,d);}return 1.0-smoothstep(.005,.055,d2-d1);}
+float shadow(vec3 n){if(uShadows<.5)return 1.0;vec3 p=vShadow.xyz/vShadow.w*.5+.5;if(p.x<.002||p.x>.998||p.y<.002||p.y>.998||p.z>1.0)return 1.0;float s=0.0;float bias=max(.0011,.0023*(1.0-dot(n,normalize(vec3(-.55,.82,-.39)))));for(int j=0;j<2;j++)for(int i=0;i<2;i++){vec2 off=(vec2(float(i),float(j))-.5)/1024.0;s+=p.z-bias<texture(uShadow,p.xy+off).r?1.0:0.0;}return .26+.74*s*.25;}
+void main(){
+ vec3 n=normalize(vNormal);if(!gl_FrontFacing)n=-n;
+ vec3 l=normalize(vec3(-.55,.82,-.39));vec3 view=normalize(uEye-vPosition);vec3 col=vColor;
+ float diffuse=max(dot(n,l),0.0),sh=shadow(n);
+ col*=vec3(.56,.67,.75)+vec3(.65,.57,.44)*diffuse*sh;
+ float grain=hash(floor(vPosition.xz*19.0));col*=.993+grain*.015;
+ if(uKind==1){float c=cracks(vPosition.xz*.28);float fine=cracks(vPosition.xz*1.15);col=vec3(.22,.47,.57)+c*vec3(.25,.29,.28)+fine*.018;float f=pow(1.0-max(dot(n,view),0.0),3.0);col=mix(col,vec3(.71,.83,.87),f*.6);float spec=pow(max(dot(reflect(-l,n),view),0.0),85.0);col+=spec*vec3(1.0,.83,.59)*.7;col*=.77+.23*sh;}
+ col*=mix(vec3(.18,.26,.38),vec3(1.0),uDay)*(1.0-uStorm*.12);
+ if(uKind==3){col=vColor*mix(vec3(.20,.28,.40),vec3(.95),uDay);}
+ if(uKind==2){col=vColor;}
+ float fd=length(vPosition-uFire.xyz);col+=vec3(1.0,.37,.055)*uFire.w/(1.0+fd*fd*.75)*max(.18,dot(n,normalize(uFire.xyz-vPosition)));
+ float td=length(vPosition-uTorch.xyz);col+=vec3(1.0,.48,.13)*uTorch.w/(1.0+td*td*.65)*max(.28,dot(n,normalize(uTorch.xyz-vPosition)));
+ col+=uHighlight*vec3(.18,.12,.04);
+ float dist=length(vPosition-uEye);float fog=1.0-exp(-pow(dist/mix(225.0,40.0,uStorm),1.65));col=mix(col,uFogColor,clamp(fog,0.0,.98));
+ outColor=vec4(col,1.0);
+}`;
+const meshProgram=makeProgram(meshVS,meshFS);
+const uniform=(program,n)=>gl.getUniformLocation(program,n);
+const mu={};for(const n of ['VP','LightVP','Eye','Fire','Torch','Day','Storm','FogColor','Shadow','Kind','Time','Highlight','Shadows'])mu[n]=uniform(meshProgram,'u'+n);
+const shadowProgram=makeProgram(`#version 300 es
+layout(location=0) in vec3 aPosition;uniform mat4 uVP;void main(){gl_Position=uVP*vec4(aPosition,1.);}`,`#version 300 es
+precision highp float;void main(){}`);
+const lightVP=matmul(ortho(-110,110,-110,110,1,330),lookAt([-96,145,-68],[0,0,0]));
+const shadowTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,1024,1024,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const shadowFBO=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFBO);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shadowTex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);const shadowOK=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+function draw(m){if(!m.count)return;gl.bindVertexArray(m.vao);gl.drawArrays(gl.TRIANGLES,0,m.count)}
+if(shadowOK){gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFBO);gl.viewport(0,0,1024,1024);gl.enable(gl.DEPTH_TEST);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,4);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(shadowProgram);gl.uniformMatrix4fv(uniform(shadowProgram,'uVP'),false,lightVP);draw(terrainMesh);draw(worldMesh);gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
+const skyProgram=makeProgram(`#version 300 es
+out vec2 vUV;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vUV=p;gl_Position=vec4(p*2.0-1.0,1.0,1.0);}`,`#version 300 es
+precision highp float;in vec2 vUV;out vec4 outColor;
+uniform vec3 uForward,uRight,uUp,uFogColor;uniform float uAspect,uTanFov,uTime,uDay,uStorm,uSunset;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+ vec2 p=vUV*2.0-1.0;vec3 ray=normalize(uForward+uRight*p.x*uAspect*uTanFov+uUp*p.y*uTanFov);
+ float t=smoothstep(-.06,.76,ray.y);
+ vec3 horizon=mix(vec3(.10,.16,.23),vec3(.76,.85,.88),uDay);
+ horizon=mix(horizon,vec3(.70,.42,.28),uSunset*.48);
+ vec3 top=mix(vec3(.018,.035,.075),vec3(.24,.43,.56),uDay);
+ vec3 col=mix(horizon,top,t);
+ vec3 sun=normalize(vec3(-.55,.46,-.72));float d=max(dot(ray,sun),0.0);
+ col+=vec3(.23,.16,.06)*pow(d,18.0)*uDay;
+ float disc=smoothstep(.99925,.99965,d);col=mix(col,mix(vec3(1.,.97,.86),vec3(1.,.64,.28),uSunset),disc*uDay*.95);
+ vec3 moon=normalize(vec3(-.28,.67,-.59));float md=max(dot(ray,moon),0.0);
+ col+=vec3(.14,.20,.26)*pow(md,80.0)*(1.-uDay);
+ col=mix(col,vec3(.80,.88,.91),smoothstep(.9994,.9997,md)*(1.-uDay)*.85);
+ vec2 starUV=ray.xz/(abs(ray.y)+.65)*190.;vec2 cell=floor(starUV),f=fract(starUV)-.5;
+ float star=step(.987,hash(cell))*(1.-smoothstep(.035,.17,length(f)));
+ col+=star*(.5+.3*sin(uTime*.35+hash(cell)*20.))*smoothstep(.07,.3,ray.y)*(1.-uDay);
+ float band=sin(ray.x*9.+ray.z*7.+sin(ray.z*5.)*2.+uTime*.003);
+ float cloud=smoothstep(.45,.94,band)*smoothstep(.02,.25,ray.y)*(1.-smoothstep(.28,.6,ray.y))*.13;
+ col=mix(col,mix(vec3(.13,.20,.27),vec3(.86,.9,.91),uDay),cloud);
+ col=mix(col,uFogColor,uStorm*.84);
+ outColor=vec4(col,1.);
+}`);
+const su={};for(const n of ['Forward','Right','Up','Aspect','TanFov','Time','Day','Storm','Sunset','FogColor'])su[n]=uniform(skyProgram,'u'+n);
+const particleProgram=makeProgram(`#version 300 es
+precision highp float;layout(location=0) in vec3 aPosition;layout(location=1) in vec3 aColor;layout(location=2) in float aSize;layout(location=3) in float aAlpha;uniform mat4 uVP;uniform vec3 uEye;uniform float uHeight;out vec3 vColor;out float vAlpha;
+void main(){gl_Position=uVP*vec4(aPosition,1.0);gl_PointSize=clamp(aSize*uHeight/max(1.,distance(aPosition,uEye)),1.,90.);vColor=aColor;vAlpha=aAlpha;}`,`#version 300 es
+precision highp float;in vec3 vColor;in float vAlpha;out vec4 outColor;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=(1.-smoothstep(.1,1.,d))*vAlpha;outColor=vec4(vColor,a);}`);
+const particleVAO=gl.createVertexArray(),particleBuffer=gl.createBuffer();gl.bindVertexArray(particleVAO);gl.bindBuffer(gl.ARRAY_BUFFER,particleBuffer);[3,3,1,1].forEach((size,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,size,gl.FLOAT,false,32,[0,12,24,28][i])});gl.bindVertexArray(null);
+const pu={};for(const n of ['VP','Eye','Height'])pu[n]=uniform(particleProgram,'u'+n);
+const snowSeeds=Array.from({length:900},()=>[rand(),rand(),rand(),rand()]);
+// ---------------------------------------------------------------------------
+// 3. Survival simulation. A world minute is deliberately shorter than real time.
+//    All numbers below are gameplay rules, NOT real-world survival advice.
+// ---------------------------------------------------------------------------
+const RULES=Object.freeze({minutesPerSecond:.8,startMinute:930,capacity:28,torchLife:180,
+ maxShelters:6,maxMarkers:16,stages:[{wood:3,fiber:0,label:'Dựng khung'},{wood:2,fiber:1,label:'Lợp mái'},{wood:1,fiber:2,label:'Che vách'}]});
+const newPlayer=()=>({x:12,z:22,y:walkHeight(12,22),yaw:-.42,pitch:-.025,vx:0,vz:0,vy:0,grounded:true,stamina:100,warmth:82,rest:88,wood:0,fiber:0,distance:0});
+const newState=()=>({started:false,playing:false,time:0,minute:RULES.startMinute,traceAge:0,fireFuel:0,everLit:false,visitedIce:false,warmed:false,gathered:0,torchFuel:0,torchOwned:false,torchOn:false,equipped:'hands',stormWarned:false,stormArrived:false,survived:false,builtOnce:false,nextBuildId:2});
+let player=newPlayer(),state=newState();
+let saveAvailable=true,hasSave=false,quality='auto',soundOn=true,lastTarget=null,footSide=1,stepAccum=0,bob=0,toastTimer=0,uiAccumulator=0,saveAccumulator=0,frames=0,fps=0,fpsT=0,elapsedReal=0;
+let velocityIce=false,uiPanel=null,sleeping=null,placement=null,suppressUnlockUntil=0;
+const keys=new Set(),stick={x:0,y:0};let touchSprint=false,dragging=false,lastMouseX=0,lastMouseY=0,lookPointer=null,lastLookX=0,lastLookY=0;
+let shelters=[{id:1,x:10,z:1,yaw:0,stage:0,preexisting:true}],markers=[],journal=[];
+const shelterMesh=gpuMesh(new Builder(),true),markerMesh=gpuMesh(new Builder(),true),previewMesh=gpuMesh(new Builder(),true),heldMesh=gpuMesh(new Builder(),true),torchFlameMesh=gpuMesh(new Builder(),true);
+let torchTip=[0,0,0],preview=null;
+
+// Keep the original branch IDs and add deterministic resources. No respawning.
+branches.forEach(b=>b.resource='wood');
+function addResource(x,z,type){
+ const b=new Builder(),y=walkHeight(x,z),a=rand()*TAU;
+ if(type==='fiber'){
+  for(let j=0;j<9;j++){const q=j*2.399,r=.10+rand()*.17,h=.35+rand()*.32;
+   const base=[x+Math.cos(q)*r,y+.02,z+Math.sin(q)*r],tip=[x+Math.cos(q)*r*1.6,y+h,z+Math.sin(q)*r*1.6];
+   b.segment(base,tip,.012,[.59,.48,.29],3);b.segment(vadd(tip,[0,-.12,0]),tip,.028,[.75,.63,.39],4);
+  }
+ }else{
+  const p=(u,v,h=0)=>[x+Math.cos(a)*u-Math.sin(a)*v,y+.08+h,z+Math.sin(a)*u+Math.cos(a)*v];
+  b.segment(p(-.5,0),p(.6,0,.06),.043,[.34,.23,.13],5);b.segment(p(0,0),p(.32,.3,.04),.03,[.39,.28,.17],5);
+ }
+ branches.push({id:branches.length,x,z,y:y+.12,resource:type,mesh:gpuMesh(b),taken:false});
+}
+[[6,18],[3,20],[-2,16],[19,18],[18,11],[4,14],[-3,8],[11,11],[14,3],[1,0],[-5,24],[21,25],[8,27],[2,28],[15,-5],[19,4],[5,-5],[0,-6]].forEach(p=>addResource(...p,'wood'));
+[[9,19],[17,16],[2,12],[12,8],[1,5],[18,24],[-3,21],[6,29],[16,0],[-5,3],[23,13],[4,-7]].forEach(p=>addResource(...p,'fiber'));
+for(let i=0;i<78;i++){
+ const x=(rand()-.5)*148,z=(rand()-.5)*148;
+ if(lakeQ(x,z)<1.22||Math.hypot(x-camp.x,z-camp.z)<8||colliders.some(c=>Math.hypot(x-c.x,z-c.z)<c.r+.6))continue;
+ addResource(x,z,i%3===0?'fiber':'wood');
+}
+function formatClock(minute=state.minute){const m=((Math.floor(minute+1e-6)%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;}
+function dayNumber(minute=state.minute){return Math.floor(minute/1440)+1;}
+function formatDuration(seconds){const minutes=Math.max(0,Math.ceil(seconds*RULES.minutesPerSecond));return minutes>=60?`${Math.floor(minutes/60)}g ${String(minutes%60).padStart(2,'0')}p`:`${minutes} phút`;}
+function weatherAt(minute){
+ const h=((minute/60)%24+24)%24,nightHour=h<6?h+24:h;
+ const day=smooth(5,7.3,h)*(1-smooth(17,20.1,h));
+ const storm=smooth(18.5,21.3,nightHour)*(1-smooth(25,27.2,nightHour));
+ const sunset=Math.exp(-Math.pow((h-18.3)/1.1,2))*.85+Math.exp(-Math.pow((h-6)/.8,2))*.45;
+ const windYaw=-.64+Math.sin(minute/370)*.19;
+ const label=storm>.63?'BÃO TUYẾT':storm>.15?'GIÓ MẠNH':day<.15?'ĐÊM QUANG':'TUYẾT NHẸ';
+ const temperature=Math.round(-15-(1-day)*8-storm*6);
+ return {day,storm,sunset,windYaw,label,temperature,h};
+}
+function logEvent(text){journal.push({minute:state.minute,text});if(journal.length>40)journal.shift();}
+function toast(text,seconds=4){$('toast').textContent=text;$('toast').classList.add('show');toastTimer=seconds;}
+function shelterLocal(s,x,z){const dx=x-s.x,dz=z-s.z,c=Math.cos(s.yaw),t=Math.sin(s.yaw);return [dx*c+dz*t,-dx*t+dz*c];}
+function shelterAt(x=player.x,z=player.z){return shelters.find(s=>{const p=shelterLocal(s,x,z);return s.stage>=2&&Math.abs(p[0])<1.65&&Math.abs(p[1])<1.42})||null;}
+function coverage(s,env){if(!s||s.stage<2)return 0;
+ const front=[-Math.sin(s.yaw),Math.cos(s.yaw)],from=[Math.sin(env.windYaw),-Math.cos(env.windYaw)];
+ const into=Math.max(0,front[0]*from[0]+front[1]*from[1]);
+ return clamp((s.stage===3?.91:.60)-into*.29,0,.95);
+}
+function buildShelter(b,s,ghost=false,valid=true){
+ const y=groundHeight(s.x,s.z),c=Math.cos(s.yaw),t=Math.sin(s.yaw);
+ const p=(x,h,z)=>[s.x+x*c-z*t,y+h,s.z+x*t+z*c];
+ const wc=ghost?(valid?[.40,.77,.59]:[.86,.34,.23]):[.35,.25,.15];
+ const color=ghost?wc:[.37,.42,.30],stage=ghost?3:s.stage;
+ for(const x of [-1.65,1.65])for(const z of [-1.4,1.4]){
+  const top=z>0?2.35:1.9;
+  b.segment(p(x,0,z),p(x,stage>0?top:.38,z),ghost?.035:.065,wc,5);
+ }
+ if(stage===0){
+  b.segment(p(-1.65,.055,-1.4),p(1.65,.055,-1.4),.025,[.60,.49,.30],4);
+  b.segment(p(-1.65,.055,1.4),p(1.65,.055,1.4),.025,[.60,.49,.30],4);return;
+ }
+ b.segment(p(-1.78,2.35,1.4),p(1.78,2.35,1.4),.065,wc);
+ b.segment(p(-1.78,1.9,-1.4),p(1.78,1.9,-1.4),.065,wc);
+ for(let i=0;i<7;i++){const x=-1.7+i*3.4/6;b.segment(p(x,1.9,-1.55),p(x,2.35,1.58),ghost?.024:.04,wc,5);}
+ if(ghost){for(const z of [-1.4,1.4])b.segment(p(-1.65,.05,z),p(1.65,.05,z),.025,wc,4);
+  // Two short lines point out the entrance and make rotation legible.
+  b.segment(p(0,.07,1.5),p(0,.07,2.2),.025,wc,4);b.segment(p(0,.07,2.2),p(.20,.07,1.95),.025,wc,4);return;
+ }
+ if(stage>=2){
+  b.quad(p(-1.83,1.9,-1.62),p(1.83,1.9,-1.62),p(1.83,2.38,1.62),p(-1.83,2.38,1.62),color);
+  for(let i=0;i<11;i++){const z=-1.5+i*.29,h=1.96+(z+1.5)/3.12*.47;
+   b.segment(p(-1.83,h,z),p(1.83,h,z),.034,[.45,.47,.34],5);
+  }
+  b.quad(p(-1.80,1.94,-1.57),p(-.55,1.94,-1.57),p(-.55,2.32,1.00),p(-1.80,2.32,1.00),[.80,.87,.89]);
+ }
+ if(stage>=3){
+  b.quad(p(-1.65,0,-1.4),p(1.65,0,-1.4),p(1.65,1.89,-1.4),p(-1.65,1.89,-1.4),[.33,.37,.27]);
+  for(const x of [-1.65,1.65])b.quad(p(x,0,-1.4),p(x,0,.8),p(x,2.25,.8),p(x,1.89,-1.4),[.39,.40,.29]);
+  for(let i=0;i<8;i++){const z=-.85+i*.2;b.segment(p(-.75,.07,z),p(.75,.07,z),.07,[.54,.46,.28],5);}
+ }
+}
+function buildMarker(b,m,ghost=false,valid=true){const y=groundHeight(m.x,m.z),col=ghost?(valid?[.4,.8,.65]:[.9,.3,.2]):[.39,.28,.16];
+ b.segment([m.x,y,m.z],[m.x,y+1.6,m.z],.045,col,5);
+ b.segment([m.x-.25,y+1.25,m.z],[m.x+.25,y+1.25,m.z],.035,col,4);
+ b.tri([m.x,y+1.58,m.z],[m.x+.48,y+1.38,m.z],[m.x,y+1.19,m.z],ghost?col:[.80,.47,.23]);
+}
+function rebuildStructures(){const b=new Builder(),m=new Builder();shelters.forEach(s=>buildShelter(b,s));markers.forEach(s=>buildMarker(m,s));updateMesh(shelterMesh,b);updateMesh(markerMesh,m);shadowDirty=true;}
+function placementPreview(){
+ if(!placement)return null;const distance=placement.type==='shelter'?4.6:2.5;
+ const x=player.x+Math.sin(player.yaw)*distance,z=player.z-Math.cos(player.yaw)*distance;
+ const candidate={x,z,yaw:placement.angle,stage:3},radius=placement.type==='shelter'?2.4:.4;
+ let reason='Vị trí phù hợp';
+ if(Math.hypot(x,z)>CONFIG.boundary-4)reason='Quá gần rìa thung lũng';
+ else if(onIce(x,z)||lakeQ(x,z)<1.14)reason='Không thể đặt trên hồ băng';
+ else if(Math.hypot(x-camp.x,z-camp.z)<radius+1.3)reason='Chừa khoảng trống quanh lửa trại';
+ else if(colliders.some(c=>Math.hypot(x-c.x,z-c.z)<radius+c.r))reason='Vướng cây hoặc đá';
+ else if(shelters.some(s=>Math.hypot(x-s.x,z-s.z)<radius+2.4))reason='Quá sát mái trú khác';
+ else if(markers.some(s=>Math.hypot(x-s.x,z-s.z)<radius+.4))reason='Vướng cọc đã đặt';
+ else if(placement.type==='shelter'){
+  const hs=[[-1.8,-1.6],[1.8,-1.6],[-1.8,1.6],[1.8,1.6]].map(([dx,dz])=>groundHeight(x+dx,z+dz));
+  if(Math.max(...hs)-Math.min(...hs)>.66)reason='Mặt đất quá dốc';
+  if(shelters.length>=RULES.maxShelters)reason=`Bản mẫu giới hạn ${RULES.maxShelters} mái trú`;
+ }else if(markers.length>=RULES.maxMarkers)reason=`Bản mẫu giới hạn ${RULES.maxMarkers} cọc`;
+ return{...candidate,type:placement.type,valid:reason==='Vị trí phù hợp',reason};
+}
+function updatePreview(){preview=placementPreview();const b=new Builder();if(preview){if(preview.type==='shelter')buildShelter(b,preview,true,preview.valid);else buildMarker(b,preview,true,preview.valid);}updateMesh(previewMesh,b);}
+function selectTool(tool){
+ if(sleeping)return;if(state.torchOn&&tool!=='torch'){state.torchOn=false;toast('Đã dập đuốc trước khi cất. Phần nhiên liệu còn lại được giữ.',3);}
+ if(tool==='torch'&&!state.torchOwned){toast('Chưa có đuốc. Mở túi I: cần 2 cành + 1 sợi.',4);return;}
+ if(placement?.type===tool)tool='hands';
+ state.equipped=tool;placement=(tool==='shelter'||tool==='marker')?{type:tool,angle:player.yaw}:null;
+ updatePreview();lastTarget=findTarget();updateUI();save();
+}
+function placeObject(){
+ const p=placementPreview();if(!p?.valid){toast(p?.reason||'Chọn vị trí khác.',3);return;}
+ if(p.type==='shelter'){
+  const s={id:state.nextBuildId++,x:p.x,z:p.z,yaw:p.yaw,stage:0,preexisting:false};shelters.push(s);
+  logEvent('Đánh dấu một nơi dựng mái trú mới.');toast('Đã đặt bản thiết kế. Lại gần, nhấn E để bổ sung vật liệu.',5);
+ }else{
+  if(player.wood<1){toast('Cần 1 cành khô để đặt cọc.',3);return;}
+  player.wood--;markers.push({x:p.x,z:p.z});logEvent('Đặt cọc đường. Tuyết có thể xóa dấu chân, nhưng không xóa cọc.');toast('Cọc đã được đặt. Bạn có thể đặt thêm hoặc bấm 1 để cất.',4);
+ }
+ if(p.type==='shelter'){placement=null;state.equipped='hands';}
+ rebuildStructures();updatePreview();lastTarget=findTarget();save();updateUI();
+}
+function findTarget(){
+ if(placement)return{type:'placement'};
+ let best=3.1,target=null;const fx=Math.sin(player.yaw),fz=-Math.cos(player.yaw);
+ const consider=(x,z,max,value)=>{const dx=x-player.x,dz=z-player.z,d=Math.hypot(dx,dz);if(d<max&&d<best&&(d<1.05||(dx*fx+dz*fz)/Math.max(d,.001)>.25)){best=d;target={...value,distance:d};}};
+ branches.forEach(b=>{if(!b.taken)consider(b.x,b.z,2.6,{type:'branch',branch:b});});
+ shelters.forEach(s=>consider(s.x,s.z,3.05,{type:'shelter',shelter:s}));
+ consider(camp.x,camp.z,2.8,{type:'fire'});
+ return target;
+}
+function interact(){
+ if(!state.playing||uiPanel||sleeping)return;if(placement){placeObject();return;}const t=findTarget();
+ if(!t){toast('Lại gần vật liệu, vòng đá hoặc mái trú rồi nhấn E.',3);return;}
+ if(t.type==='branch'){
+  if(player.wood+player.fiber>=RULES.capacity){toast('Túi đã đầy. Dùng vật liệu cho công trình hoặc lửa trước.',4);return;}
+  const type=t.branch.resource;t.branch.taken=true;player[type]++;state.gathered++;chime(540,.07);
+  toast(type==='wood'?`+1 cành khô · Túi ${player.wood+player.fiber}/${RULES.capacity}`:`+1 sợi khô · Dùng để buộc mái trú và làm đuốc.`,2.5);
+  if(state.gathered===1)logEvent('Nhặt vật liệu đầu tiên. Cành đã nhặt sẽ không xuất hiện lại.');
+ }else if(t.type==='shelter'){
+  const s=t.shelter;
+  if(s.stage===3){openSleep();return;}
+  const cost=RULES.stages[s.stage];
+  if(player.wood<cost.wood||player.fiber<cost.fiber){toast(`${cost.label}: cần ${cost.wood} cành${cost.fiber?` + ${cost.fiber} sợi`:''}. Mở I để xem hành trang.`,4);return;}
+  player.wood-=cost.wood;player.fiber-=cost.fiber;s.stage++;rebuildStructures();chime(330,.13);
+  if(s.stage===3){state.builtOnce=true;logEvent('Hoàn thiện mái trú. Hướng cửa quyết định mức che gió.');toast('Mái trú đã hoàn thiện. Đi vào dưới mái, nhấn G để nghỉ.',5);}
+  else toast(s.stage===1?'Khung đã dựng. Bước tiếp: 2 cành + 1 sợi để lợp mái.':'Đã lợp mái. Thêm 1 cành + 2 sợi để che vách; G để nghỉ khi ở bên trong.',5);
+ }else if(t.type==='fire'){
+  if(state.fireFuel<=0){
+   if(player.wood<3){toast(`Nhóm lửa cần 3 cành khô. Bạn có ${player.wood}.`,3);return;}
+   player.wood-=3;state.fireFuel=CONFIG.fireFuelPerWood*3;state.everLit=true;logEvent('Nhóm lửa trại. Ngọn lửa bắt đầu tiêu hao củi.');chime(280,.18);toast('Lửa đã cháy. E để thêm củi; T để châm đuốc đang cầm.',5);
+  }else if(player.wood>0){player.wood--;state.fireFuel=Math.min(3600,state.fireFuel+CONFIG.fireFuelPerWood);toast(`Đã thêm củi. Khoảng ${formatDuration(state.fireFuel)} trước khi tính gió.`,3);}
+  else toast('Đứng gần lửa để sưởi. Cầm đuốc và nhấn T để châm.',4);
+ }
+ lastTarget=findTarget();save();updateUI();
+}
+function craftTorch(){
+ if(state.torchOwned&&state.torchFuel>1){toast('Bạn đã có một cây đuốc còn nhiên liệu.',3);return;}
+ if(player.wood<2||player.fiber<1)return;
+ player.wood-=2;player.fiber--;state.torchOwned=true;state.torchFuel=RULES.torchLife;state.torchOn=false;state.equipped='torch';placement=null;
+ logEvent('Làm một cây đuốc bằng cành và sợi khô.');closePanel(false);lockMouse();toast('Đuốc đã làm xong. Đến gần lửa trại, nhấn T để châm.',5);save();updateUI();
+}
+function toggleTorch(){
+ if(!state.playing||sleeping||uiPanel)return;
+ if(!state.torchOwned||state.torchFuel<=0){toast('Đuốc đã hết hoặc chưa được chế tạo. Mở I để làm đuốc.',4);return;}
+ if(state.equipped!=='torch'){selectTool('torch');}
+ if(state.torchOn){state.torchOn=false;toast('Đã dập đuốc. Nhiên liệu còn lại được giữ.',3);}
+ else if(state.fireFuel>0&&Math.hypot(player.x-camp.x,player.z-camp.z)<3.2){state.torchOn=true;logEvent('Châm đuốc từ lửa trại.');toast('Đuốc đã cháy. T để dập; đổi công cụ cũng sẽ dập đuốc.',4);}
+ else toast('Cần đứng gần lửa trại đang cháy để châm đuốc.',4);
+ save();updateUI();
+}
+function resolveCollision(x,z){
+ const r=Math.hypot(x,z);if(r>CONFIG.boundary){x=x/r*CONFIG.boundary;z=z/r*CONFIG.boundary;if(state.time>5&&toastTimer<=0)toast('Sương dày ở rìa thung lũng. Bản mẫu kết thúc tại đây.',4);}
+ for(const c of colliders){let dx=x-c.x,dz=z-c.z,d=Math.hypot(dx,dz),min=c.r+.28;if(d<min){if(d<.0001){dx=1;dz=0;d=1;}x=c.x+dx/d*min;z=c.z+dz/d*min;}}
+ for(const s of shelters){if(s.stage===0)continue;let [lx,lz]=shelterLocal(s,x,z),changed=false;
+  // Four physical posts. The doorway is deliberately kept open.
+  for(const px of [-1.65,1.65])for(const pz of [-1.4,1.4]){let dx=lx-px,dz=lz-pz,d=Math.hypot(dx,dz);if(d<.34){if(d<.001){dx=1;dz=0;d=1;}lx=px+dx/d*.34;lz=pz+dz/d*.34;changed=true;}}
+  if(s.stage===3){
+   if(Math.abs(lx)<1.9&&Math.abs(lz+1.4)<.27){lz=-1.4+(lz>=-1.4?.27:-.27);changed=true;}
+   if(lz> -1.6&&lz<.84&&Math.abs(Math.abs(lx)-1.65)<.27){lx=(lx>=0?1:-1)*(Math.abs(lx)>=1.65?1.92:1.38);changed=true;}
+  }
+  if(changed){const c=Math.cos(s.yaw),t=Math.sin(s.yaw);x=s.x+lx*c-lz*t;z=s.z+lx*t+lz*c;}
+ }
+ return[x,z];
+}
+function addFootprint(){if(onIce(player.x,player.z))return;footSide*=-1;const sx=Math.cos(player.yaw)*.135*footSide,sz=Math.sin(player.yaw)*.135*footSide;footprints.push({x:player.x+sx,z:player.z+sz,yaw:player.yaw,time:state.traceAge,side:footSide});if(footprints.length>CONFIG.maxFootprints)footprints.shift();}
+function renderFootprints(){const b=new Builder();for(const f of footprints){const fade=clamp(1-(state.traceAge-f.time)/CONFIG.footprintLifetime,0,1);if(!fade)continue;const col=[mix(.83,.49,fade*.65),mix(.91,.65,fade*.65),mix(.94,.72,fade*.65)];let pts=[];for(let i=0;i<8;i++){const a=i*TAU/8,xx=Math.cos(a)*.095,zz=Math.sin(a)*.18;const x=f.x+xx*Math.cos(f.yaw)-zz*Math.sin(f.yaw),z=f.z+xx*Math.sin(f.yaw)+zz*Math.cos(f.yaw);pts.push([x,groundHeight(x,z)+.024,z]);}const c=[f.x,groundHeight(f.x,f.z)+.024,f.z];for(let i=0;i<8;i++)b.tri(c,pts[(i+1)%8],pts[i],col);}updateMesh(footMesh,b);}
+function jump(){if(state.playing&&!uiPanel&&!sleeping&&!placement&&player.grounded&&player.stamina>7){player.vy=CONFIG.jumpSpeed;player.grounded=false;player.stamina-=7;}}
+// Pure with respect to the DOM: the same update is used by live play and forecasts.
+function advanceVitals(p,s,dt,isSleeping=false){
+ const env=weatherAt(s.minute+dt*RULES.minutesPerSecond*.5),cover=coverage(shelterAt(p.x,p.z),env);
+ const d=Math.hypot(p.x-camp.x,p.z-camp.z),fire=s.fireFuel>0&&d<8;
+ const cold=.046*(1+(1-env.day)*.8+env.storm*1.6)*(1-cover*.88)*(onIce(p.x,p.z)?1.15:1);
+ const heat=fire?1.06*(1-d/8):0;
+ p.warmth=clamp(p.warmth+(heat-cold+(s.torchOn&&!isSleeping?.027:0))*dt,5,100);
+ p.rest=clamp(p.rest+(isSleeping?.12:-.012)*dt,5,100);
+ if(isSleeping)p.stamina=clamp(p.stamina+dt*.7,0,100);
+ s.fireFuel=Math.max(0,s.fireFuel-dt*(1+env.storm*.35));
+ if(s.torchOn){s.torchFuel=Math.max(0,s.torchFuel-dt*(1+env.storm*.12));if(s.torchFuel===0)s.torchOn=false;}
+ s.time+=dt;s.minute+=dt*RULES.minutesPerSecond;s.traceAge+=dt*(1+env.storm*3.5);
+ return env;
+}
+function simulateWorld(dt,isSleeping=false){
+ const before=state.fireFuel,torchBefore=state.torchOn,env=advanceVitals(player,state,dt,isSleeping);
+ if(before>0&&state.fireFuel===0){logEvent('Lửa trại đã tắt vì hết nhiên liệu.');if(!isSleeping)toast('Lửa đã hết củi. Muốn nhóm lại cần 3 cành.',5);}
+ if(torchBefore&&!state.torchOn&&!isSleeping)toast('Đuốc đã cháy hết. Mở I để làm một cây mới.',4);
+ if(!state.stormWarned&&env.storm>.05){state.stormWarned=true;logEvent('Gió bắt đầu mạnh lên. Mây phủ dày trước đợt tuyết.');if(!isSleeping)toast('Gió đang mạnh lên. Chuẩn bị nơi trú và nhiên liệu trước đêm.',6);}
+ if(!state.stormArrived&&env.storm>.62){state.stormArrived=true;logEvent('Bão tuyết tràn vào thung lũng; dấu chân bị phủ nhanh hơn.');if(!isSleeping)toast('Bão tuyết: tầm nhìn giảm, dấu chân mờ nhanh. Cọc đường vẫn còn.',6);}
+ if(!state.survived&&state.minute>=1800-1e-6){state.minute=Math.max(1800,state.minute);state.survived=true;logEvent('Bình minh thứ hai. Bạn đã đi qua đêm đầu tiên.');if(!isSleeping){toast('Bình minh. Bạn đã sống qua đêm đầu tiên. Hành trình vẫn tiếp tục.',7);chime(520,.5);}}
+ if(player.warmth>96&&state.fireFuel>0&&!state.warmed){state.warmed=true;logEvent('Đã tìm lại hơi ấm bên ngọn lửa.');}
+}
+function forecastSleep(minutes){
+ const p={...player},s={...state,torchOn:false};let min=p.warmth;
+ for(let sec=0;sec<minutes/RULES.minutesPerSecond;sec+=5){advanceVitals(p,s,Math.min(5,minutes/RULES.minutesPerSecond-sec),true);min=Math.min(min,p.warmth);if(p.warmth<=18)break;}
+ return {min,warmth:p.warmth,rest:p.rest,fuel:s.fireFuel,minute:s.minute,interrupted:min<=18};
+}
+function beginSleep(minutes){
+ if(!state.playing||!shelterAt())return;state.torchOn=false;
+ const total=minutes/RULES.minutesPerSecond;sleeping={total,remaining:total,from:state.minute,warmth:player.warmth,fuel:state.fireFuel,rest:player.rest};
+ closePanel(false);stopInput();suppressUnlockUntil=performance.now()+500;if(document.pointerLockElement===canvas)document.exitPointerLock();
+ $('sleepOverlay').hidden=false;$('touchUI').classList.remove('on');$('reticle').style.display='none';logEvent('Nghỉ dưới mái trú; thế giới vẫn tiếp tục vận hành.');
+}
+function finishSleep(reason='complete'){
+ if(!sleeping)return;const data=sleeping;sleeping=null;if(reason==='complete'){state.minute=Math.round((data.from+data.total*RULES.minutesPerSecond)*1e6)/1e6;simulateWorld(0,true);}$('sleepOverlay').hidden=true;
+ const elapsed=state.minute-data.from;
+ logEvent(reason==='cold'?'Thức dậy vì quá lạnh; phải thay đổi kế hoạch.':`Thức dậy sau ${Math.round(elapsed)} phút trong thế giới.`);
+ renderFootprints();save();
+ $('reportTitle').textContent=reason==='cold'?'Cái lạnh đánh thức bạn.':state.survived?'Bình minh còn chờ bạn.':'Một khoảng đêm đã qua.';
+ $('reportText').textContent=reason==='cold'?'Bạn thức dậy trước dự tính vì độ ấm xuống thấp. Hãy tìm lửa, thêm vách che hoặc chọn lại nơi nghỉ.':reason==='cancel'?'Bạn chủ động thức dậy sớm. Thời gian đã trôi và nhiên liệu đã tiêu hao không được hoàn lại.':'Bạn mở mắt trong cùng một thung lũng, nhưng thời gian, nhiên liệu và những dấu chân đã thay đổi.';
+ $('reportStats').replaceChildren();for(const [name,value] of [['Thời điểm',formatClock()],['Độ ấm',`${Math.round(data.warmth)} → ${Math.round(player.warmth)}%`],['Nghỉ ngơi',`${Math.round(data.rest)} → ${Math.round(player.rest)}%`]]){const d=document.createElement('div'),l=document.createElement('span'),v=document.createElement('strong');l.textContent=name;v.textContent=value;d.append(l,v);$('reportStats').append(d);}
+ $('reportConsequence').textContent=(data.fuel>0&&state.fireFuel<=0?'Lửa trại đã hết củi trong lúc bạn ngủ. ':state.fireFuel>0?`Lửa còn khoảng ${formatDuration(state.fireFuel)} trước khi tính gió. `:'Không có lửa trại giữ ấm trong khoảng nghỉ. ')+(weatherAt(state.minute).storm>.5?'Ngoài mái trú, bão vẫn đang thổi. ':'Mái trú và cọc đường vẫn ở vị trí bạn đã đặt. ')+ 'Dấu chân cũ mờ dần theo thời gian và tuyết.';
+ openPanel('report');
+}
+function tickSleep(dt){
+ if(!sleeping)return;let budget=Math.min(sleeping.remaining,dt*sleeping.total/5.5);
+ while(budget>0&&sleeping){const step=Math.min(4,budget);simulateWorld(step,true);sleeping.remaining-=step;budget-=step;if(player.warmth<=18){finishSleep('cold');return;}}
+ if(sleeping){$('sleepClock').textContent=`NGÀY ${dayNumber()} · ${formatClock()}`;$('sleepLive').textContent=`Độ ấm ${Math.round(player.warmth)}% · ${state.fireFuel>0?'Lửa đang cháy':'Lửa đã tắt'} · ${weatherAt(state.minute).label.toLowerCase()}`;$('sleepProgress').style.width=(100*(1-sleeping.remaining/sleeping.total))+'%';if(sleeping.remaining<=.01)finishSleep();}
+}
+function tick(dt){
+ if(uiPanel)return;if(sleeping){tickSleep(dt);return;}
+ const ice=onIce(player.x,player.z);velocityIce=ice;
+ let forward=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-stick.y;
+ let right=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+stick.x;
+ if(keys.has('ArrowLeft'))player.yaw-=dt*1.35;if(keys.has('ArrowRight'))player.yaw+=dt*1.35;
+ const mag=Math.hypot(forward,right);if(mag>1){forward/=mag;right/=mag;}
+ const moving=mag>.08,sprint=moving&&!placement&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||touchSprint)&&player.stamina>2;
+ const speed=(sprint?CONFIG.runSpeed:CONFIG.walkSpeed)*(player.warmth<20?.76:1)*(player.rest<20?.82:1);
+ const dx=(Math.sin(player.yaw)*forward+Math.cos(player.yaw)*right)*speed,dz=(-Math.cos(player.yaw)*forward+Math.sin(player.yaw)*right)*speed;
+ const factor=1-Math.exp(-dt*(ice?2.3:14));player.vx=mix(player.vx,dx,factor);player.vz=mix(player.vz,dz,factor);
+ const oldX=player.x,oldZ=player.z;let [nx,nz]=resolveCollision(player.x+player.vx*dt,player.z+player.vz*dt);
+ if(walkHeight(nx,nz)-walkHeight(player.x,player.z)>.58){nx=player.x;nz=player.z;player.vx*=.3;player.vz*=.3;}
+ player.x=nx;player.z=nz;const d=Math.hypot(nx-oldX,nz-oldZ);player.distance+=d;
+ const floor=walkHeight(nx,nz);if(player.grounded&&player.vy<=0)player.y=floor;else{player.vy-=CONFIG.gravity*dt;player.y+=player.vy*dt;if(player.y<=floor){player.y=floor;player.vy=0;player.grounded=true;}}
+ if(player.grounded&&d>.0001){stepAccum+=d;bob+=d*(sprint?1.5:1.7);if(stepAccum>(sprint?1.42:1.14)){stepAccum=0;addFootprint();footstep(ice,sprint);renderFootprints();}}
+ player.stamina=clamp(player.stamina+(sprint?-19:13)*dt,0,100);if(sprint)player.rest=Math.max(5,player.rest-.018*dt);
+ simulateWorld(dt);
+ if(ice&&!state.visitedIce){state.visitedIce=true;toast('Mặt băng trơn: bạn vẫn trượt thêm một đoạn sau khi thả phím.',4);logEvent('Bước lên hồ băng. Mặt băng không giữ lại dấu chân.');}
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show');}
+ if(state.time>32)$('helpStrip').classList.remove('visible');
+ uiAccumulator+=dt;saveAccumulator+=dt;
+ if(uiAccumulator>.1){uiAccumulator=0;lastTarget=findTarget();updatePreview();updateUI();}
+ if(saveAccumulator>6){saveAccumulator=0;save();renderFootprints();}
+ if(audio.ctx){const e=weatherAt(state.minute),fd=Math.hypot(player.x-camp.x,player.z-camp.z);audio.windGain.gain.setTargetAtTime(soundOn?.025+e.storm*.07:0,audio.ctx.currentTime,.35);audio.fireGain.gain.setTargetAtTime(soundOn&&state.fireFuel>0?Math.max(0,.065-fd*.006):0,audio.ctx.currentTime,.2);}
+}
+// ---------------------------------------------------------------------------
+// Versioned saves. Imported data is bounded and validated before any mutation.
+// The v0.1 localStorage slot is intentionally left untouched.
+// ---------------------------------------------------------------------------
+const saveData=()=>({version:2,seed:CONFIG.seed,player:{x:player.x,z:player.z,yaw:player.yaw,pitch:player.pitch,stamina:player.stamina,warmth:player.warmth,rest:player.rest,wood:player.wood,fiber:player.fiber,distance:player.distance},state:{...state,started:false,playing:false},taken:branches.filter(b=>b.taken).map(b=>b.id),shelters:shelters.map(s=>({...s})),markers:markers.map(s=>({...s})),journal:journal.map(s=>({...s})),footprints:footprints.slice(-CONFIG.maxFootprints),settings:{quality,soundOn}});
+function save(){try{localStorage.setItem(CONFIG.saveKey,JSON.stringify(saveData()));hasSave=true;saveAvailable=true;return true;}catch(e){saveAvailable=false;return false;}}
+function validatedSave(d){
+ if(!d||d.version!==2||d.seed!==CONFIG.seed||!d.player||!d.state)throw Error('Chỉ nhận bản lưu EONTRACE v0.2 của Thung lũng Trắng.');
+ const number=(v,a,b,fallback)=>Number.isFinite(v)?clamp(v,a,b):fallback;
+ if(![d.player.x,d.player.z,d.state.minute].every(Number.isFinite)||Math.hypot(d.player.x,d.player.z)>CONFIG.boundary+1)throw Error('Tọa độ hoặc thời gian bản lưu không hợp lệ.');
+ const p=newPlayer(),s=newState();p.x=d.player.x;p.z=d.player.z;
+ for(const k of ['stamina','warmth','rest'])p[k]=number(d.player[k],5,100,p[k]);
+ p.wood=Math.floor(number(d.player.wood,0,RULES.capacity,0));p.fiber=Math.floor(number(d.player.fiber,0,RULES.capacity-p.wood,0));p.yaw=number(d.player.yaw,-1e6,1e6,0);p.pitch=number(d.player.pitch,-1.4,1.4,0);p.distance=number(d.player.distance,0,1e9,0);p.y=walkHeight(p.x,p.z);
+ for(const k of ['time','traceAge','minute'])s[k]=number(d.state[k],0,1e9,s[k]);s.minute=Math.max(RULES.startMinute,s.minute);
+ for(const k of ['everLit','visitedIce','warmed','torchOwned','stormWarned','stormArrived','survived','builtOnce'])s[k]=d.state[k]===true;
+ s.fireFuel=number(d.state.fireFuel,0,3600,0);s.torchFuel=number(d.state.torchFuel,0,RULES.torchLife,0);s.torchOn=d.state.torchOn===true&&s.torchOwned&&s.torchFuel>0;s.equipped=d.state.equipped==='torch'&&s.torchOwned?'torch':'hands';if(s.equipped!=='torch')s.torchOn=false;
+ s.gathered=Math.floor(number(d.state.gathered,0,branches.length,0));
+ const validPos=o=>o&&Number.isFinite(o.x)&&Number.isFinite(o.z)&&Math.hypot(o.x,o.z)<CONFIG.boundary&&lakeQ(o.x,o.z)>1.05;
+ const sh=Array.isArray(d.shelters)?d.shelters.slice(0,RULES.maxShelters).filter(validPos).map((o,i)=>({id:i+1,x:o.x,z:o.z,yaw:number(o.yaw,-1e6,1e6,0),stage:Math.floor(number(o.stage,0,3,0)),preexisting:o.preexisting===true})):[];
+ if(!sh.length)sh.push({id:1,x:10,z:1,yaw:0,stage:0,preexisting:true});s.nextBuildId=sh.length+1;
+ const ma=Array.isArray(d.markers)?d.markers.slice(0,RULES.maxMarkers).filter(validPos).map(o=>({x:o.x,z:o.z})):[];
+ const jo=Array.isArray(d.journal)?d.journal.slice(-40).filter(o=>o&&Number.isFinite(o.minute)&&typeof o.text==='string').map(o=>({minute:clamp(o.minute,0,s.minute),text:o.text.slice(0,280)})):[];
+ const fp=Array.isArray(d.footprints)?d.footprints.slice(-CONFIG.maxFootprints).filter(f=>f&&[f.x,f.z,f.yaw,f.time,f.side].every(Number.isFinite)&&Math.hypot(f.x,f.z)<CONFIG.boundary+1&&f.time<=s.traceAge).map(f=>({...f})):[];
+ const taken=new Set(Array.isArray(d.taken)?d.taken.filter(Number.isInteger):[]);
+ return {p,s,sh,ma,jo,fp,taken,quality:['auto','low','high'].includes(d.settings?.quality)?d.settings.quality:'auto',soundOn:d.settings?.soundOn!==false};
+}
+function applySave(d){const v=validatedSave(d);player=v.p;state=v.s;shelters=v.sh;markers=v.ma;journal=v.jo;footprints.length=0;footprints.push(...v.fp);branches.forEach(b=>b.taken=v.taken.has(b.id));quality=v.quality;soundOn=v.soundOn;hasSave=true;placement=null;rebuildStructures();renderFootprints();}
+function load(){try{const text=localStorage.getItem(CONFIG.saveKey);if(text)applySave(JSON.parse(text));}catch(e){saveAvailable=false;console.warn('Bản lưu không được nạp:',e.message);}}
+function resetGame(){
+ try{localStorage.removeItem(CONFIG.saveKey);}catch(e){}
+ player=newPlayer();state=newState();shelters=[{id:1,x:10,z:1,yaw:0,stage:0,preexisting:true}];markers=[];journal=[];placement=null;sleeping=null;uiPanel=null;
+ branches.forEach(b=>b.taken=false);footprints.length=0;hasSave=false;lastTarget=null;stepAccum=0;saveAccumulator=0;
+ logEvent('Tỉnh dậy lúc 15:30. Một khung trại cũ nằm phía bắc.');rebuildStructures();renderFootprints();updatePreview();$('modalWrap').hidden=true;$('sleepOverlay').hidden=true;updateMenu();updateUI();
+}
+
+const audio={ctx:null,windGain:null,fireGain:null};
+function startAudio(){
+ try{
+  if(!audio.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=audio.ctx=new AC();
+   const noise=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),arr=noise.getChannelData(0);let prev=0;
+   for(let i=0;i<arr.length;i++){prev=(prev+Math.random()*.12-.06)/1.02;arr[i]=prev*3.2;}
+   for(const kind of ['wind','fire']){const src=ctx.createBufferSource();src.buffer=noise;src.loop=true;src.playbackRate.value=kind==='wind'?.65:1.7;const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=kind==='wind'?570:1300;const gain=ctx.createGain();gain.gain.value=0;src.connect(filter).connect(gain).connect(ctx.destination);src.start();audio[kind+'Gain']=gain;}
+  }audio.ctx.resume().catch(()=>{});
+ }catch(e){console.info('Audio unavailable:',e.message);}
+}
+function footstep(ice,sprint){if(!soundOn||!audio.ctx||audio.ctx.state!=='running')return;const ctx=audio.ctx,duration=ice?.075:.135,b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++){const t=i/a.length;a[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(ice?.25:.65)}const src=ctx.createBufferSource();src.buffer=b;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=ice?1800:720;const g=ctx.createGain();g.gain.value=sprint?.22:.15;src.connect(f).connect(g).connect(ctx.destination);src.start();src.onended=()=>{src.disconnect();f.disconnect();g.disconnect()};}
+function chime(hz,duration){if(!soundOn||!audio.ctx)return;const c=audio.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(hz,c.currentTime);o.frequency.exponentialRampToValueAtTime(hz*.6,c.currentTime+duration);g.gain.setValueAtTime(.045,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+duration);o.onended=()=>{o.disconnect();g.disconnect()};}
+function mute(){soundOn=!soundOn;$('soundBtn').style.opacity=soundOn?'1':'.45';$('soundBtn').setAttribute('aria-pressed',String(soundOn));if(audio.ctx){audio.windGain.gain.setTargetAtTime(0,audio.ctx.currentTime,.05);audio.fireGain.gain.setTargetAtTime(0,audio.ctx.currentTime,.05);}save();}
+
+// ---------------------------------------------------------------------------
+// 5. HUD, keyboard, touch, and modal input. Menus pause simulation explicitly.
+// ---------------------------------------------------------------------------
+const cc=$('compassCanvas').getContext('2d');
+function renderCompass(){
+ cc.clearRect(0,0,600,76);const heading=((player.yaw*180/PI)%360+360)%360,center=300;
+ for(let k=-8;k<=8;k++){const value=Math.round(heading/15)*15+k*15,diff=value-heading,x=center+diff*3.2;if(x<5||x>595)continue;const a=1-Math.abs(x-center)/310;const dir=((value%360)+360)%360,cardinal=dir%90===0;
+  cc.globalAlpha=a;cc.strokeStyle='#d9e7e9';cc.lineWidth=1;cc.beginPath();cc.moveTo(x,42);cc.lineTo(x,cardinal?29:35);cc.stroke();cc.textAlign='center';cc.fillStyle=cardinal?'#f4e7d0':'#c4d7de';cc.font=cardinal?'16px Segoe UI, sans-serif':'11px monospace';if(cardinal)cc.fillText(['B','Đ','N','T'][dir/90],x,19);else if(dir%30===0)cc.fillText(String(dir),x,22);
+ }cc.globalAlpha=1;
+}
+function updateUI(){
+ $('warmNum').textContent=`${Math.round(player.warmth)}%`;$('warmBar').style.width=player.warmth+'%';$('staminaNum').textContent=`${Math.round(player.stamina)}%`;$('staminaBar').style.width=player.stamina+'%';$('restNum').textContent=`${Math.round(player.rest)}%`;$('restBar').style.width=player.rest+'%';$('woodNum').textContent=player.wood;$('fiberNum').textContent=player.fiber;
+ $('packInfo').textContent=`Hành trang ${player.wood+player.fiber}/${RULES.capacity} · I để mở`;
+ $('frost').style.opacity=String(clamp((50-player.warmth)/80,0,.50));
+ $('coord').textContent=`X ${Math.round(player.x)} · Z ${Math.round(player.z)} · ${Math.round(player.distance)} m đã đi`;
+ const fd=Math.hypot(player.x-camp.x,player.z-camp.z),s=shelterAt(),e=weatherAt(state.minute),cover=coverage(s,e);
+ $('location').textContent=s?'Dưới mái trú':onIce(player.x,player.z)?'Hồ Gương Băng':fd<9?'Khu trại đầu tiên':player.x>25?'Rừng Tuyết':'Thung lũng Trắng';
+ $('clock').textContent=formatClock();$('weatherType').textContent=e.label;$('dayCount').textContent=`NGÀY ${dayNumber()}`;$('temperature').textContent=e.temperature+'°';
+ $('quickbar').hidden=!state.playing||!!sleeping;
+ document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===state.equipped));
+ $('torchMeter').style.width=(56*state.torchFuel/RULES.torchLife)+'px';
+ $('torchTool').title=state.torchOwned?`Đuốc: ${formatDuration(state.torchFuel)} · T để ${state.torchOn?'dập':'châm gần lửa'}`:'Chế tạo trong túi I: 2 cành + 1 sợi';
+ const status=s?`<b>Che gió ${Math.round(cover*100)}%</b> · G để nghỉ`:player.warmth<20?'<b>Quá lạnh</b> · tìm chỗ sưởi':e.storm>.15?'<b>Gió đang mạnh</b> · tìm nơi trú':'Gió từ tây bắc · tuyết nhẹ';
+ // This HTML is assembled exclusively from game-owned strings and numbers.
+ $('statusLine').innerHTML=status+(state.torchOn?`<br>Đuốc · ${formatDuration(state.torchFuel)}`:fd<8&&state.fireFuel>0?`<br>Lửa trại · ~${formatDuration(state.fireFuel/(1+e.storm*.35))}`:'');
+ const t=lastTarget=findTarget(),show=!!t&&state.playing&&!uiPanel&&!sleeping;
+ $('prompt').classList.toggle('show',show);$('reticle').classList.toggle('target',show);
+ if(t){
+  if(t.type==='placement'){$('promptText').textContent=placement.type==='shelter'?'Đặt bản thiết kế mái trú':'Đặt cọc đánh dấu';$('promptSub').textContent=placement.type==='shelter'?'R / nút Xoay: xoay cửa · 1: cất công cụ':'Cần 1 cành khô · 1: cất công cụ';}
+  else if(t.type==='branch'){$('promptText').textContent=t.branch.resource==='fiber'?'Gom sợi khô':'Nhặt cành khô';$('promptSub').textContent=player.wood+player.fiber>=RULES.capacity?'Túi đã đầy. Dùng bớt vật liệu trước.':t.branch.resource==='fiber'?'Buộc mái trú, làm đuốc.':'Lửa trại, mái trú, đuốc: cùng một nguồn củi.';}
+  else if(t.type==='shelter'){
+   const h=t.shelter,cost=RULES.stages[h.stage];$('promptText').textContent=cost?`${cost.label} · ${h.stage+1}/3`:'Nghỉ dưới mái trú';
+   $('promptSub').textContent=cost?`Cần ${cost.wood} cành${cost.fiber?` + ${cost.fiber} sợi`:''} · Đang có ${player.wood} cành, ${player.fiber} sợi`:'Đi vào dưới mái · G để chọn thời gian ngủ';
+  }else{$('promptText').textContent=state.fireFuel>0?(player.wood?'Thêm 1 cành vào lửa':'Sưởi bên lửa trại'):'Nhóm lửa trại';$('promptSub').textContent=state.fireFuel>0?`Còn ~${formatDuration(state.fireFuel/(1+e.storm*.35))} · T: châm đuốc đang cầm`:`Cần 3 cành khô · Đang có ${player.wood}`;}
+ }
+ const anyRoof=shelters.some(h=>h.stage>=2),complete=shelters.some(h=>h.stage===3);
+ let title='TRƯỚC KHI TRỜI TỐI',text='Gom cành và sợi khô. Mở I xem cách chuẩn bị.';
+ if(state.survived){title='BẠN ĐÃ ĐI QUA ĐÊM ĐẦU TIÊN';text='Thế giới vẫn mở. Tiếp tục khám phá và để lại dấu vết.';}
+ else if(!state.everLit&&player.wood>=3){title='MỘT NGỌN LỬA ĐỂ TRỞ VỀ';text='Đến vòng đá ở khu trại. E để nhóm lửa bằng 3 cành.';}
+ else if(state.everLit&&!anyRoof){title='MỘT MÁI TRÚ TRƯỚC ĐÊM';text='Hoàn thiện khung cũ ở trại, hoặc B để chọn nơi dựng mới.';}
+ else if(anyRoof&&!complete){title='THÊM MỘT LỚP CHE GIÓ';text='Lợp mái chưa đủ kín. Thêm vách để giảm mất nhiệt.';}
+ else if(complete){title='CHUẨN BỊ CHO MỘT GIẤC NGỦ';text='Chia củi cho lửa. Đi dưới mái trú, G để nghỉ tới sáng.';}
+ $('objLabel').textContent=title;$('objText').textContent=text;
+ $('buildInfo').hidden=!placement||!state.playing;$('toast').style.visibility=placement?'hidden':'';
+ if(placement&&preview){$('buildInfo').classList.toggle('invalid',!preview.valid);$('buildReason').textContent=preview.reason;$('buildDetails').textContent=placement.type==='shelter'?`Mái hoàn thiện: che gió ${Math.round(coverage(preview,e)*100)}% · Tổng 6 cành + 3 sợi`:'Cọc không bị xóa khi tuyết phủ dấu chân.';}
+ $('touchUse').textContent=placement?'ĐẶT / E':t?.type==='shelter'?'DỰNG / E':t?.type==='fire'?'LỬA / E':'NHẶT / E';
+ $('touchRotate').hidden=!placement;$('touchTorch').hidden=state.equipped!=='torch'||!!placement;
+ renderCompass();
+}
+function updateMenu(){
+ const resumed=state.started||hasSave;
+ $('introTag').textContent=resumed?'02 / THUNG LŨNG ĐANG TẠM DỪNG':'02 / ĐÊM ĐẦU TIÊN';
+ $('introTitle').innerHTML=resumed?'Thế giới<br><em>đợi bước bạn.</em>':'Trước khi<br><em>tuyết phủ.</em>';
+ $('introDesc').textContent=resumed?'Cành đã nhặt, mái trú đã dựng và cọc đường vẫn còn. Trở lại với ngọn lửa, hoặc chọn một nơi ở khác.':'Chiều đang xuống ở Thung lũng Trắng. Chọn chỗ trú, dành củi cho đêm dài và mang một đốm lửa vào bóng tối. Bình minh không đến từ một nút bấm.';
+ $('startText').textContent=resumed?'TIẾP TỤC HÀNH TRÌNH':'BƯỚC VÀO THẾ GIỚI';
+ $('reset').style.display=resumed?'block':'none';$('saveNote').style.display=resumed?'block':'none';$('saveNote').textContent=saveAvailable?'Tự lưu cục bộ. Có thể xuất bản lưu trong túi I.':'Lưu cục bộ bị chặn. Mở túi I và xuất bản lưu để giữ tiến trình.';
+ $('qualityBtn').textContent=quality==='auto'?'Tự động':quality==='high'?'Cao':'Nhẹ';
+ $('introControls').innerHTML=mobile?'<b>CẦN TRÁI / VUỐT PHẢI</b><span>Di chuyển / Nhìn quanh</span><b>THANH CÔNG CỤ</b><span>Đuốc, dựng mái, cọc, túi, nghỉ</span><b>CÁC NÚT TRÒN</b><span>Tương tác, nhảy và chạy</span>':'<b>WASD / CHUỘT</b><span>Di chuyển / Nhìn quanh</span><b>E / I / B</b><span>Tương tác / Hành trang / Dựng mái</span><b>T / G / R</b><span>Châm đuốc / Nghỉ / Xoay bản thiết kế</span><b>1–4 / ESC</b><span>Chọn công cụ / Tạm dừng</span>';
+}
+function stopInput(){keys.clear();stick.x=stick.y=0;touchSprint=false;dragging=false;lookPointer=null;player.vx=player.vz=0;$('thumb').style.transform='';$('touchRun').style.background='#19343d66';}
+function quietAudio(){if(audio.ctx){audio.windGain.gain.setTargetAtTime(0,audio.ctx.currentTime,.15);audio.fireGain.gain.setTargetAtTime(0,audio.ctx.currentTime,.15);}}
+function openPanel(name){
+ if(!state.playing)return;uiPanel=name;stopInput();quietAudio();suppressUnlockUntil=performance.now()+600;
+ $('modalWrap').hidden=false;for(const n of ['bag','sleep','journal','report'])$(n+'Panel').hidden=n!==name;
+ if(document.pointerLockElement===canvas)document.exitPointerLock();$('touchUI').classList.remove('on');$('prompt').classList.remove('show');$('reticle').style.display='none';
+ if(name==='bag')refreshBag();if(name==='journal')refreshJournal();
+ requestAnimationFrame(()=>$(name+'Panel').querySelector('button')?.focus());save();
+}
+function closePanel(relock=true){
+ uiPanel=null;$('modalWrap').hidden=true;
+ if(state.playing&&!sleeping){$('reticle').style.display='block';$('touchUI').classList.toggle('on',mobile);canvas.focus();if(relock)lockMouse();}
+ lastTarget=findTarget();updateUI();
+}
+function refreshBag(){
+ $('bagWood').textContent=player.wood;$('bagFiber').textContent=player.fiber;$('bagCapacity').textContent=`Đang mang ${player.wood+player.fiber} / ${RULES.capacity} đơn vị vật liệu`;
+ const hasTorch=state.torchOwned&&state.torchFuel>1;$('craftTorch').disabled=hasTorch||player.wood<2||player.fiber<1;$('craftTorch').textContent=hasTorch?'Đã có':state.torchOwned?'Làm lại':'Chế tạo';
+ $('torchRecipe').textContent=hasTorch?`Còn ${formatDuration(state.torchFuel)}. Cầm đuốc, T gần lửa để châm.`:'2 cành + 1 sợi. Cầm đuốc, T gần lửa để châm.';
+ $('bagSleep').disabled=!shelterAt();$('fileStatus').textContent='';
+}
+function refreshJournal(){
+ $('journalList').replaceChildren();
+ for(const event of journal.slice().reverse()){
+  const row=document.createElement('div');row.className='journal-entry';const time=document.createElement('time');time.textContent=`Ngày ${dayNumber(event.minute)}\n${formatClock(event.minute)}`;time.style.whiteSpace='pre-line';const text=document.createElement('div');text.textContent=event.text;row.append(time,text);$('journalList').append(row);
+ }
+}
+function openSleep(){
+ if(!state.playing||sleeping)return;const shelter=shelterAt();
+ if(!shelter){toast('Cần đi vào dưới mái trú đã lợp trước khi nghỉ. Khung gỗ chưa đủ.',5);return;}
+ if(player.warmth<=20){toast('Bạn đang quá lạnh để ngủ. Hãy sưởi ấm trước.',5);return;}
+ const env=weatherAt(state.minute),cover=coverage(shelter,env),fd=Math.hypot(player.x-camp.x,player.z-camp.z);
+ $('sleepStatus').textContent=`Ngày ${dayNumber()}, ${formatClock()} · Che gió ${Math.round(cover*100)}% · Độ ấm ${Math.round(player.warmth)}% · Nghỉ ngơi ${Math.round(player.rest)}%`;
+ $('sleepWarning').textContent=state.fireFuel>0&&fd<8?`Lửa đủ gần để sưởi, còn khoảng ${formatDuration(state.fireFuel/(1+env.storm*.35))}. Gió mạnh có thể làm lửa tắt sớm hơn.`:'Không có nguồn lửa đang cháy trong phạm vi sưởi. Vách che và độ ấm hiện tại sẽ quyết định giấc ngủ dài được bao lâu.';
+ const h=state.minute%1440,dawn=h<360?360-h:1800-h;
+ $('sleepOptions').replaceChildren();
+ for(const [label,mins] of [['2 giờ',120],['4 giờ',240],['Tới 06:00',dawn]]){
+  const forecast=forecastSleep(mins),button=document.createElement('button');button.className='sleep-option';const title=document.createElement('strong');title.textContent=label;const info=document.createElement('span');info.textContent=`${Math.round(mins/60*10)/10} giờ trong game · độ ấm ~${Math.round(forecast.warmth)}%`;const warning=document.createElement('span');warning.textContent=forecast.interrupted?'Dự kiến phải thức sớm vì lạnh':forecast.fuel<=0?'Lửa có thể hết trước khi thức':'Lửa còn khi thức dậy';if(forecast.interrupted)warning.className='warning';button.append(title,info,warning);button.addEventListener('click',()=>beginSleep(mins));$('sleepOptions').append(button);
+ }
+ openPanel('sleep');
+}
+function pause(){
+ if(!state.playing)return;if(sleeping)finishSleep('cancel');uiPanel=null;$('modalWrap').hidden=true;$('sleepOverlay').hidden=true;
+ state.playing=false;stopInput();$('intro').classList.remove('hidden');$('reticle').style.display='none';$('touchUI').classList.remove('on');$('prompt').classList.remove('show');
+ suppressUnlockUntil=performance.now()+500;if(document.pointerLockElement===canvas)document.exitPointerLock();quietAudio();save();updateMenu();updateUI();
+}
+let everLocked=false;
+function lockMouse(){
+ if(mobile||uiPanel||sleeping||!state.playing)return;
+ try{const p=canvas.requestPointerLock?.();if(p&&typeof p.catch==='function')p.catch(()=>{$('fallbackNote').style.display='block';});if(!canvas.requestPointerLock)$('fallbackNote').style.display='block';}
+ catch(e){$('fallbackNote').style.display='block';}
+}
+function start(){
+ startAudio();state.started=true;state.playing=true;uiPanel=null;stopInput();$('modalWrap').hidden=true;$('intro').classList.add('hidden');$('vitals').classList.add('on');$('objective').classList.add('on');$('reticle').style.display='block';$('touchUI').classList.toggle('on',mobile);$('helpStrip').classList.toggle('visible',state.time<32);canvas.focus();lockMouse();lastTarget=findTarget();updateUI();
+ if(state.time<1)toast('Cành khô trên đất, sợi khô trong bụi cỏ vàng. Nhấn E để gom; I để xem kế hoạch.',7);save();
+}
+$('startBtn').addEventListener('click',start);$('helpBtn').addEventListener('click',()=>state.playing?pause():start());$('soundBtn').addEventListener('click',mute);
+let resetArmed=false;$('reset').addEventListener('click',()=>{if(!resetArmed){resetArmed=true;$('reset').textContent='Bấm lần nữa để bắt đầu lại v0.2';setTimeout(()=>{resetArmed=false;$('reset').textContent='Bắt đầu lại từ đầu'},4000);return;}resetArmed=false;resetGame();});
+$('qualityBtn').addEventListener('click',()=>{quality=quality==='auto'?'high':quality==='high'?'low':'auto';updateMenu();resize();save();});
+for(const b of document.querySelectorAll('[data-close]'))b.addEventListener('click',()=>closePanel());
+for(const b of document.querySelectorAll('[data-tool]'))b.addEventListener('click',()=>selectTool(b.dataset.tool));
+$('bagButton').addEventListener('click',()=>openPanel('bag'));$('sleepButton').addEventListener('click',openSleep);$('journalButton').addEventListener('click',()=>openPanel('journal'));
+$('craftTorch').addEventListener('click',craftTorch);$('planShelter').addEventListener('click',()=>{closePanel(false);selectTool('shelter');lockMouse();});$('planMarker').addEventListener('click',()=>{closePanel(false);selectTool('marker');lockMouse();});$('bagSleep').addEventListener('click',openSleep);
+$('cancelSleep').addEventListener('click',()=>finishSleep('cancel'));
+function rotatePlacement(){if(placement){placement.angle+=PI/8;updatePreview();updateUI();}}
+$('touchRotate').addEventListener('click',rotatePlacement);$('touchTorch').addEventListener('click',toggleTorch);
+$('exportSave').addEventListener('click',()=>{
+ const data=JSON.stringify(saveData(),null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`EONTRACE_v02_ngay${dayNumber()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('fileStatus').textContent='Đã xuất bản lưu v0.2. Giữ file JSON để có thể tiếp tục trên trình duyệt khác.';
+});
+$('importSave').addEventListener('click',()=>{$('fileImport').value='';$('fileImport').click();});
+$('fileImport').addEventListener('change',async()=>{
+ const file=$('fileImport').files?.[0];if(!file)return;
+ try{
+  if(file.size>400000)throw Error('Bản lưu quá lớn; giới hạn 400 KB.');const text=await file.text(),d=JSON.parse(text);validatedSave(d);
+  if(!confirm('Nạp bản lưu này sẽ thay thế tiến trình v0.2 hiện tại. Tiếp tục?'))return;
+  applySave(d);state.started=true;state.playing=true;resize();save();refreshBag();updateUI();$('fileStatus').textContent='Đã nạp bản lưu. Đóng hành trang để tiếp tục.';
+ }catch(e){$('fileStatus').textContent='Không nạp được: '+e.message;}
+});
+window.addEventListener('keydown',e=>{
+ if(e.code==='Escape'){
+  if(sleeping){finishSleep('cancel');return;}if(uiPanel){closePanel();return;}if(placement){selectTool('hands');return;}if(state.playing)pause();return;
+ }
+ if(uiPanel){
+  if(e.code==='Tab'){
+   const elements=[...$(uiPanel+'Panel').querySelectorAll('button:not(:disabled),input:not([type="file"])')].filter(el=>!el.hidden),first=elements[0],last=elements[elements.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+  }
+  if(e.code==='KeyI'&&uiPanel==='bag'){e.preventDefault();closePanel();}return;
+ }
+ if(!state.playing||sleeping)return;
+ if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Tab'].includes(e.code))e.preventDefault();
+ keys.add(e.code);if(e.repeat)return;
+ if(e.code==='Space')jump();if(e.code==='KeyE')interact();if(e.code==='KeyM')mute();if(e.code==='KeyH')$('ui').classList.toggle('hidden-ui');
+ if(e.code==='KeyI'||e.code==='Tab')openPanel('bag');if(e.code==='KeyJ')openPanel('journal');if(e.code==='KeyG')openSleep();if(e.code==='KeyT')toggleTorch();
+ if(e.code==='KeyB'||e.code==='Digit3')selectTool('shelter');if(e.code==='Digit1')selectTool('hands');if(e.code==='Digit2')selectTool('torch');if(e.code==='Digit4')selectTool('marker');if(e.code==='KeyR')rotatePlacement();
+ if(e.code==='KeyF'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.().catch(()=>{});}
+});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('blur',()=>{keys.clear();if(state.playing&&!uiPanel)pause();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.playing&&!uiPanel)pause();});
+document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;if(locked){everLocked=true;$('fallbackNote').style.display='none';}else if(everLocked&&state.playing&&!uiPanel&&!sleeping&&performance.now()>suppressUnlockUntil){everLocked=false;pause();}});
+document.addEventListener('pointerlockerror',()=>{$('fallbackNote').style.display='block';});
+function look(dx,dy,s=CONFIG.mouseSensitivity){player.yaw+=dx*s;player.pitch=clamp(player.pitch-dy*s,-1.42,1.40);}
+document.addEventListener('mousemove',e=>{if(!state.playing||mobile||uiPanel||sleeping)return;if(document.pointerLockElement===canvas)look(e.movementX,e.movementY);else if(dragging){look(e.clientX-lastMouseX,e.clientY-lastMouseY);lastMouseX=e.clientX;lastMouseY=e.clientY;}});
+canvas.addEventListener('mousedown',e=>{if(!state.playing||uiPanel||sleeping||e.button!==0)return;dragging=true;lastMouseX=e.clientX;lastMouseY=e.clientY;});
+window.addEventListener('mouseup',()=>dragging=false);canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointerdown',e=>{if(!mobile||!state.playing||uiPanel||sleeping||lookPointer!==null)return;lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!state.playing||uiPanel||sleeping||e.pointerId!==lookPointer)return;look(e.clientX-lastLookX,e.clientY-lastLookY,.004);lastLookX=e.clientX;lastLookY=e.clientY;});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(e.pointerId===lookPointer)lookPointer=null;});
+let stickPointer=null;
+function updateStick(e){const r=$('joystick').getBoundingClientRect(),max=r.width*.32;let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y);if(d>max){x*=max/d;y*=max/d;}stick.x=x/max;stick.y=y/max;$('thumb').style.transform=`translate(${x}px,${y}px)`;}
+$('joystick').addEventListener('pointerdown',e=>{if(!state.playing||uiPanel||sleeping)return;e.preventDefault();stickPointer=e.pointerId;$('joystick').setPointerCapture(e.pointerId);updateStick(e);});
+$('joystick').addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)updateStick(e);});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('joystick').addEventListener(ev,e=>{if(e.pointerId===stickPointer){stickPointer=null;stick.x=stick.y=0;$('thumb').style.transform='';}});
+$('touchUse').addEventListener('pointerdown',e=>{e.preventDefault();interact();});$('touchJump').addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+$('touchRun').addEventListener('pointerdown',e=>{e.preventDefault();touchSprint=!touchSprint;$('touchRun').style.background=touchSprint?'#947b55aa':'#19343d66';});$('touchPause').addEventListener('click',pause);
+window.addEventListener('beforeunload',()=>{if(state.started)save();});
+
+// ---------------------------------------------------------------------------
+// 6. Rendering: day/night colors, procedural weather, local fire and held torch.
+//    Static scenery stays batched. No images, fonts, or network requests.
+// ---------------------------------------------------------------------------
+let VP=null,eye=null,renderScale=1,shadowDirty=true;
+function resize(){const cap=quality==='low'?.85:quality==='high'?1.75:mobile?1.1:1.4;renderScale=Math.min(window.devicePixelRatio||1,cap);canvas.width=Math.max(1,Math.round(innerWidth*renderScale));canvas.height=Math.max(1,Math.round(innerHeight*renderScale));}
+window.addEventListener('resize',resize);
+function updateFlames(){const b=new Builder();if(state.fireFuel>0){
+ const env=weatherAt(state.minute);
+ for(let i=0;i<6;i++){const a=i*TAU/6+state.time*.3,h=.45+.26*Math.sin(state.time*(4+i*.3)+i)+.35*(i===0),r=.17+(i===0?.12:0),x=camp.x+Math.cos(a)*.22,z=camp.z+Math.sin(a)*.22,y=campY+.19;
+ b.cone(x,y,z,r,h,[1,.44+.04*i,.065],5,0,state.time*.2);b.cone(x+env.storm*.06,y+.02,z,r*.53,h*.58,[1,.85,.38],5);}
+ }updateMesh(flameMesh,b);}
+function updateHeld(forward,right,up){
+ const b=new Builder(),f=new Builder();
+ if(state.playing&&state.equipped==='torch'&&state.torchOwned&&!placement){
+  const sway=reduceMotion?0:Math.sin(bob*TAU)*.009;
+  const at=(r,u,d)=>vadd(eye,vadd(vmul(right,r),vadd(vmul(up,u+sway),vmul(forward,d))));
+  const base=at(.34,-.72,.66),tip=at(.43,-.06,.69);torchTip=tip;
+  b.segment(base,tip,.027,[.31,.21,.13],7);
+  const headBase=at(.415,-.19,.683);b.segment(headBase,tip,.052,[.31,.27,.18],7);
+  const hand=at(.36,-.55,.665);b.ellipsoid(...hand,.065,.093,.072,[.37,.32,.24],8,4);b.segment(at(.34,-.76,.67),at(.36,-.59,.67),.063,[.28,.31,.30],7);
+  if(state.torchOn){const h=.18+Math.sin(state.time*14)*.045;
+   f.cone(tip[0],tip[1]-.02,tip[2],.066,h,[1,.48,.11],6,0,state.time);
+   f.cone(tip[0],tip[1]-.015,tip[2],.038,h*.67,[1,.87,.44],5);
+  }
+ }
+ updateMesh(heldMesh,b);updateMesh(torchFlameMesh,f);
+}
+const particleData=new Float32Array(1400*8);
+function renderParticles(env){
+ let count=0;const append=(x,y,z,r,g,b,size,alpha)=>{if(count>=1400)return;const i=count++*8;particleData[i]=x;particleData[i+1]=y;particleData[i+2]=z;particleData[i+3]=r;particleData[i+4]=g;particleData[i+5]=b;particleData[i+6]=size;particleData[i+7]=alpha;};
+ const t=state.time,n=Math.floor((quality==='low'?120:mobile?200:360)*(1+env.storm)),snowLight=.38+.62*env.day;
+ for(let i=0;i<n;i++){
+  const s=snowSeeds[i],span=env.storm>.5?38:47;let x=s[0]*span+t*(.35+s[3]*.4+env.storm*3.2),z=s[2]*span+t*(.2+env.storm*2.2);x+=Math.floor((player.x-x+span/2)/span)*span;z+=Math.floor((player.z-z+span/2)/span)*span;
+  const y=player.y+((s[1]*21-t*(.55+s[3]*.5+env.storm*.9))%21+21)%21-3;
+  const cover=shelterAt(x,z);if(cover&&y<groundHeight(cover.x,cover.z)+2.3)continue;
+  append(x+Math.sin(t*.4+s[2]*6)*.32,y,z,.88*snowLight,.95*snowLight,snowLight,.028+s[3]*.025,.42+s[3]*.25);
+ }
+ if(state.fireFuel>0){
+  append(camp.x,campY+.55,camp.z,1,.43,.08,1.4,.14);
+  for(let i=0;i<25;i++){const s=snowSeeds[i],life=(t*.35+s[0])%1,a=s[2]*TAU;append(camp.x+Math.cos(a)*life*.55+env.storm*life*.8,campY+.45+life*2.2,camp.z+Math.sin(a)*life*.55,1,.58+.3*s[1],.13,.015+s[3]*.017,(1-life)*.9);}
+  for(let i=0;i<10;i++){const life=(t*.11+i*.1)%1;append(camp.x+life*(.7+env.storm*2)+Math.sin(life*6+i)*.14,campY+.85+life*4.7,camp.z+life*.2,.39,.45,.49,.45+life*.8,(1-life)*.105);}
+ }
+ if(state.torchOn&&state.equipped==='torch'&&state.playing)append(torchTip[0],torchTip[1]+.08,torchTip[2],1,.5,.13,.21,.12);
+ for(const b of branches){if(b.taken||Math.hypot(b.x-player.x,b.z-player.z)>8)continue;append(b.x,b.y+.20+Math.sin(t*2+b.id)*.04,b.z,b.resource==='fiber'?.81:1,.80,.40,.055,.5);}
+ gl.useProgram(particleProgram);gl.uniformMatrix4fv(pu.VP,false,VP);gl.uniform3fv(pu.Eye,eye);gl.uniform1f(pu.Height,canvas.height);gl.bindVertexArray(particleVAO);gl.bindBuffer(gl.ARRAY_BUFFER,particleBuffer);gl.bufferData(gl.ARRAY_BUFFER,particleData.subarray(0,count*8),gl.DYNAMIC_DRAW);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.POINTS,0,count);gl.depthMask(true);gl.disable(gl.BLEND);
+}
+function refreshShadows(){
+ if(!shadowOK||!shadowDirty)return;shadowDirty=false;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFBO);gl.viewport(0,0,1024,1024);gl.enable(gl.DEPTH_TEST);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,4);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(shadowProgram);gl.uniformMatrix4fv(uniform(shadowProgram,'uVP'),false,lightVP);draw(terrainMesh);draw(worldMesh);draw(shelterMesh);draw(markerMesh);gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+}
+function render(){
+ refreshShadows();
+ const moving=Math.hypot(player.vx,player.vz)>.25&&player.grounded&&state.playing&&!uiPanel;
+ const headBob=reduceMotion?0:moving?Math.sin(bob*TAU)*.018:0;
+ eye=[player.x,player.y+CONFIG.eyeHeight+headBob,player.z];
+ const cy=Math.cos(player.yaw),sy=Math.sin(player.yaw),cp=Math.cos(player.pitch),sp=Math.sin(player.pitch);
+ const forward=[sy*cp,sp,-cy*cp],right=[cy,0,sy],up=[-sy*sp,cp,cy*sp];
+ const fov=68*PI/180,aspect=canvas.width/canvas.height,env=weatherAt(state.minute);
+ const fog=[mix(.075,.73,env.day),mix(.12,.83,env.day),mix(.19,.87,env.day)];
+ fog[0]+=env.sunset*.095;fog[1]+=env.sunset*.02;
+ for(let i=0;i<3;i++)fog[i]=mix(fog[i],[.19+env.day*.42,.25+env.day*.43,.32+env.day*.41][i],env.storm*.7);
+ VP=matmul(perspective(fov,aspect,.06,550),lookAt(eye,vadd(eye,forward)));updateHeld(forward,right,up);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.bindVertexArray(null);gl.useProgram(skyProgram);gl.uniform3fv(su.Forward,forward);gl.uniform3fv(su.Right,right);gl.uniform3fv(su.Up,up);gl.uniform1f(su.Aspect,aspect);gl.uniform1f(su.TanFov,Math.tan(fov/2));gl.uniform1f(su.Time,state.time);gl.uniform1f(su.Day,env.day);gl.uniform1f(su.Storm,env.storm);gl.uniform1f(su.Sunset,env.sunset);gl.uniform3fv(su.FogColor,fog);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.enable(gl.DEPTH_TEST);gl.useProgram(meshProgram);gl.uniformMatrix4fv(mu.VP,false,VP);gl.uniformMatrix4fv(mu.LightVP,false,lightVP);gl.uniform3fv(mu.Eye,eye);gl.uniform4f(mu.Fire,camp.x,campY+.6,camp.z,state.fireFuel>0?4.1+Math.sin(state.time*9)*.35:0);gl.uniform4f(mu.Torch,...torchTip,state.torchOn&&state.equipped==='torch'&&state.playing?2.2:0);gl.uniform1f(mu.Day,env.day);gl.uniform1f(mu.Storm,env.storm);gl.uniform3fv(mu.FogColor,fog);gl.uniform1f(mu.Time,state.time);gl.uniform1f(mu.Highlight,0);gl.uniform1f(mu.Shadows,shadowOK&&quality!=='low'&&env.day>.1?1:0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(mu.Shadow,0);
+ gl.uniform1i(mu.Kind,0);draw(mountainMesh);draw(terrainMesh);draw(worldMesh);draw(shelterMesh);draw(markerMesh);
+ gl.uniform1i(mu.Kind,1);draw(iceMesh);gl.uniform1i(mu.Kind,0);
+ for(const b of branches){if(b.taken)continue;gl.uniform1f(mu.Highlight,(lastTarget?.type==='branch'&&lastTarget.branch===b) ? .65 : 0);draw(b.mesh);}gl.uniform1f(mu.Highlight,0);
+ gl.uniform1i(mu.Kind,3);draw(footMesh);gl.uniform1i(mu.Kind,2);updateFlames();draw(flameMesh);
+ if(placement&&state.playing)draw(previewMesh);
+ renderParticles(env);
+ // Viewmodel is drawn in a separate depth range so the held torch cannot clip
+ // into terrain. It still uses the same world-space lighting uniforms.
+ gl.useProgram(meshProgram);gl.depthRange(0,.08);gl.uniform1i(mu.Kind,0);draw(heldMesh);gl.uniform1i(mu.Kind,2);draw(torchFlameMesh);gl.depthRange(0,1);
+ if(state.playing&&!uiPanel&&!sleeping){const cp=project([camp.x,campY+1.4,camp.z],VP),d=Math.hypot(player.x-camp.x,player.z-camp.z);const visible=cp[2]>0&&Math.abs(cp[0])<.94&&Math.abs(cp[1])<.72&&d>5.4;
+  $('campMarker').style.display=visible?'block':'none';if(visible){$('campMarker').style.left=(cp[0]*.5+.5)*innerWidth+'px';$('campMarker').style.top=(-cp[1]*.5+.5)*innerHeight+'px';$('campDist').textContent=`TRẠI · ${Math.round(d)} m`;$('campMarker').querySelector('b').textContent=state.fireFuel>0?'♨':'◇';}
+ }else $('campMarker').style.display='none';
+}
+let last=performance.now(),accumulator=0;
+function frame(now){
+ const realDt=Math.min((now-last)/1000,.25);last=now;elapsedReal+=realDt;frames++;fpsT+=realDt;if(fpsT>1){fps=Math.round(frames/fpsT);frames=0;fpsT=0;}
+ if(state.playing&&!uiPanel){accumulator+=realDt;let steps=0;while(accumulator>=1/60&&steps<10&&!uiPanel){tick(1/60);accumulator-=1/60;steps++;}if(steps===10)accumulator=0;}else accumulator=0;
+ render();if(location.search.includes('debug')){$('debug').style.display='block';$('debug').textContent=`${fps} FPS · ${Math.round(renderScale*100)}% · ${treeCount+5} cây`;}
+ requestAnimationFrame(frame);
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();$('loading').style.display='flex';$('loading').classList.remove('hidden');$('loadingText').textContent='Thiết bị đã tạm mất ngữ cảnh đồ họa. Tải lại trang để tiếp tục từ bản lưu.';});
+window.EONTRACE={version:'0.2.0',config:CONFIG,rules:RULES,snapshot:()=>({player:{...player},state:{...state},shelters:shelters.map(s=>({...s})),markers:markers.map(m=>({...m})),journal:journal.map(j=>({...j})),footprints:footprints.filter(f=>state.traceAge-f.time<CONFIG.footprintLifetime).length,resourcesRemaining:{wood:branches.filter(b=>!b.taken&&b.resource==='wood').length,fiber:branches.filter(b=>!b.taken&&b.resource==='fiber').length},onIce:onIce(player.x,player.z),shelter:shelterAt(),cover:coverage(shelterAt(),weatherAt(state.minute)),weather:weatherAt(state.minute),preview,modal:uiPanel,sleeping:sleeping?{...sleeping}:null,saveAvailable,webgl:gl.getParameter(gl.VERSION),fps}),save,exportData:saveData};
+// Mutating hooks are absent in ordinary play; they are enabled only with ?test=1.
+if(new URLSearchParams(location.search).get('test')==='1')window.EONTRACE.test={
+ teleport(x,z,yaw=player.yaw,pitch=player.pitch){[player.x,player.z]=resolveCollision(x,z);player.y=walkHeight(player.x,player.z);player.vx=player.vz=player.vy=0;player.grounded=true;player.yaw=yaw;player.pitch=pitch;lastTarget=findTarget();updatePreview();updateUI();render();},
+ tick(dt){for(let t=0;t<dt;t+=1/60)tick(Math.min(1/60,dt-t));render();},
+ advance(seconds){for(let t=0;t<seconds;t+=4)simulateWorld(Math.min(4,seconds-t));updateUI();renderFootprints();render();},
+ grant(w,f){player.wood=clamp(Math.floor(w),0,RULES.capacity);player.fiber=clamp(Math.floor(f),0,RULES.capacity-player.wood);updateUI();},
+ setClock(m){state.minute=m;updateUI();render();},setWarmth(w){player.warmth=clamp(w,5,100);},setFuel(t){state.fireFuel=Math.max(0,t);},
+ interact,jump,start,pause,reset:resetGame,keys,branches,colliders,groundHeight,walkHeight,findTarget,selectTool,rotatePlacement,placeObject,craftTorch,toggleTorch,openSleep,beginSleep,finishSleep,forecastSleep,openPanel,closePanel,
+ render,renderFootprints,setQuality(q){quality=q;resize();},saveData,applySave,validatedSave
+};
+load();if(!journal.length)logEvent('Tỉnh dậy lúc 15:30. Một khung trại cũ nằm phía bắc.');rebuildStructures();renderFootprints();resize();updateMenu();updateUI();$('soundBtn').style.opacity=soundOn?'1':'.45';
+render();$('loading').classList.add('hidden');setTimeout(()=>$('loading').style.display='none',500);requestAnimationFrame(frame);
+}catch(error){console.error(error);$('loading').classList.remove('hidden');$('loadingText').textContent='Không khởi tạo được đồ họa: '+error.message;document.querySelector('.loader-line').style.display='none';}
+})();
+
+</script>
+</body></html>

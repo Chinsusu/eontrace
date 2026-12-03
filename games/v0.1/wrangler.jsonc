@@ -1,0 +1,9 @@
+{
+  // Optional deployment only. Opening index.html does not require Wrangler.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eontrace-ice-age-demo",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

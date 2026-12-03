@@ -1,0 +1,16 @@
+{
+  "name": "eontrace",
+  "version": "0.2.0",
+  "private": true,
+  "description": "EONTRACE - game sinh tồn 3D góc nhìn thứ nhất trên web. Bản đang deploy: v0.2 Dem dau tien.",
+  "scripts": {
+    "build": "python3 games/v0.2/src/build.py && mkdir -p public && cp games/v0.2/index.html public/index.html",
+    "build:v01": "python3 games/v0.1/build.py",
+    "check": "node --check games/v0.2/qa/game.js",
+    "dev": "npm run build && npx wrangler dev",
+    "deploy": "npm run build && npm run check && npx wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

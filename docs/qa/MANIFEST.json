@@ -1,0 +1,208 @@
+{
+  "project": "EONTRACE",
+  "package": "Documents and HTML demos v0.1 + v0.2",
+  "packaged_on": "2026-12-03",
+  "entry_point": "BAT_DAU.html",
+  "summary_pdf_pages": 8,
+  "archived_gdd_pdf_pages": 38,
+  "gameplay_modified": false,
+  "cloudflare_deployed_in_this_handoff": false,
+  "source_provenance": [
+    {
+      "file": "EONTRACE_Bang_Ha_Source.zip",
+      "sha256": "9fbeba1027309bed45d1e1728909dfaefe16af32c268af153786f58baa6fa70f",
+      "unpacked_into": "03_Ma_nguon/v0.1"
+    },
+    {
+      "file": "EONTRACE_Dem_Dau_Tien_v0.2_Source.zip",
+      "sha256": "a622e3f38fa10da66d7e87894d84b36e41813c4ef791b8898dffddeafc02fcce",
+      "unpacked_into": "03_Ma_nguon/v0.2"
+    }
+  ],
+  "exclusions": [
+    "MANIFEST.json",
+    "SHA256SUMS.txt"
+  ],
+  "files": [
+    {
+      "path": "01_Tai_lieu/EONTRACE_Tong_hop_va_ban_giao.docx",
+      "bytes": 146669,
+      "sha256": "30fc0c4ea91d01a3b334a2b3a01443e4b8550ef58513febd39776e5b03b689b1"
+    },
+    {
+      "path": "01_Tai_lieu/EONTRACE_Tong_hop_va_ban_giao.md",
+      "bytes": 17254,
+      "sha256": "20385354e6cf25a2da83b6bb3cb3a6009b4cc51db45ff411e53e30f9a2bf1e6d"
+    },
+    {
+      "path": "01_Tai_lieu/EONTRACE_Tong_hop_va_ban_giao.pdf",
+      "bytes": 288038,
+      "sha256": "8f0c469718c0ea8171a4c334fa4957db24cf5f64a67b2b4efb5a978cebd9dcf4"
+    },
+    {
+      "path": "01_Tai_lieu/GDD_goc_v0.1/Dau_Vet_Game_Design_Document_v0.1.docx",
+      "bytes": 81801,
+      "sha256": "2b52b19d49126af254f216d273b83a1f74985f52e8d51a22afbec8bea02101cb"
+    },
+    {
+      "path": "01_Tai_lieu/GDD_goc_v0.1/Dau_Vet_Game_Design_Document_v0.1.md",
+      "bytes": 104246,
+      "sha256": "5a04d0dbf74616ec5b915e99bc1b67393c7af867c47bd651127078103e2a2264"
+    },
+    {
+      "path": "01_Tai_lieu/GDD_goc_v0.1/Dau_Vet_Game_Design_Document_v0.1.pdf",
+      "bytes": 653976,
+      "sha256": "4c9db89db41a9db175031cb5333076f23d8ccd08a356bb47c6bc79b9577fa019"
+    },
+    {
+      "path": "02_HTML_choi_ngay/EONTRACE_Bang_Ha_v0.1.html",
+      "bytes": 65788,
+      "sha256": "2d9cebba947d5905db50835c4a52cc954f27ae169cd2a4f26588073fd8add49d"
+    },
+    {
+      "path": "02_HTML_choi_ngay/EONTRACE_Dem_Dau_Tien_v0.2.html",
+      "bytes": 119722,
+      "sha256": "d49f6ab396c83fcfdb1fe59636d7bff953264c1b99879d8483b127b3d3e8b0fe"
+    },
+    {
+      "path": "03_Ma_nguon/v0.1/README.md",
+      "bytes": 9844,
+      "sha256": "7fda9712b5724b94a78210ca3cc6ecf5d565a1111ee7e5dc47a5cbb6795d7d16"
+    },
+    {
+      "path": "03_Ma_nguon/v0.1/TEST_REPORT.json",
+      "bytes": 2855,
+      "sha256": "a115786fe922e95416c07c83d0edb1cc2a4e6f7016ff5e0edde89c895359b254"
+    },
+    {
+      "path": "03_Ma_nguon/v0.1/build.py",
+      "bytes": 1234,
+      "sha256": "0101a72c6485bce914ca93f2c079f2a10023f48dca0cd31fbc192f4a5532a16a"
+    },
+    {
+      "path": "03_Ma_nguon/v0.1/index.html",
+      "bytes": 65788,
+      "sha256": "2d9cebba947d5905db50835c4a52cc954f27ae169cd2a4f26588073fd8add49d"
+    },
+    {
+      "path": "03_Ma_nguon/v0.1/public/index.html",
+      "bytes": 65788,
+      "sha256": "2d9cebba947d5905db50835c4a52cc954f27ae169cd2a4f26588073fd8add49d"
+    },
+    {
+      "path": "03_Ma_nguon/v0.1/src/body.html",
+      "bytes": 4820,
+      "sha256": "f1c79b93b0d537ebd5033e42405b8fe41bd18b4a167665aec33c6613fffb7a25"
+    },
+    {
+      "path": "03_Ma_nguon/v0.1/src/game.js",
+      "bytes": 48112,
+      "sha256": "1e31a52734a8ddad5ec46a3027f78a9732939e8e957843a50fd59f1c37a64ef5"
+    },
+    {
+      "path": "03_Ma_nguon/v0.1/src/style.css",
+      "bytes": 12341,
+      "sha256": "33082535567ad923a5c0a705739ead89ff2af7abdf7332b362d98c254c299c75"
+    },
+    {
+      "path": "03_Ma_nguon/v0.1/wrangler.jsonc",
+      "bytes": 257,
+      "sha256": "cafdba53e044097d3bfd635508db93c2fbd52b8e460e02783518d1f223880f27"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/CHANGELOG.md",
+      "bytes": 1028,
+      "sha256": "19aa6fe82acf2036c5c855042a2c16670579a63436a1c6f8755619c54c53f07b"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/QA_REPORT.md",
+      "bytes": 2624,
+      "sha256": "7a9fe768db78007305e413ed45b35305fe83aeb25632d60af61f272fa2177b6c"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/README.md",
+      "bytes": 7852,
+      "sha256": "af792d3048c0b5d24a087eedb87fe3fcf5dd516c8147a6c91bf52305fc3145f5"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/index.html",
+      "bytes": 119722,
+      "sha256": "d49f6ab396c83fcfdb1fe59636d7bff953264c1b99879d8483b127b3d3e8b0fe"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/qa/functional_results.json",
+      "bytes": 4165,
+      "sha256": "469a7d0afa091f956f1579d80c284e11952cd39269d1c9510fc336bc1e29464e"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/src/base_v01.html",
+      "bytes": 65788,
+      "sha256": "2d9cebba947d5905db50835c4a52cc954f27ae169cd2a4f26588073fd8add49d"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/src/build.py",
+      "bytes": 8897,
+      "sha256": "c82c12b4812db690342be54550a75b6511f7302700b6977ce25695e7fb47a28b"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/src/controls.js",
+      "bytes": 21357,
+      "sha256": "bae11fba4bce57c49f5dee18d4c190ed2523d9003a17f48c1dea6d593e35d686"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/src/core.js",
+      "bytes": 30055,
+      "sha256": "d16a6dcbcb13886fc012c98756cb1f8dd48cf5d9b51b3fe7cf9c245261c7de79"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/src/render.js",
+      "bytes": 11715,
+      "sha256": "8d897b9e570b2d44c0eae0d96c430c61aa6881d6131ff71763b1691432a5e42f"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/src/ui.css",
+      "bytes": 10845,
+      "sha256": "6420f1234482dbc81a0d8a5485aacfb4cdd4ae1feac7f879e18a26339be6abe9"
+    },
+    {
+      "path": "03_Ma_nguon/v0.2/src/ui.html",
+      "bytes": 5026,
+      "sha256": "d4e15076a4c4839ec66dd8472b7a48477818576455f98c4708ec92e3f2dcb5c0"
+    },
+    {
+      "path": "04_Anh_minh_hoa/EONTRACE_Preview.png",
+      "bytes": 969414,
+      "sha256": "d3de113d7fecda317f18d8d1fb34ac7653fa71b577dd28f7d3c124aaf0ef76d1"
+    },
+    {
+      "path": "04_Anh_minh_hoa/EONTRACE_v0.2_Preview.png",
+      "bytes": 523578,
+      "sha256": "ffd8c613ff0e02e3e6bcc25e5b0ed8f839e8a33c52686e93f658b59382136220"
+    },
+    {
+      "path": "05_Kiem_tra/BAO_CAO_DONG_GOI.md",
+      "bytes": 3589,
+      "sha256": "450492a8bd13524017138107169a8ca2ec8c011431e50de38a81f342894196ca"
+    },
+    {
+      "path": "05_Kiem_tra/PACKAGING_CHECKS.json",
+      "bytes": 3700,
+      "sha256": "a692fbe0a8ca236adc0a19e18fb190abf4f52ca782699dbbaa077cc83e8bd425"
+    },
+    {
+      "path": "05_Kiem_tra/verify_package.py",
+      "bytes": 1241,
+      "sha256": "f4d0974d49ede05fa2abbc3156917e90d9bab102f06d4003e7af014a392d5b10"
+    },
+    {
+      "path": "BAT_DAU.html",
+      "bytes": 8782,
+      "sha256": "5b938eb638bf1057eef56f1501a9d569cd15a6793d88add98d7cdb87c87c94bd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4173,
+      "sha256": "add801acb1b61fffd0707a4f4668964ec40c3aea0105389331d98736e1fc41da"
+    }
+  ]
+}

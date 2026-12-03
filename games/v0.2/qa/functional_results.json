@@ -1,0 +1,228 @@
+[
+  {
+    "test": "WebGL2 startup",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "WASD moves player",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Jump and land on terrain",
+    "pass": true,
+    "detail": {
+      "air": 0.6124999999999998,
+      "landed": true
+    }
+  },
+  {
+    "test": "Ice retains movement inertia",
+    "pass": true,
+    "detail": {
+      "ice": true,
+      "drift": 0.4472432743680024
+    }
+  },
+  {
+    "test": "Pick wood removes persistent resource",
+    "pass": true,
+    "detail": {
+      "wood": 1,
+      "remaining": 1
+    }
+  },
+  {
+    "test": "Pick dry fibre",
+    "pass": true,
+    "detail": 1
+  },
+  {
+    "test": "Full inventory never deletes resource",
+    "pass": true,
+    "detail": {
+      "taken": false,
+      "wood": 28,
+      "fiber": 0
+    }
+  },
+  {
+    "test": "Campfire consumes exactly 3 wood",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Inventory pauses world time",
+    "pass": true,
+    "detail": [
+      932.906666666664,
+      932.906666666664
+    ]
+  },
+  {
+    "test": "Craft torch consumes 2 wood and 1 fibre",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Torch lights near campfire",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Lit torch consumes its own fuel",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Doused torch keeps remaining fuel",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Build all three shelter stages",
+    "pass": true,
+    "detail": {
+      "targets": [
+        "shelter",
+        "shelter",
+        "shelter"
+      ],
+      "stage": 3,
+      "wood": 6,
+      "fiber": 3
+    }
+  },
+  {
+    "test": "Prevent building on lake ice",
+    "pass": true,
+    "detail": "Không thể đặt trên hồ băng"
+  },
+  {
+    "test": "Blueprint can rotate",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Valid open ground for new shelter",
+    "pass": true,
+    "detail": "Vị trí phù hợp"
+  },
+  {
+    "test": "Place new blueprint without consuming construction materials",
+    "pass": true,
+    "detail": {
+      "count": 2,
+      "wood": 0
+    }
+  },
+  {
+    "test": "Place persistent trail marker",
+    "pass": true,
+    "detail": {
+      "valid": true,
+      "markers": 1
+    }
+  },
+  {
+    "test": "Completed shelter provides protection while inside",
+    "pass": true,
+    "detail": 0.91
+  },
+  {
+    "test": "Sleep plan offers 3 choices",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Sleep advances 2 world hours",
+    "pass": true,
+    "detail": 1500
+  },
+  {
+    "test": "Fire runs out during sleep",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Sleep ends with consequence report",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Dangerously cold sleeper wakes early",
+    "pass": true,
+    "detail": [
+      1457.0909090909113,
+      17.9978024727273,
+      "Cái lạnh đánh thức bạn."
+    ]
+  },
+  {
+    "test": "Prepared player reaches dawn",
+    "pass": true,
+    "detail": [
+      1800,
+      100
+    ]
+  },
+  {
+    "test": "Old footprints fade but markers remain",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Reload restores shelters, markers, torch and journal",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Collected resources stay gone after reload",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Reload restores correct player position",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Corrupt save rejected without mutation",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Export JSON download works",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Touch controls appear on mobile",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "Emulated joystick moves player",
+    "pass": true,
+    "detail": [
+      0,
+      0.38972864792207196
+    ]
+  },
+  {
+    "test": "Mobile inventory opens by touch",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "No horizontal page overflow on mobile",
+    "pass": true,
+    "detail": null
+  },
+  {
+    "test": "No JavaScript or shader errors",
+    "pass": true,
+    "detail": []
+  }
+]

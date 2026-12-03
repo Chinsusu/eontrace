@@ -1,0 +1,11 @@
+{
+  // Cấu hình deploy cho bản đang phát hành: v0.2 · Đêm đầu tiên.
+  // Chạy local: npm run dev — Deploy: npm run deploy (hoặc đẩy commit lên main).
+  // Không có main: chỉ phục vụ file tĩnh trong ./public, request vào asset miễn phí và không giới hạn.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eontrace",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
