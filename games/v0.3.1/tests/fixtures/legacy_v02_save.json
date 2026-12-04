@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "seed": 40821,
+  "player": {
+    "x": 12,
+    "z": 22,
+    "yaw": -0.42,
+    "pitch": -0.025,
+    "stamina": 100,
+    "warmth": 82,
+    "rest": 88,
+    "wood": 7,
+    "fiber": 4,
+    "distance": 0
+  },
+  "state": {
+    "started": false,
+    "playing": false,
+    "time": 0,
+    "minute": 5000,
+    "traceAge": 0,
+    "fireFuel": 0,
+    "everLit": false,
+    "visitedIce": false,
+    "warmed": false,
+    "gathered": 0,
+    "torchFuel": 0,
+    "torchOwned": false,
+    "torchOn": false,
+    "equipped": "hands",
+    "stormWarned": false,
+    "stormArrived": false,
+    "survived": false,
+    "builtOnce": false,
+    "nextBuildId": 2
+  },
+  "taken": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    38,
+    39,
+    40
+  ],
+  "shelters": [
+    {
+      "id": 1,
+      "x": 10,
+      "z": 1,
+      "yaw": 0,
+      "stage": 3,
+      "preexisting": true
+    }
+  ],
+  "markers": [],
+  "journal": [
+    {
+      "minute": 930,
+      "text": "Tỉnh dậy lúc 15:30. Một khung trại cũ nằm phía bắc."
+    }
+  ],
+  "footprints": [],
+  "settings": {
+    "quality": "auto",
+    "soundOn": true
+  }
+}

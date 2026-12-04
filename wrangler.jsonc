@@ -1,8 +1,8 @@
 {
-  // Cấu hình deploy cho bản đang phát hành: v0.3 · Vật liệu & Ánh sáng.
+  // Cấu hình deploy cho bản đang phát hành: v0.3.1 · Rừng Tuyết.
   // Chạy local: npm run dev — Deploy: npm run deploy (hoặc đẩy commit lên main).
   // Không có main: chỉ phục vụ file tĩnh trong ./public, request vào asset miễn phí và không giới hạn.
-  // ./public do "npm run build" sinh ra, nội dung lấy từ games/v0.3/dist/index.html.
+  // ./public do "npm run build" sinh ra, nội dung lấy từ games/v0.3.1/dist/index.html.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "eontrace",
   "compatibility_date": "2026-12-04",

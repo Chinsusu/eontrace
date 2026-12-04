@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   current:
-    name: v0.3 - check, 42 tests, deterministic build, hashes
+    name: v0.3.1 - check, 53 tests, deterministic build, hashes, repro gate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,13 +28,23 @@ jobs:
       - name: Assemble the site directory
         run: npm run build
 
-      - name: Verify handover hashes
-        run: npm run integrity
+      # Nguồn 0.3.1 tái tạo từ HTML bàn giao; cổng này so byte cả 0.3.0 lẫn 0.3.1.
+      - name: Verify the reconstructed source reproduces the handover HTML
+        run: npm run repro:v031
+
+      - name: Verify handover hashes of both packages
+        run: |
+          npm run build:v03
+          npm run integrity:v03
+          npm run integrity
+
+      - name: Verify manifests match the package contents
+        run: npm run manifest:check
 
       - name: Compare with the handover artifact
         run: |
-          if cmp -s public/index.html release/v0.3/EONTRACE_v0.3.html; then
-            echo "Build matches release/v0.3/EONTRACE_v0.3.html byte for byte."
+          if cmp -s public/index.html release/v0.3.1/EONTRACE_v0.3.1.html; then
+            echo "Build matches release/v0.3.1/EONTRACE_v0.3.1.html byte for byte."
           else
             echo "::notice::Built output differs from the handover artifact."
           fi

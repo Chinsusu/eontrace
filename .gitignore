@@ -5,10 +5,15 @@ games/v0.2/qa/game.js
 # 0.3: packer sinh ba bản HTML từ src/. Bản đối chiếu nằm trong release/v0.3/.
 games/v0.3/dist/
 games/v0.3/EONTRACE_v0.3.html
+# 0.3.1: cùng khuôn packer, nguồn tái tạo từ HTML bàn giao. Baseline ở release/v0.3.1/.
+games/v0.3.1/dist/
+games/v0.3.1/EONTRACE_v0.3.1.html
 
 # Công cụ
 node_modules/
 .wrangler/
+__pycache__/
+*.pyc
 
 # File cục bộ
 .DS_Store

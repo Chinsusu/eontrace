@@ -40,24 +40,36 @@ jobs:
           [ "${ok}" = "1" ]
           npx --no-install wrangler --version
 
-      # check + 42 test Node + packer, chạy trong games/v0.3. Không cần package npm nào.
+      # check + 53 test Node + packer, chạy trong games/v0.3.1. Không cần package npm nào.
       - name: Check, test and build from src
         run: npm run verify
 
-      # Lệnh này cũng tạo public/index.html từ games/v0.3/dist/index.html.
+      # Lệnh này cũng tạo public/index.html từ games/v0.3.1/dist/index.html.
       - name: Assemble the site directory
         run: |
           npm run build
           ls -l public
 
-      # Bản bất biến của gói bàn giao: 80 file, hash tính theo đường dẫn trong gói.
-      - name: Verify handover hashes
-        run: npm run integrity
+      # Nguồn 0.3.1 do dụng cụ tái tạo từ HTML bàn giao: cổng này dựng lại 32 module
+      # 0.3.0 từ bundle của nó (so byte), rồi kiểm cây 0.3.1 đang commit build đúng
+      # 246.338 byte của baseline. Exit khác 0 chặn deploy.
+      - name: Verify the reconstructed source reproduces the handover HTML
+        run: npm run repro:v031
+
+      # Bản bất biến của hai gói bàn giao: 0.3.0 (79 file) và 0.3.1 (87 file).
+      - name: Verify handover hashes of both packages
+        run: |
+          npm run build:v03
+          npm run integrity:v03
+          npm run integrity
+
+      - name: Verify manifests match the package contents
+        run: npm run manifest:check
 
       - name: Report drift from the handover artifact
         run: |
-          if cmp -s public/index.html release/v0.3/EONTRACE_v0.3.html; then
-            echo "Build matches release/v0.3/EONTRACE_v0.3.html byte for byte."
+          if cmp -s public/index.html release/v0.3.1/EONTRACE_v0.3.1.html; then
+            echo "Build matches release/v0.3.1/EONTRACE_v0.3.1.html byte for byte."
           else
             echo "::notice::Built output differs from the handover artifact. Source changed since packaging; this is expected while developing."
           fi
@@ -71,12 +83,12 @@ jobs:
 
       - name: Report the deployed version and URL
         run: |
-          version=$(node -p "require('./games/v0.3/package.json').version")
+          version=$(node -p "require('./games/v0.3.1/package.json').version")
           bytes=$(wc -c < public/index.html)
           echo "Deployed EONTRACE ${version} (${bytes} bytes): ${{ steps.deploy.outputs.deployment-url }}"
           {
             echo "### Deployed EONTRACE ${version}"
             echo ""
             echo "- URL: ${{ steps.deploy.outputs.deployment-url }}"
-            echo "- Nguồn build: \`games/v0.3/src\`, \`${bytes}\` byte"
+            echo "- Nguồn build: \`games/v0.3.1/src\`, \`${bytes}\` byte"
           } >> "$GITHUB_STEP_SUMMARY"

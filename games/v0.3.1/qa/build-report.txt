@@ -1,0 +1,79 @@
+
+> eontrace-ice-age-prototype@0.3.1 verify
+> npm run check && npm test && npm run build
+
+
+> eontrace-ice-age-prototype@0.3.1 check
+> node scripts/check.mjs
+
+PASS: 36 modules parse and link. Domain rules have no DOM, storage or ambient randomness.
+
+> eontrace-ice-age-prototype@0.3.1 test
+> node --test tests/*.test.mjs
+
+✔ Initial resource counts are finite and random within configured limits (6.190666ms)
+✔ Harvest removes a resource exactly once (0.178083ms)
+✔ No new wood before the next 06:00 (0.231666ms)
+✔ Dawn produces at most one pulse (0.206083ms)
+✔ Daily supply is four to nine when space and locations permit (0.149833ms)
+✔ Collected branches never respawn under their old ID (0.131833ms)
+✔ Uncollected wood keeps its location (0.491708ms)
+✔ Ten dawns never exceed ground wood cap (0.210625ms)
+✔ Winter grass never regrows across 100 dawns (0.952667ms)
+✔ Dawn sequence survives serialization and produces the same next outcomes (0.435166ms)
+✔ Blocked spawn locations yield zero new wood, not invalid placement (0.164792ms)
+✔ Long sleeps process each dawn without duplicates (0.1205ms)
+✔ Invalid duplicate ecology node IDs are rejected (0.401292ms)
+✔ Invalid season is rejected in winter-only campaign saves (0.069417ms)
+✔ Spring growth is slow, never an instant refill (0.098792ms)
+✔ twig: sizes stay within bounds for 300 deterministic samples (2.46ms)
+✔ twig: fuel consumes exactly the selected class (0.183666ms)
+✔ branch: sizes stay within bounds for 300 deterministic samples (0.521917ms)
+✔ branch: fuel consumes exactly the selected class (0.079541ms)
+✔ pole: sizes stay within bounds for 300 deterministic samples (0.41425ms)
+✔ pole: fuel consumes exactly the selected class (0.068833ms)
+✔ Material spec is deterministic for the same seed and id (0.051792ms)
+✔ Changing seed changes dimensions (0.065417ms)
+✔ Three sizes have distinct load and fuel values (0.130959ms)
+✔ Frame cannot be built from 20 small twigs (0.182917ms)
+✔ Frame cannot be built from medium wood (0.074042ms)
+✔ Frame rejects a pole below the minimum length (0.08375ms)
+✔ Frame rejects a pole below the minimum diameter (0.058125ms)
+✔ Frame accepts exact threshold dimensions (7.678125ms)
+✔ Insufficient construction materials cause no partial consumption (0.140208ms)
+✔ Missing fibre does not consume otherwise valid roof timbers (0.076709ms)
+✔ Full shelter consumes four poles, five medium timbers and three fibre (0.089208ms)
+✔ Ignition needs three twigs, never silently burns poles (0.065542ms)
+✔ Fuel cannot silently fall back to another class (0.691708ms)
+✔ Torch uses one medium timber and one fibre (0.088208ms)
+✔ Capacity respects piece size, not raw count (0.0825ms)
+✔ Cutting gives two shorter valid pieces and no fuel exploit (0.129459ms)
+✔ Cutting cannot be repeated on small pieces (0.032292ms)
+✔ Legacy wood is preserved one-to-one as medium timber (0.088666ms)
+✔ Invalid kinds and unbounded dimensions are rejected (0.178875ms)
+✔ New campaign guarantees accessible starting types without adding nodes (6.848792ms)
+✔ Adding a new daily node never rerolls existing wood (0.429583ms)
+✔ Winter tree morphology is pure visual data, not shared-runtime state (0.534958ms)
+✔ Tree seeds are deterministic from position and height, and never move the world (1.504958ms)
+✔ Trunk radius matches the legacy collider so old collision tests still hold (0.173916ms)
+✔ LOD selection has distance hysteresis so trees do not flicker on a boundary (0.086667ms)
+✔ Quality presets grow monotonically and mobile overrides only auto (0.078ms)
+✔ View culling keeps nearby trees and rejects trees far outside the frustum (0.160709ms)
+✔ pineTree consumes exactly the legacy 13 visual RNG draws per tree (0.246583ms)
+✔ prepareForestView respects near and medium budgets under every visible tree (138.504084ms)
+✔ LOD cache is bounded and never evicts an entry this frame still draws (70.944167ms)
+✔ Far tier is drawn as batched chunk spans and detail meshes as single calls (46.346708ms)
+✔ The forest layer adds no player state to the save envelope (0.338083ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 315.361042
+
+> eontrace-ice-age-prototype@0.3.1 build
+> node scripts/build.mjs
+
+Built offline HTML: 246,338 bytes; 36 modules.

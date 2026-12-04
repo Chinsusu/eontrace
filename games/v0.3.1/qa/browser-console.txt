@@ -1,0 +1,43 @@
+PASS App initializes as v0.3.1 with native WebGL 2 
+PASS Shaders link and framebuffer has no GL error 
+PASS Legacy resource coordinates remain exact after scenery improvements 
+PASS New world has finite wood and grass 
+PASS Every wood node has valid, stable dimensions 
+PASS Pickup transfers one measured wood piece and removes it from the ground 
+PASS A large pole cannot fit into one remaining inventory slot 
+PASS Frame rejects 20 small sticks without consuming any 
+PASS Frame rejects medium wood even with enough count 
+PASS Frame consumes four long poles and progresses one stage 
+PASS Roof refuses insufficient medium wood, atomically 
+PASS Roof consumes exact medium wood and fibre 
+PASS Walls complete shelter using the third typed recipe 
+PASS Round-trip save retains dimensions, inventory, structures, seed and clock 
+PASS Corrupted dimensions are rejected without replacing current progress 
+PASS Duplicate inventory IDs are rejected 
+PASS World wood identity cannot conflict with its node 
+PASS Legacy v0.2 save keeps inventory, time, completed shelter and depleted resources 
+PASS Legacy v0.2.1 keeps ecological history and all collected IDs 
+PASS Legacy over-capacity inventory is preserved, not silently discarded 
+PASS Reloading before dawn cannot reroll tomorrow dimensions or locations 
+PASS Dawn is processed once, not once per load 
+PASS Winter grass stays exhausted over several dawns 
+PASS Ignition does not consume reserved long poles 
+PASS Three small sticks ignite the fire 
+PASS Selected fuel is explicit and never auto-falls back 
+PASS Full fire does not consume additional wood 
+PASS Cutting medium wood creates two valid smaller pieces 
+PASS Torch uses medium timber and fibre, leaving poles alone 
+PASS Torch lights only near a live campfire 
+PASS Inventory modal pauses the survival clock 
+PASS Forward walking changes position and creates snow footprints 
+PASS Ice retains movement inertia 
+PASS Placement is free until a valid material recipe is applied 
+PASS Marker requires medium wood, not a small twig 
+PASS Sleep advances time, consumes fuel and generates a report 
+PASS Low and high graphics preserve simulation state and render without GL errors 
+PASS Export does not expose internal inventory references 
+PASS Winter forest is seeded and rebuilt identically from the same world seed 
+PASS Forest LOD cache stays inside its 48 MB ceiling while rendering detail 
+PASS Forest detail never disturbs the survival simulation 
+PASS All native GL calls finish without errors 
+TOTAL 54 / 54 GPU {'version': 'WebGL 2.0 (OpenGL ES 3.0 Chromium)', 'renderer': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)', 'error': 0}

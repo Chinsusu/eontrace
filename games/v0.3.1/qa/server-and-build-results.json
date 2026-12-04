@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "Development HTML serves named ES modules with JavaScript MIME",
+      "pass": true
+    },
+    {
+      "name": "Development CSS is reachable",
+      "pass": true
+    },
+    {
+      "name": "dev handles missing files, HEAD and disallowed methods",
+      "pass": true
+    },
+    {
+      "name": "Preview returns exact release bytes",
+      "pass": true
+    },
+    {
+      "name": "preview handles missing files, HEAD and disallowed methods",
+      "pass": true
+    },
+    {
+      "name": "Rebuild is byte-identical and both release files match",
+      "pass": true
+    },
+    {
+      "name": "Built bundle matches the handover HTML byte for byte",
+      "pass": true
+    }
+  ],
+  "sha256": "cd6712f3a2898ee03b3548d9992180d8cec16abe20545dfff3bfb5810e6b5ae6"
+}

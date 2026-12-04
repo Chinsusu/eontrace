@@ -1,0 +1,65 @@
+
+> eontrace-ice-age-prototype@0.3.1 test
+> node --test tests/*.test.mjs
+
+✔ Initial resource counts are finite and random within configured limits (6.263625ms)
+✔ Harvest removes a resource exactly once (0.160209ms)
+✔ No new wood before the next 06:00 (0.235917ms)
+✔ Dawn produces at most one pulse (0.192417ms)
+✔ Daily supply is four to nine when space and locations permit (0.144208ms)
+✔ Collected branches never respawn under their old ID (0.136417ms)
+✔ Uncollected wood keeps its location (0.479ms)
+✔ Ten dawns never exceed ground wood cap (0.208375ms)
+✔ Winter grass never regrows across 100 dawns (0.941709ms)
+✔ Dawn sequence survives serialization and produces the same next outcomes (0.402958ms)
+✔ Blocked spawn locations yield zero new wood, not invalid placement (0.156417ms)
+✔ Long sleeps process each dawn without duplicates (0.11775ms)
+✔ Invalid duplicate ecology node IDs are rejected (0.418708ms)
+✔ Invalid season is rejected in winter-only campaign saves (0.071375ms)
+✔ Spring growth is slow, never an instant refill (0.10075ms)
+✔ twig: sizes stay within bounds for 300 deterministic samples (2.674ms)
+✔ twig: fuel consumes exactly the selected class (0.179291ms)
+✔ branch: sizes stay within bounds for 300 deterministic samples (0.784042ms)
+✔ branch: fuel consumes exactly the selected class (0.107209ms)
+✔ pole: sizes stay within bounds for 300 deterministic samples (0.414583ms)
+✔ pole: fuel consumes exactly the selected class (0.082125ms)
+✔ Material spec is deterministic for the same seed and id (0.080708ms)
+✔ Changing seed changes dimensions (0.0725ms)
+✔ Three sizes have distinct load and fuel values (0.122875ms)
+✔ Frame cannot be built from 20 small twigs (0.192083ms)
+✔ Frame cannot be built from medium wood (0.076291ms)
+✔ Frame rejects a pole below the minimum length (0.080375ms)
+✔ Frame rejects a pole below the minimum diameter (0.205125ms)
+✔ Frame accepts exact threshold dimensions (7.770667ms)
+✔ Insufficient construction materials cause no partial consumption (0.150583ms)
+✔ Missing fibre does not consume otherwise valid roof timbers (0.072458ms)
+✔ Full shelter consumes four poles, five medium timbers and three fibre (0.091333ms)
+✔ Ignition needs three twigs, never silently burns poles (0.366875ms)
+✔ Fuel cannot silently fall back to another class (0.047458ms)
+✔ Torch uses one medium timber and one fibre (0.048458ms)
+✔ Capacity respects piece size, not raw count (0.064375ms)
+✔ Cutting gives two shorter valid pieces and no fuel exploit (0.113583ms)
+✔ Cutting cannot be repeated on small pieces (0.034792ms)
+✔ Legacy wood is preserved one-to-one as medium timber (0.076917ms)
+✔ Invalid kinds and unbounded dimensions are rejected (0.145583ms)
+✔ New campaign guarantees accessible starting types without adding nodes (7.253708ms)
+✔ Adding a new daily node never rerolls existing wood (0.420166ms)
+✔ Winter tree morphology is pure visual data, not shared-runtime state (0.520291ms)
+✔ Tree seeds are deterministic from position and height, and never move the world (1.860208ms)
+✔ Trunk radius matches the legacy collider so old collision tests still hold (0.197291ms)
+✔ LOD selection has distance hysteresis so trees do not flicker on a boundary (0.095833ms)
+✔ Quality presets grow monotonically and mobile overrides only auto (0.083125ms)
+✔ View culling keeps nearby trees and rejects trees far outside the frustum (0.160375ms)
+✔ pineTree consumes exactly the legacy 13 visual RNG draws per tree (0.2565ms)
+✔ prepareForestView respects near and medium budgets under every visible tree (140.479917ms)
+✔ LOD cache is bounded and never evicts an entry this frame still draws (64.900542ms)
+✔ Far tier is drawn as batched chunk spans and detail meshes as single calls (45.397208ms)
+✔ The forest layer adds no player state to the save envelope (0.362916ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 310.744458
