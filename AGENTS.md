@@ -60,6 +60,10 @@ Push vào `main` (hoặc `workflow_dispatch`) chạy `.github/workflows/deploy.y
 Secret bắt buộc: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Đổi bản deploy = đổi script
 `build` trong `package.json` ở gốc và tên baseline trong `deploy.yml`, không đổi tay file trong `public/`.
 
+Sau khi push, kiểm `gh run list --limit 3` xem GitHub đã tạo run cho commit chưa. Đẩy commit sửa file
+trong `.github/workflows/` ngày 04.12.2026 phải chờ ~10 phút GitHub mới tạo run; nếu chưa có run thì
+chạy thủ công `gh workflow run deploy.yml` (kiểm không deploy: `gh workflow run ci.yml`).
+
 ## Khi sửa game 0.3, làm đủ
 
 1. Thêm module mới vào `games/v0.3/scripts/modules.json` đúng một lần.

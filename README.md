@@ -71,6 +71,10 @@ Bộ kiểm tra bằng Chromium thật (`games/v0.3/tests/run_browser.py`, 49 ca
 5. Báo nếu output khác `release/v0.3/EONTRACE_v0.3.html` (không chặn quy trình).
 6. `wrangler deploy` theo `wrangler.jsonc`.
 
+**Đang chạy:** v0.3.0 tại https://eontrace.chinsu.workers.dev — 216.589 byte, sha256 `02fef4df69558d3039dab322df971c494d1428017a865135a8dd0da1405e15d1`, trùng khít `release/v0.3/EONTRACE_v0.3.html` và bản build từ nguồn.
+
+Nếu đẩy commit vào `main` mà Actions chưa tạo run sau vài phút (GitHub đôi khi chậm sự kiện push — ngày 04.12.2026 một push phải chờ ~10 phút), kiểm `gh run list --limit 3`; chưa có run thì chạy `gh workflow run deploy.yml`. Bộ kiểm tra không deploy cũng chạy được thủ công bằng `gh workflow run ci.yml`.
+
 ### Secret cần có trong repo
 
 | Secret | Lấy ở đâu |
